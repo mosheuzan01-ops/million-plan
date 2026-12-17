@@ -1,4 +1,4 @@
-const V='mp-v3-3';
+const V='mp-v4-1';
 const CORE=['./','index.html','manifest.webmanifest','favicon.png','apple-touch-icon.png','assets/coin.webp','assets/coin-64.png','assets/bg1.webp','assets/bg2.webp','assets/bg3.webp','assets/bg4.webp','assets/bg5.webp','assets/ic-goal.png','assets/ic-income.png','assets/ic-paths.png','assets/ic-passive.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
