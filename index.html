@@ -159,7 +159,7 @@ ol.steps,ul.today-l{padding-inline-start:20px;font-size:15px;color:var(--t2);dis
 .rowc .n{flex:1}.rowc .n b{display:block;font-weight:700}.rowc .n span{font-size:13px;color:var(--t3)}
 .rowc .v{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rowc .v small{font-weight:500;color:var(--t3);font-size:13px}
-.rowc.person{align-items:flex-start}.rowc.person .i{margin-top:2px}.top-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.rowc .n p{font-size:14.5px;color:var(--t2);margin-top:8px;line-height:1.55}
+details.person{display:block;padding:0;border-top:1px solid var(--line)}details.person summary{display:flex;align-items:center;gap:16px;padding:14px 20px;min-height:60px}details.person summary::after{margin-inline-start:4px;transition:transform .2s}details.person .n{flex:1}details.person .n b{display:block}details.person .n span{font-size:13px;color:var(--t3)}details.person p{padding:0 64px 18px 20px;font-size:15px;color:var(--t2);line-height:1.6}details.person[open]{border-color:rgba(227,176,75,.45)}details.person:hover{border-color:rgba(227,176,75,.3)}
 .src{font-size:13px;color:var(--t3);margin-top:12px}
 .pat .k{font:900 34px/1 var(--fb);color:var(--gold-t)}
 .note-card{padding:22px 28px;margin-top:18px;color:var(--t2)}.note-card b{color:var(--t1)}
@@ -478,8 +478,8 @@ function drawPaths(){$('pathsTitle').innerHTML='3 מסלולים ליעד <bdi>'
  <div class="today"><b>3 פעולות להיום</b><ul class="today-l">${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('')}
 
 /* research, problems, passive */
-$('richT').innerHTML=RICH.map((r,i)=>`<div class="rowc person"><span class="i">${i+1}</span><div class="n"><div class="top-l"><b><bdi>${r[0]}</bdi></b><span class="v">${r[1]} <small>מיליארד $</small></span></div><span><bdi>${r[2]}</bdi></span><p>${esc(r[3])}</p></div></div>`).join('');
-$('compT').innerHTML=COMP.map((c,i)=>`<div class="rowc person"><span class="i">${i+1}</span><div class="n"><b><bdi>${c[0]}</bdi></b><p>${esc(c[1])}</p></div></div>`).join('');
+$('richT').innerHTML=RICH.map((r,i)=>`<details class="rowc person"><summary><span class="i">${i+1}</span><span class="n"><b><bdi>${r[0]}</bdi></b><span><bdi>${r[2]}</bdi></span></span><span class="v">${r[1]} <small>מיליארד $</small></span></summary><p>${esc(r[3])}</p></details>`).join('');
+$('compT').innerHTML=COMP.map((c,i)=>`<details class="rowc person"><summary><span class="i">${i+1}</span><span class="n"><b><bdi>${c[0]}</bdi></b></span></summary><p>${esc(c[1])}</p></details>`).join('');
 $('patterns').innerHTML=PAT.map((p,i)=>`<div class="card"><div class="k">${i+1}</div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
 $('probCards').innerHTML=PROB.map(p=>`<article class="card${p.top?' pick':''}"><h3>${p.t}${p.top?'<span class="rec">מתאים לך</span>':''}</h3><dl class="dl"><dt>מי משלם</dt><dd>${p.who}</dd><dt>למה עכשיו</dt><dd>${p.why}</dd><dt>MVP</dt><dd>${p.mvp}</dd><dt>תמחור</dt><dd>${p.p}</dd></dl></article>`).join('');
 $('passCards').innerHTML=PASS.map(p=>`<article class="card"><h3>${p.t}</h3><dl class="dl"><dt>סוג</dt><dd>${p.g}</dd><dt>מאמץ הקמה</dt><dd>${p.e} מתוך 10</dd><dt>הון</dt><dd>${p.c}</dd><dt>כסף ראשון</dt><dd>${p.f}</dd><dt>תחזוקה</dt><dd>${p.m}</dd><dt>פסיבי באמת?</dt><dd>${p.q}</dd></dl></article>`).join('');
