@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תוכנית המיליון</title>
+<meta name="description" content="תוכנית אישית להגדלת הכנסה ב-3 שלבים: 100 אלף, 500 אלף ומיליון דולר בשנה. מחשבון, מסלולים, תחקיר ומשימות.">
+<meta name="theme-color" content="#07090D">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="תוכנית המיליון">
+<meta property="og:description" content="מ-100 אלף למיליון דולר בשנה. כל מספר מגיע עם החישוב שלו.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="תוכנית המיליון">
+<meta name="twitter:description" content="מ-100 אלף למיליון דולר בשנה. כל מספר מגיע עם החישוב שלו.">
+<meta name="twitter:image" content="assets/og.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/coin.webp">
+<style>
+:root,:root[data-theme=dark]{color-scheme:dark;--bg:#07090D;--glass:rgba(16,19,26,.58);--glass2:rgba(255,255,255,.05);--line:rgba(255,255,255,.09);--hi:rgba(255,255,255,.06);--t1:#F4F2EC;--t2:#B9BDC7;--t3:#8D93A0;--gold:#E3B04B;--gold2:#F6D58A;--gold-t:#EBC46E;--ink:#1A1405;--bar:rgba(9,11,15,.72);--shadow:0 20px 50px rgba(0,0,0,.35)}
+:root[data-theme=light]{color-scheme:light;--bg:#F4EFE4;--glass:rgba(255,255,255,.66);--glass2:rgba(16,25,46,.04);--line:rgba(16,25,46,.10);--hi:rgba(255,255,255,.7);--t1:#121826;--t2:#475066;--t3:#646B7D;--gold:#E3B04B;--gold2:#F6D58A;--gold-t:#8A5F0E;--ink:#1A1405;--bar:rgba(250,246,238,.78);--shadow:0 20px 50px rgba(60,45,10,.10)}
+.dk{--glass:rgba(10,14,16,.55);--glass2:rgba(255,255,255,.05);--line:rgba(255,255,255,.10);--hi:rgba(255,255,255,.06);--t1:#F4F2EC;--t2:#C3C7CF;--t3:#9AA0AC;--gold-t:#EBC46E;color:var(--t1)}
+:root{--r1:10px;--r2:14px;--r3:22px;--fb:Heebo,system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}*{margin:0;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--t1);font:400 16px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.w{max-width:1160px;margin-inline:auto;padding-inline:24px}
+.num{font-variant-numeric:tabular-nums}
+/* one background per screen, fixed behind everything, overlay in CSS */
+.bgl{position:fixed;inset:0;z-index:-1;background:var(--bg) no-repeat center top/cover;transition:opacity .4s}
+body[data-v=home] .bgl{background-image:radial-gradient(55% 40% at 50% 18%,rgba(227,176,75,.16),transparent 70%),linear-gradient(180deg,rgba(7,9,13,.15),rgba(7,9,13,.55) 55%,#07090D),url(assets/bg1.webp)}
+:root[data-theme=light] body[data-v=home] .bgl{background-image:radial-gradient(55% 40% at 50% 18%,rgba(227,176,75,.18),transparent 70%),linear-gradient(180deg,rgba(244,239,228,.05),rgba(244,239,228,.55) 60%,#F4EFE4),url(assets/bg2.webp)}
+body[data-v=paths] .bgl{background-image:linear-gradient(180deg,rgba(4,12,10,.20),rgba(4,12,10,.62) 55%,#040C0A),url(assets/bg3.webp)}
+body[data-v=passive] .bgl{background-image:linear-gradient(180deg,rgba(4,10,8,.15),rgba(4,10,8,.60) 50%,#040A08),url(assets/bg5.webp)}
+body[data-v=research] .bgl,body[data-v=problems] .bgl,body[data-v=tasks] .bgl{background-image:radial-gradient(60% 45% at 85% 0%,rgba(227,176,75,.10),transparent 70%),radial-gradient(50% 40% at 0% 30%,rgba(40,90,70,.14),transparent 70%)}
+body[data-v=paths],body[data-v=passive]{background:#040C0A}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:var(--bar);backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none;white-space:nowrap}
+.logo img{width:30px;height:30px}
+.logo span{color:var(--gold-t)}
+.nav{display:flex;gap:2px}
+.nav a{padding:8px 12px;border-radius:999px;font-size:14.5px;font-weight:500;color:var(--t2);text-decoration:none}
+.nav a:hover{color:var(--t1)}
+.nav a[aria-current]{color:var(--t1);background:var(--glass2);box-shadow:inset 0 0 0 1px var(--line)}
+.top-end{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:700 15px var(--fb);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-p{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#C8922E);color:var(--ink);box-shadow:0 8px 24px rgba(227,176,75,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(227,176,75,.36),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-s{background:var(--glass);border-color:var(--line);color:var(--t1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn-s:hover{background:var(--glass2)}
+.btn-g{background:transparent;color:var(--t2)}.btn-g:hover{color:var(--t1)}
+.btn-lg{min-height:54px;padding:0 30px;font-size:17px}
+.ib{width:44px;padding:0;border-radius:50%;background:var(--glass);border-color:var(--line)}
+/* glass */
+.glass,.card,.rowc{background:var(--glass);border:1px solid var(--line);border-radius:var(--r3);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:var(--shadow),inset 0 1px 0 var(--hi)}
+/* views */
+.view{display:none;padding-bottom:40px}.view.on{display:block;animation:vin .45s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* hero */
+.hero{min-height:calc(100dvh - 64px);display:flex;align-items:center;text-align:center;padding:48px 0 72px}
+.hero .w{width:100%}
+.medal{position:relative;width:216px;height:216px;margin:0 auto 36px;display:grid;place-items:center}
+.medal::before{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,rgba(246,213,138,.30),rgba(227,176,75,.08) 55%,transparent 70%);animation:glow 5s ease-in-out infinite}
+.medal::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(227,176,75,.35)}
+.medal img{position:relative;width:200px;height:200px;filter:drop-shadow(0 26px 40px rgba(0,0,0,.45));animation:float 7s ease-in-out infinite}
+@keyframes glow{50%{opacity:.6;transform:scale(.96)}}
+@keyframes float{50%{transform:translateY(-6px)}}
+.hero h1{font:900 clamp(48px,8.4vw,108px)/1 var(--fb);letter-spacing:-.025em}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#B8822A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:22px auto 0;max-width:620px}
+.lead{font-size:clamp(17px,1.9vw,21px);color:var(--t2);line-height:1.55}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.facts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.fact{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 18px;font-size:14px;color:var(--t2)}
+.fact b{color:var(--t1);font-weight:700}
+.fact img{width:22px;height:22px}
+/* page heads */
+.ph{padding:72px 0 36px}
+.ph h1{font:800 clamp(38px,5.4vw,64px)/1.06 var(--fb);letter-spacing:-.02em}
+.ph .lead{margin-top:14px;max-width:640px}
+.ph-ic{display:flex;align-items:center;gap:16px}
+.ph-ic img{width:60px;height:60px;flex:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
+/* sections */
+.sec{padding:28px 0 56px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h2{font:800 clamp(26px,3vw,36px)/1.15 var(--fb);letter-spacing:-.015em}
+.sh p{color:var(--t2);margin-top:6px}
+h2.ic{display:flex;align-items:center;gap:12px}h2.ic img{width:36px;height:36px}
+h3{font:700 19px/1.3 var(--fb)}
+/* segmented */
+.seg{display:inline-flex;gap:4px;padding:5px;border-radius:999px}
+.seg button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--t2);font-weight:700;font-size:14.5px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.seg button:hover{color:var(--t1)}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink);box-shadow:0 6px 16px rgba(227,176,75,.25)}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpi{padding:28px 30px}.kpi+.kpi{border-inline-start:1px solid var(--line)}
+.kpi .l{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--t2);font-weight:500}
+.kpi .l img{width:20px;height:20px}
+.kpi .v{font:800 clamp(32px,3.6vw,46px)/1.05 var(--fb);letter-spacing:-.02em;margin:12px 0 6px}
+.kpi .v.g{background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=light] .kpi .v.g{background:none;color:var(--gold-t)}
+.cap{font-size:13px;color:var(--t3)}
+.track{height:6px;background:var(--glass2);border-radius:99px;overflow:hidden;margin-top:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s}
+/* grids & cards */
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-2px)}
+.card.pick{border-color:rgba(227,176,75,.55);box-shadow:var(--shadow),inset 0 1px 0 var(--hi),0 0 0 1px rgba(227,176,75,.25)}
+.card h3 .rec{display:block;font-size:13px;font-weight:700;color:var(--gold-t);margin-bottom:4px}
+.card p{color:var(--t2);font-size:15.5px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14.5px}
+.dl dt{color:var(--t3)}.dl dd{color:var(--t1);font-weight:500}
+.math{direction:ltr;text-align:right;font:700 16px/1.4 var(--fb);font-variant-numeric:tabular-nums;color:var(--gold-t);background:var(--glass2);border:1px solid var(--line);border-radius:var(--r1);padding:10px 14px}
+details{border-top:1px solid var(--line);padding-top:4px}
+summary{cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-inline-start:auto;color:var(--gold-t);font-size:20px}
+details[open] summary::after{content:"−"}
+ol.steps,ul.today-l{padding-inline-start:20px;font-size:15px;color:var(--t2);display:grid;gap:6px}
+.today{background:var(--glass2);border:1px solid var(--line);border-radius:var(--r2);padding:14px 16px}
+.today b{display:block;font-size:14px;margin-bottom:6px;color:var(--gold-t)}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}
+.calc .glass{padding:30px}
+.field+.field{margin-top:22px}
+.field label{display:block;font-weight:600;font-size:14.5px;color:var(--t2);margin-bottom:8px}
+.field .row{display:flex;gap:16px;align-items:center}
+.field input[type=number]{width:130px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r2);background:var(--glass2);color:var(--t1);font:700 17px var(--fb);font-variant-numeric:tabular-nums}
+.field input[type=range]{flex:1;accent-color:var(--gold);min-height:44px}
+.res{display:flex;flex-direction:column}
+.res .l{font-size:14.5px;color:var(--t2);font-weight:500}
+.res .big{font:900 clamp(46px,5.4vw,68px)/1 var(--fb);letter-spacing:-.03em;margin:14px 0 10px;background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#B8822A);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=light] .res .big{color:var(--gold-t);background:none}
+.res .f{direction:ltr;text-align:right;font-size:13.5px;color:var(--t3);font-variant-numeric:tabular-nums}
+.res .row2{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:15px}
+.res .note{font-size:15px;color:var(--t2);margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.res .tax{font-size:13.5px;color:var(--t3);margin-top:8px}
+.choice{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 28px;margin-top:16px}
+.choice p{color:var(--t2)}.choice b{color:var(--t1)}
+/* rows */
+.rows{display:grid;gap:8px}
+.rowc{display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:var(--r2)}
+.rowc .i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--gold-t);background:var(--glass2);box-shadow:inset 0 0 0 1px var(--line);flex:none}
+.rowc .n{flex:1}.rowc .n b{display:block;font-weight:700}.rowc .n span{font-size:13px;color:var(--t3)}
+.rowc .v{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rowc .v small{font-weight:500;color:var(--t3);font-size:13px}
+.src{font-size:13px;color:var(--t3);margin-top:12px}
+.pat .k{font:900 34px/1 var(--fb);color:var(--gold-t)}
+.note-card{padding:22px 28px;margin-top:18px;color:var(--t2)}.note-card b{color:var(--t1)}
+.link-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 28px;margin-top:18px;text-decoration:none}
+.link-card b{font-size:18px}
+/* tasks */
+.prog{display:flex;align-items:center;gap:16px;padding:18px 24px;margin-bottom:16px}
+.prog .track{flex:1;margin:0}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);min-height:44px;cursor:pointer;font-size:15.5px}
+.task input{width:20px;height:20px;margin-top:3px;accent-color:var(--gold);flex:none}
+.task.done span{text-decoration:line-through;color:var(--t3)}
+.log{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:12px;align-items:end;padding:24px}
+.log label{font-size:14px;color:var(--t2);font-weight:600;display:grid;gap:6px}
+.log input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r2);background:var(--glass2);color:var(--t1);font:16px var(--fb)}
+.entries{display:grid;gap:8px;margin-top:14px}
+.entry .v{color:var(--gold-t)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.toast{position:fixed;bottom:100px;inset-inline:0;margin-inline:auto;width:max-content;max-width:90vw;background:var(--t1);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:70}
+.toast.on{opacity:1;transform:none}
+footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
+/* bottom tab bar (mobile) */
+.tabs{display:none}
+@media (max-width:900px){
+ .nav,.top .deckb{display:none}
+ .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:12px;inset-inline:12px;z-index:40;padding:6px;border-radius:24px;background:var(--bar);border:1px solid var(--line);backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);box-shadow:0 12px 30px rgba(0,0,0,.3);padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:18px;font-size:11.5px;font-weight:600;color:var(--t3);text-decoration:none;min-height:52px}
+ .tabs svg{width:23px;height:23px}
+ .tabs a[aria-current]{color:var(--gold-t);background:var(--glass2)}
+ body{padding-bottom:96px}
+ .g2,.g3,.g5,.calc,.kpis{grid-template-columns:minmax(0,1fr)}
+ .kpi+.kpi{border-inline-start:0;border-top:1px solid var(--line)}
+ .kpi,.calc .glass{padding:22px}
+ .hero{min-height:calc(100dvh - 64px - 96px);padding:24px 0 40px}
+ .medal{width:168px;height:168px;margin-bottom:28px}.medal img{width:156px;height:156px}
+ .ph{padding:44px 0 24px}.ph-ic img{width:48px;height:48px}
+ .seg{display:flex;width:100%}.seg button{flex:1;padding:0 6px;font-size:13.5px}
+ .ctas .btn{flex:1 1 240px}
+ .log{grid-template-columns:1fr 1fr}.log .wide{grid-column:1/-1}
+ .choice,.link-card{flex-direction:column;align-items:stretch}
+ .field input[type=number]{width:108px}
+ .top .w{gap:12px}
+}
+/* presentation: background 4 only, no menus */
+#deck{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;color:#F4F2EC;background:#060A16 no-repeat center/cover;background-image:linear-gradient(rgba(6,10,22,.40),rgba(6,10,22,.72)),url(assets/bg4.webp)}
+#deck.on{display:flex}
+#deck .slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck .s{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:8vh 10vw}
+#deck .s .no{font-size:14px;color:#C9B27A;font-weight:700;font-variant-numeric:tabular-nums}
+#deck .s h2{font-size:clamp(36px,5.6vw,80px);line-height:1.05}
+#deck .s p,#deck .s li{font-size:clamp(17px,2vw,25px);color:#D2D4DA;max-width:980px}
+#deck .s ul{padding-inline-start:24px;display:grid;gap:8px}
+#deck .s .m{direction:ltr;text-align:right;font:800 clamp(26px,3.8vw,52px) var(--fb);color:#F0CA78;font-variant-numeric:tabular-nums}
+#deck .ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px calc(16px + env(safe-area-inset-bottom))}
+#deck .ctl .btn-s{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#F4F2EC}
+#deck .ctl span{font-size:14px;color:#C2C5CC;font-variant-numeric:tabular-nums}
+@media print{.top,.tabs,.actions,#deck,.seg,footer,.ctas,.bgl{display:none!important}.view{display:block!important}body{background:#fff;color:#111}.glass{background:#fff;box-shadow:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-v="home">
+<div class="bgl" aria-hidden="true"></div>
+<header class="top"><div class="w">
+<a class="logo" href="#home"><img src="assets/coin-64.png" alt="" width="30" height="30">תוכנית <span>המיליון</span></a>
+<nav class="nav" id="nav" aria-label="ניווט ראשי"></nav>
+<div class="top-end">
+<button class="btn ib" type="button" id="themeBtn" aria-label="החלפה למצב בהיר">☀</button>
+<button class="btn btn-s deckb" type="button" id="openDeck">מצב מצגת</button>
+</div></div>
+</header>
+
+<main>
+<div class="view" id="v-home">
+<section class="hero"><div class="w">
+<div class="medal"><img src="assets/coin.webp" alt="מטבע תוכנית המיליון" width="200" height="200" fetchpriority="high"></div>
+<h1>תוכנית <em>המיליון</em></h1>
+<p class="lead">מ-100 אלף למיליון דולר בשנה, דרך נכסים שבבעלותך. כל מספר מגיע עם החישוב שלו.</p>
+<div class="ctas"><a class="btn btn-p btn-lg" href="#calc">לחשב כמה חסר ליעד</a><a class="btn btn-s btn-lg" href="#paths">לראות את המסלולים</a></div>
+<div class="facts">
+<div class="fact glass"><img src="assets/ic-goal.png" alt="" width="22" height="22"><span>3 שלבים עד <b>מיליון דולר</b> בשנה</span></div>
+<div class="fact glass"><img src="assets/ic-income.png" alt="" width="22" height="22"><span>אבן דרך ראשונה: <b>100 אלף ₪</b></span></div>
+<div class="fact glass"><img src="assets/ic-passive.png" alt="" width="22" height="22"><span>תוכנית ל-<b>90 יום</b></span></div>
+</div>
+</div></section>
+
+<section class="sec"><div class="w">
+<div class="sh"><h2 class="ic"><img src="assets/ic-goal.png" alt="" width="36" height="36">איפה אתה עומד</h2><div class="seg glass" role="group" aria-label="בחירת יעד" id="goals"></div></div>
+<div class="glass kpis">
+<div class="kpi"><div class="l">יעד שנתי</div><div class="v num" id="sGoal">—</div><div class="cap" id="sGoalF"></div></div>
+<div class="kpi"><div class="l">נדרש בחודש</div><div class="v num" id="sMonth">—</div><div class="cap">יעד ÷ 12</div></div>
+<div class="kpi"><div class="l">הקצב שלך כרגע</div><div class="v g num" id="sNow">—</div><div class="cap" id="sNowF"></div><div class="track" role="progressbar" aria-label="התקדמות ליעד" aria-valuemin="0" aria-valuemax="100" id="rBarWrap"><i id="rBar"></i></div></div>
+</div>
+</div></section>
+
+<section class="sec" id="calc"><div class="w">
+<div class="sh"><div><h2 class="ic"><img src="assets/ic-income.png" alt="" width="36" height="36">מחשבון הכנסה</h2><p>מחיר ומספר לקוחות. הכול נשמר רק במכשיר שלך.</p></div></div>
+<div class="calc">
+<div class="glass" id="fields"></div>
+<div class="glass res" aria-live="polite">
+<div class="l">הכנסה שנתית לפי ההנחות</div>
+<div class="big num" id="rYear">—</div>
+<div class="f" id="rFormula"></div>
+<div class="row2"><b id="rPct"></b><span class="cap" id="rGoalL"></span></div>
+<p class="note" id="rGap"></p>
+<p class="tax" id="rPatur"></p>
+</div>
+</div>
+<div class="glass choice"><p><b>המסלול שנבחר:</b> שירות ארוז לנישה אחת, אתר שמביא פניות ואוטומציית וואטסאפ, עם תשלום חודשי.</p><a class="btn btn-s" href="#paths">לכל המסלולים</a></div>
+</div></section>
+</div>
+
+<div class="view dk" id="v-paths">
+<section class="ph"><div class="w">
+<div class="ph-ic"><img src="assets/coin.webp" alt="" width="60" height="60"><h1 id="pathsTitle">3 מסלולים ליעד</h1></div>
+<p class="lead">מה עושים, המתמטיקה, הזמן, ההון והסיכון. לכל מסלול: 5 צעדים לשבוע ו-3 פעולות להיום.</p>
+<div class="seg glass" role="group" aria-label="בחירת יעד" id="goals2" style="margin-top:28px"></div>
+</div></section>
+<section class="sec"><div class="w"><div class="grid g3" id="pathCards"></div></div></section>
+</div>
+
+<div class="view" id="v-research">
+<section class="ph"><div class="w"><h1>מי הכי עשיר בעולם, ואיך</h1><p class="lead">9 מתוך 10 העשירים בנו או מחזיקים חברה אחת לאורך עשרות שנים. אף אחד לא התעשר ממשכורת.</p></div></section>
+<section class="sec"><div class="w">
+<div class="grid g2" style="gap:40px">
+<div><h2 style="margin-bottom:18px">10 העשירים</h2><div class="rows" id="richT"></div><p class="src">נכון ל-1 בדצמבר 2026. מקור: <a href="https://www.forbes.com.au/news/billionaires/the-top-10-richest-people-in-the-world-june-2026/">Forbes</a>. ברשימה השנתית (מרץ 2026): 3,428 מיליארדרים (<a href="https://www.businesswire.com/news/home/20260310629058/en">BusinessWire</a>).</p></div>
+<div><h2 style="margin-bottom:18px">10 החברות הגדולות</h2><div class="rows" id="compT"></div><p class="src">לפי שווי שוק, 2 בדצמבר 2026 (<a href="https://currentaffairs.adda247.com/top-10-biggest-companies-in-the-world-by-market-capitalisation-december-2026/">לפי CompaniesMarketCap</a>).</p></div>
+</div></div></section>
+<section class="sec"><div class="w">
+<h2 style="margin-bottom:18px">5 דפוסים שמעתיקים, בקטן</h2>
+<div class="grid g5 pat" id="patterns"></div>
+<div class="glass note-card"><b>מה מעתיקים:</b> בעיה יומיומית, פתרון שנמכר שוב ושוב, ובעלות שנשארת אצלך. <b>מה לא:</b> תזמון, הון משפחתי ושוק של מיליארדים.</div>
+<a class="glass link-card" href="#problems"><span><b>5 בעיות ששווה לפתור</b><br><span class="cap">מי משלם, למה עכשיו, MVP ותמחור</span></span><span class="btn btn-p">לבעיות</span></a>
+</div></section>
+</div>
+
+<div class="view" id="v-problems">
+<section class="ph"><div class="w"><h1>5 בעיות ששווה לפתור</h1><p class="lead">מי סובל, למה עכשיו, MVP ותמחור. המחירים הם השערה לבדיקה בשיחות עם לקוחות.</p></div></section>
+<section class="sec"><div class="w"><div class="grid g2" id="probCards"></div></div></section>
+</div>
+
+<div class="view dk" id="v-passive">
+<section class="ph"><div class="w">
+<div class="ph-ic"><img src="assets/ic-passive.png" alt="" width="60" height="60"><h1>הכנסה פסיבית</h1></div>
+<p class="lead">אין פסיבי בלי עבודה מראש או הון מראש. הכי טוב לשלב אחד מכל סוג.</p>
+</div></section>
+<section class="sec"><div class="w"><div class="grid g2" id="passCards"></div>
+<div class="glass note-card"><b>הסדר:</b> הכנסה פעילה, שירות ארוז, הכנסה חוזרת, אוטומציה, ורק אז נכסים. 2,000 $ בחודש פסיבי באמת דורשים הון משמעותי או נכס שבנית קודם.</div>
+</div></section>
+</div>
+
+<div class="view" id="v-tasks">
+<section class="ph"><div class="w"><h1>90 הימים הראשונים</h1><p class="lead">סמן כשסיימת. הסימונים נשמרים במכשיר הזה.</p></div></section>
+<section class="sec"><div class="w">
+<div class="glass prog"><div class="track" role="progressbar" aria-label="משימות שהושלמו" aria-valuemin="0" aria-valuemax="100" id="tBarWrap"><i id="tBar"></i></div><b class="num" id="tCount"></b></div>
+<div class="grid g3" id="taskList"></div>
+<div class="glass note-card"><b>נקודת עצירה:</b> אם אחרי 30 פניות אין 3 שיחות רציניות, משנים נישה או הצעה. לא מעצבים אתר יפה יותר.</div>
+</div></section>
+<section class="sec"><div class="w">
+<div class="sh"><div><h2>יומן חודשי</h2><p>כל סוף חודש: הכנסה, מה עבד ומה משנים.</p></div></div>
+<form class="log glass" id="logForm">
+<label>חודש<input id="lMonth" type="month" required></label>
+<label>הכנסה (₪)<input id="lIncome" type="number" min="0" step="100" inputmode="numeric" required></label>
+<label class="wide">מה עבד / מה משנים<input id="lNote" type="text" maxlength="200"></label>
+<button class="btn btn-p wide" type="submit">הוסף</button>
+</form>
+<div class="entries" id="logT"></div>
+<div class="actions">
+<button class="btn btn-s" type="button" id="printBtn">הדפסה / PDF</button>
+<button class="btn btn-g" type="button" id="copyBtn">העתקת קישור</button>
+<button class="btn btn-g" type="button" id="resetBtn">איפוס סימונים</button>
+<button class="btn btn-g" type="button" id="openDeck2">מצב מצגת</button>
+</div>
+<div class="glass note-card" id="confirmBox" hidden><p><b>לאפס את כל הסימונים?</b> היומן נשאר.</p><div class="actions" style="margin-top:12px"><button class="btn btn-p" type="button" id="resetYes">כן, לאפס</button><button class="btn btn-g" type="button" id="resetNo">ביטול</button></div></div>
+</div></section>
+</div>
+</main>
+
+<footer><div class="w">נתוני Forbes מדצמבר 2026 · שער 3.38 ₪ לדולר · תקרת עוסק פטור 2026: 122,833 ₪ · המספרים הם תרחישים לתכנון, לא תחזית.</div></footer>
+
+<nav class="tabs" id="tabs" aria-label="ניווט תחתון">
+<a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>בית</a>
+<a href="#paths" data-v="paths"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/></svg>מסלולים</a>
+<a href="#research" data-v="research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>תחקיר</a>
+<a href="#passive" data-v="passive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>פסיבי</a>
+<a href="#tasks" data-v="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>משימות</a>
+</nav>
+
+<div id="deck" role="dialog" aria-modal="true" aria-label="מצב מצגת">
+<div class="slides" id="track" tabindex="0"></div>
+<div class="ctl"><button class="btn btn-s" type="button" id="dPrev">הקודם</button><span id="dNum"></span><button class="btn btn-s" type="button" id="dNext">הבא</button><button class="btn btn-s" type="button" id="dClose">סגירה</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('he-IL');
+const short=n=>{if(n>=1e6)return (n/1e6).toFixed(2).replace(/\.?0+$/,'')+' מיליון ₪';if(n>=1e4)return fmt(n/1000)+' אלף ₪';if(n>=1000)return (n/1000).toFixed(1).replace(/\.0$/,'')+' אלף ₪';return fmt(n)+' ₪'};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
+
+const VIEWS=[['home','דשבורד'],['paths','מסלולים'],['research','תחקיר'],['problems','בעיות'],['passive','פסיבי'],['tasks','המשימות שלי']];
+const GOALS=[
+ {id:'g1',v:100000,label:'100 אלף ₪',sub:'אבן דרך ראשונה',note:'אבן דרך בשקלים'},
+ {id:'g2',v:338000,label:'100K $',sub:'שלב 1',note:'100K $ × 3.38 ₪'},
+ {id:'g3',v:1690000,label:'500K $',sub:'שלב 2',note:'500K $ × 3.38 ₪'},
+ {id:'g4',v:3380000,label:'1M $',sub:'שלב 3',note:'1M $ × 3.38 ₪'}];
+const PATHS={
+g1:[
+ {t:'שירות ארוז לנישה אחת',w:'אתר שמביא פניות + אוטומציית וואטסאפ לעסקים קטנים בנישה אחת (למשל קליניקות או מאמנים). מחיר הקמה + תשלום חודשי.',m:'10 × 4,000 + 15 × 350 × 12 = 103,000',h:'3–4 שעות ביום',c:'0–500 ₪',r:'תלוי בזמן שלך; צריך לסגור לקוחות',best:1,
+  s:['לבחור נישה אחת ולבדוק 15 עסקים בה','לבנות דוגמת עבודה אחת','לנסח הצעת מחיר בעמוד אחד','לשלוח 30 פניות אישיות','לקיים 5 שיחות ולתעד התנגדויות'],
+  d:['לכתוב רשימה של 3 נישות ולבחור אחת','לרשום 15 עסקים מהנישה עם קישור לאתר שלהם','לפתוח תיק עוסק פטור באתר רשות המסים']},
+ {t:'מוצר דיגיטלי בעברית',w:'חבילת תבניות לתסריט, מצגת והצעת מחיר ליוצרים, תסריטאים ופרילנסרים.',m:'1,000 × 100 = 100,000',h:'2 שעות ביום',c:'0–300 ₪',r:'בלי קהל אין מכירות',
+  s:['לראיין 5 יוצרים על הכלי שחסר להם','לבנות 3 תבניות ראשונות','לפתוח דף מכירה פשוט','לפרסם 3 פוסטים עם דוגמה','למכור 10 עותקים ראשונים'],
+  d:['לכתוב 10 תבניות שאתה עצמך צריך','לשאול 3 חברים מהתחום מה הם היו קונים','לבחור שם לחבילה']},
+ {t:'תוכן בנישה + שותפים',w:'ניוזלטר או ערוץ צר מאוד, עם המלצות על כלים שאתה באמת משתמש בהם. החישוב הוא לחודש, בשיא, אחרי שנבנה קהל.',m:'5,000 × 2% × 200 = 20,000',h:'1–2 שעות ביום',c:'0 ₪',r:'הכי איטי; 3–6 חודשים לכסף ראשון',
+  s:['לבחור נושא צר אחד','לכתוב 4 פוסטים ראשונים','להירשם לתוכנית שותפים של 3 כלים','לפרסם פעמיים בשבוע','למדוד הרשמות לניוזלטר'],
+  d:['לרשום 5 כלים שאתה משתמש בהם','לבדוק אם יש להם תוכנית שותפים','לכתוב טיוטה לפוסט ראשון']}],
+g2:[
+ {t:'שירות ארוז + ריטיינרים',w:'אותו שירות, עם מחיר גבוה יותר ובסיס גדול של לקוחות חודשיים.',m:'12 × 8,000 + 40 × 500 × 12 = 336,000',h:'6–8 שעות ביום',c:'1,000–3,000 ₪',r:'עומס; חייב תהליך כתוב',best:1,
+  s:['להעלות מחיר ל-8,000 ₪ עם תוצאה מדידה','לכתוב תהליך עבודה בעמוד אחד','לגייס פרילנסר אחד לביצוע','להפוך כל לקוח לריטיינר','לבקש 2 הפניות מכל לקוח מרוצה'],
+  d:['לחשב כמה שעות לוקח לקוח ממוצע','לנסח חבילת תחזוקה חודשית','לפנות ל-3 לקוחות קיימים עם הצעת ריטיינר']},
+ {t:'מוצר + קורס',w:'התבניות הופכות לקורס קצר עם ליווי, למכירה לקהל שנבנה בשלב הראשון.',m:'300 × 900 + 700 × 100 = 340,000',h:'4–5 שעות ביום',c:'500–2,000 ₪',r:'צריך קהל של אלפים',
+  s:['לבחור את התוצאה שהקורס מבטיח','להקליט שיעור ראשון','למכור הרצה ראשונה מראש','לאסוף המלצות','לפתוח הרצה שנייה במחיר מלא'],
+  d:['לכתוב את 5 השיעורים','לשאול את הקהל מה הכי כואב','לקבוע תאריך להרצה']},
+ {t:'סוכנות קטנה',w:'שירותים דיגיטליים עם 2–4 קבלנים, אתה מוכר ומנהל.',m:'28,000 × 12 = 336,000',h:'6 שעות ביום',c:'2,000–5,000 ₪',r:'שולי רווח נמוכים אם לא מתמחרים נכון',
+  s:['לבחור 2 שירותים בלבד','למצוא 2 קבלנים ולבדוק אותם בפרויקט קטן','לכתוב מחירון','למכור 4 לקוחות קבועים','לבדוק רווח לכל לקוח'],
+  d:['לרשום מה אתה לא רוצה לעשות בעצמך','לפרסם חיפוש קבלן','לחשב רווח ללקוח']}],
+g3:[
+ {t:'מיקרו-סוכנות',w:'אותו שירות עם 2–4 פרילנסרים ותהליך כתוב. רק חוזים חודשיים.',m:'60 × 2,400 × 12 = 1,728,000',h:'מנהל, לא מבצע',c:'5,000–20,000 ₪',r:'תלות בקבלנים',
+  s:['להפסיק פרויקטים חד-פעמיים','לתעד כל תהליך','מנהל פרויקטים חלקי','ערוץ מכירה שני','מדד נטישה חודשי'],
+  d:['לבדוק אחוז לקוחות חוזרים','לבחור תהליך אחד לתעד','להגדיר מחיר מינימום']},
+ {t:'מיקרו-SaaS',w:'הכלי שבנית ל-10 הלקוחות הראשונים הופך למנוי. פיצ׳ר אחד שאי אפשר לוותר עליו.',m:'1,200 × 120 × 12 = 1,728,000',h:'פיתוח 3–6 חודשים',c:'5,000–30,000 ₪',r:'פיתוח, תמיכה ונטישה',best:1,
+  s:['לזהות את הפעולה שחוזרת אצל כל הלקוחות','לבנות גרסה אחת שעובדת','10 לקוחות בתשלום מוקדם','מדד נטישה','שיווק בתוכן'],
+  d:['לרשום את 3 הבעיות שחוזרות אצל לקוחות','לבדוק מי עוד פותר אותן','לשאול 5 לקוחות אם ישלמו 120 ₪ בחודש']},
+ {t:'מוצר + קהילה',w:'תבניות וקורס, וקבוצה סגורה בתשלום חודשי.',m:'500 × 290 × 12 = 1,740,000',h:'4 שעות ביום',c:'2,000–10,000 ₪',r:'דורש קהל של 10 אלף ומעלה',
+  s:['להגדיר למה מצטרפים','מפגש חודשי קבוע','20 חברים מייסדים','תוכן בלעדי','תוכנית הפניות'],
+  d:['לכתוב את ההבטחה של הקהילה','לבחור פלטפורמה חינמית','לפנות ל-20 אנשים מהקהל']}],
+g4:[
+ {t:'SaaS עם הכנסה חוזרת',w:'מוכרים מערכת, לא זמן.',m:'2,350 × 120 × 12 = 3,384,000',h:'צוות קטן',c:'מהרווחים של שלב 2',r:'תחרות ונטישה',best:1,
+  s:['צוות של 3–5','ערוץ הפצה שגדל לבד','תמחור לפי ערך','שוק בינלאומי','הכנה לאפשרות מכירה'],
+  d:['לבדוק עלות רכישת לקוח','לבדוק ערך חיי לקוח','להגדיר יעד הכנסה חודשית']},
+ {t:'מותג אחד, 3 הכנסות',w:'שירות פרימיום + מוצרים + שותפים, לאותו קהל.',m:'1.4M + 1.2M + 0.8M = 3.4M',h:'מנהל מותג',c:'מהרווחים',r:'פיזור קשב',
+  s:['קהל אחד מוגדר','3 מוצרים לאותו קהל','מנהל תפעול','אוטומציה של המכירה','דוח חודשי לכל מקור'],
+  d:['לבדוק איזה מקור הכי רווחי','לבדוק כמה שעות כל מקור לוקח','לבחור מה להפסיק']},
+ {t:'קניית עסק קיים',w:'קונים תזרים קיים ומשפרים (כמו Buffett בקטן): עסק שמרוויח 15 אלף ₪ בחודש משופר ל-40 אלף, ונמכר לפי 24–36 חודשי רווח. רק אחרי שיש הון וניסיון.',m:'40,000 × 24…36 = 960,000…1,440,000',h:'משתנה',c:'הון משמעותי',r:'בדיקת נאותות חובה',
+  s:['להגדיר מה קונים','לבדוק 20 עסקים למכירה','עורך דין ורואה חשבון','תוכנית שיפור ל-12 חודשים','יעד מכירה'],
+  d:['לחשב כמה הון זמין','לרשום 3 סוגי עסקים שאתה מבין','לא לחתום על כלום בלי ייעוץ']}]};
+const RICH=[['Elon Musk',890,'SpaceX, Tesla'],['Jeff Bezos',377,'Amazon'],['Larry Page',244,'Google'],['Sergey Brin',225,'Google'],['Mark Zuckerberg',218,'Meta'],['Michael Dell',194,'Dell'],['Warren Buffett',158,'Berkshire Hathaway'],['Steve Ballmer',153,'Microsoft'],['Rob Walton',152,'Walmart'],['Larry Ellison',150,'Oracle']];
+const COMP=['Apple','Nvidia','Alphabet','Microsoft','Amazon','TSMC','SpaceX','Saudi Aramco','Tesla','Meta'];
+const PAT=[['בעלות','שומרים 100% מהעסק כמה שיותר זמן.'],['עלות שולית אפס','בונים פעם אחת, מוכרים אלף פעמים.'],['הכנסה חוזרת','מנוי חודשי במקום פרויקט חד-פעמי.'],['הסרת חיכוך','פעולה יומיומית שהופכת לקלה פי 10.'],['השקעה מחדש','הרווח הראשון חוזר לעסק ולהשקעות.']];
+const PROB=[
+ {t:'עסקים קטנים מבזבזים 2–3 שעות ביום על הודעות ותזכורות',who:'מרפאות, מאמנים, בעלי מקצוע',why:'כלי AI ואוטומציה זולים מספיק לעסק קטן',mvp:'וואטסאפ + יומן + תשלום, אוטומטי',p:'150–400 ₪ לחודש',top:1},
+ {t:'עסקים מקומיים בלי אתר שמוכר',who:'מסעדות, סלונים, מאמנים',why:'רוב הפניות מגיעות מהטלפון, והאתר הישן לא אוסף אותן',mvp:'אתר לפי תחום עם הזמנה ו-וואטסאפ, ביום אחד',p:'2,500–5,000 ₪ + 250 ₪ לחודש',top:1},
+ {t:'יוצרים לא מרוויחים מתוכן',who:'יוצרים ומומחים',why:'יש קהל, אין מוצר',mvp:'סרטון אחד ← 10 פוסטים + ניוזלטר + דף מכירה',p:'200–600 ₪ לחודש'},
+ {t:'אין כלי עבודה טובים בעברית',who:'תסריטאים, סטודנטים, פרילנסרים',why:'הכלים הטובים באנגלית ולא מותאמים לשוק הישראלי',mvp:'חבילת תבניות ופרומפטים',p:'79–249 ₪ פעם אחת'},
+ {t:'קבוצות לא מצליחות לחלק הוצאות',who:'חברים, משפחות, צוותים',why:'טיולים בכמה מטבעות',mvp:'חלוקה אוטומטית וסגירת חשבון בלחיצה',p:'פרימיום לטיול'}];
+const PASS=[
+ {t:'מוצר דיגיטלי (תבניות)',e:5,c:'0–300 ₪',f:'1–3 חודשים',m:'2–3 שעות בשבוע',q:'חלקית: צריך שיווק',g:'מאמץ מראש'},
+ {t:'אתר נישה / שותפים',e:6,c:'0–500 ₪',f:'3–6 חודשים',m:'3–5 שעות בשבוע',q:'חלקית',g:'מאמץ מראש'},
+ {t:'מיקרו-SaaS',e:8,c:'1,000–5,000 ₪',f:'3–9 חודשים',m:'5–10 שעות בשבוע',q:'לא: צריך תמיכה',g:'מאמץ מראש'},
+ {t:'קרן מחקה מדד / דיבידנד',e:1,c:'מכל סכום',f:'1–3 חודשים',m:'כמעט 0',q:'כן, אבל קטן עד שההון גדל',g:'עם הון'}];
+const TASKS=[
+ ['שבוע 1',['לבחור נישה אחת','לבדוק 15 עסקים ולתעד בעיות','לפתוח תיק עוסק פטור','לבחור שירות אחד עם תוצאה מוגדרת']],
+ ['שבוע 2',['לבנות דוגמת עבודה אחת','לנסח הצעת מחיר קצרה','לשלוח 30 פניות אישיות','לקיים 5 שיחות']],
+ ['שבוע 3–4',['מעקב אחרי כל הצעת מחיר','לסגור לקוח ראשון בתשלום','לתעד כמה שעות הלקוח לקח','לבקש משוב ואישור להציג את העבודה']],
+ ['חודש 2',['3–5 לקוחות','להציע תחזוקה חודשית','לחשב רווח לכל לקוח','להגיע ל-5,000 ₪ בחודש']],
+ ['חודש 3',['תבנית עבודה קבועה','להשיק את מוצר הצד','3 לקוחות ריטיינר','להגיע ל-8,000–10,000 ₪ בחודש']]];
+const FIELDS=[['pPrice','מחיר פרויקט (₪)',500,20000],['pCount','פרויקטים בחודש',1,10],['rPrice','תשלום חודשי ללקוח קבוע (₪)',50,3000],['rCount','לקוחות קבועים',1,200]];
+
+let st=Object.assign({goal:'g1',pPrice:4000,pCount:1,rPrice:350,rCount:15},store.get('mp_v1',{}));
+if(!GOALS.some(g=>g.id===st.goal))st.goal='g1';
+let done=store.get('mp_tasks_v1',{});
+let log=store.get('mp_log_v1',[]);
+const goal=()=>GOALS.find(g=>g.id===st.goal);
+
+/* nav */
+const links=VIEWS.map(([id,l])=>`<a href="#${id}" data-v="${id}">${l}</a>`).join('');
+$('nav').innerHTML=links;
+/* theme: dark default, choice saved on this device */
+let theme=store.get('mp_theme_v1','dark')==='light'?'light':'dark';
+function applyTheme(){document.documentElement.dataset.theme=theme;document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#07090D':'#F4EFE4';const b=$('themeBtn');b.textContent=theme==='dark'?'☀':'☾';b.setAttribute('aria-label',theme==='dark'?'החלפה למצב בהיר':'החלפה למצב כהה')}
+applyTheme();
+$('themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';store.set('mp_theme_v1',theme);applyTheme()};
+function route(){let h=location.hash.slice(1);if(h==='calc')h='home';if(!VIEWS.some(v=>v[0]===h))h='home';
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+ document.querySelectorAll('[data-v]').forEach(a=>a.dataset.v===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.body.dataset.v=h;
+ if(location.hash==='#calc')$('calc').scrollIntoView();else window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* goals */
+const goalBtns=()=>GOALS.map(g=>`<button type="button" data-goal="${g.id}" aria-pressed="${g.id===st.goal}" title="${g.sub}"><bdi>${g.label}</bdi></button>`).join('');
+function drawGoals(){$('goals').innerHTML=goalBtns();$('goals2').innerHTML=goalBtns()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-goal]');if(b){st.goal=b.dataset.goal;save();drawGoals();calc();drawPaths()}});
+
+/* calculator */
+$('fields').innerHTML=FIELDS.map(([k,l,s,max])=>`<div class="field"><label for="${k}">${l}</label><div class="row"><input id="${k}" type="number" min="0" step="${s}" inputmode="numeric"><input type="range" id="${k}R" min="0" max="${max}" step="${s}" aria-label="${l}"></div></div>`).join('');
+FIELDS.forEach(([k])=>{$(k).oninput=e=>{st[k]=Math.max(0,+e.target.value||0);$(k+'R').value=st[k];save();calc()};$(k+'R').oninput=e=>{st[k]=+e.target.value;$(k).value=st[k];save();calc()};$(k).value=st[k];$(k+'R').value=st[k]});
+function save(){store.set('mp_v1',st)}
+function calc(){const g=goal().v,y=st.pPrice*st.pCount*12+st.rPrice*st.rCount*12;
+ $('sGoal').textContent=short(g);$('sGoalF').textContent=goal().note;$('sMonth').textContent=short(g/12);
+ $('sNow').textContent=short(y/12);$('sNowF').textContent=y>=g?'עברת את היעד לפי ההנחות':'חסר '+short((g-y)/12)+' בחודש';
+ $('rYear').textContent=short(y);
+ $('rFormula').textContent=`${fmt(st.pPrice)} × ${st.pCount} × 12 + ${fmt(st.rPrice)} × ${st.rCount} × 12 = ${fmt(y)}`;
+ const pct=g?Math.min(100,y/g*100):0;$('rBar').style.width=pct+'%';$('rBarWrap').setAttribute('aria-valuenow',Math.round(pct));
+ $('rPct').textContent=Math.round(y/g*100)+'% מהיעד';$('rGoalL').textContent='יעד: '+goal().label;
+ const need=st.rPrice>0?Math.max(0,Math.ceil((g-st.pPrice*st.pCount*12)/(st.rPrice*12))):null;
+ $('rGap').textContent=y>=g?'היעד מכוסה לפי ההנחות האלה.':need===null?'הכנס תשלום חודשי כדי לראות כמה לקוחות קבועים חסרים.':`כדי להגיע ליעד במחירים האלה: ${fmt(need)} לקוחות קבועים (עוד ${fmt(Math.max(0,need-st.rCount))}).`;
+ $('rPatur').textContent=y>122833?'מעל תקרת עוסק פטור (122,833 ₪), צריך עוסק מורשה.':'בתוך תקרת עוסק פטור (122,833 ₪).'}
+
+/* paths */
+function drawPaths(){$('pathsTitle').innerHTML='3 מסלולים ליעד <bdi>'+esc(goal().label)+'</bdi>';
+ $('pathCards').innerHTML=PATHS[st.goal].map(p=>`<article class="card${p.best?' pick':''}"><h3>${esc(p.t)}${p.best?'<span class="rec">מומלץ</span>':''}</h3><p>${esc(p.w)}</p><div class="math">${esc(p.m)}</div>
+ <dl class="dl"><dt>זמן</dt><dd>${esc(p.h)}</dd><dt>הון בהתחלה</dt><dd>${esc(p.c)}</dd><dt>סיכון</dt><dd>${esc(p.r)}</dd></dl>
+ <details><summary>5 צעדים לשבוע הקרוב</summary><ol class="steps">${p.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>
+ <div class="today"><b>3 פעולות להיום</b><ul class="today-l">${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('')}
+
+/* research, problems, passive */
+$('richT').innerHTML=RICH.map((r,i)=>`<div class="rowc"><span class="i">${i+1}</span><div class="n"><b><bdi>${r[0]}</bdi></b><span><bdi>${r[2]}</bdi></span></div><div class="v">${r[1]} <small>מיליארד $</small></div></div>`).join('');
+$('compT').innerHTML=COMP.map((c,i)=>`<div class="rowc"><span class="i">${i+1}</span><div class="n"><b><bdi>${c}</bdi></b></div></div>`).join('');
+$('patterns').innerHTML=PAT.map((p,i)=>`<div class="card"><div class="k">${i+1}</div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+$('probCards').innerHTML=PROB.map(p=>`<article class="card${p.top?' pick':''}"><h3>${p.t}${p.top?'<span class="rec">מתאים לך</span>':''}</h3><dl class="dl"><dt>מי משלם</dt><dd>${p.who}</dd><dt>למה עכשיו</dt><dd>${p.why}</dd><dt>MVP</dt><dd>${p.mvp}</dd><dt>תמחור</dt><dd>${p.p}</dd></dl></article>`).join('');
+$('passCards').innerHTML=PASS.map(p=>`<article class="card"><h3>${p.t}</h3><dl class="dl"><dt>סוג</dt><dd>${p.g}</dd><dt>מאמץ הקמה</dt><dd>${p.e} מתוך 10</dd><dt>הון</dt><dd>${p.c}</dd><dt>כסף ראשון</dt><dd>${p.f}</dd><dt>תחזוקה</dt><dd>${p.m}</dd><dt>פסיבי באמת?</dt><dd>${p.q}</dd></dl></article>`).join('');
+
+/* tasks */
+function drawTasks(){let n=0,d=0;
+ $('taskList').innerHTML=TASKS.map(([ph,items],i)=>`<div class="card" style="gap:0"><h3 style="margin-bottom:8px">${ph}</h3>${items.map((t,j)=>{const id='t'+i+'_'+j,on=!!done[id];n++;if(on)d++;return `<label class="task${on?' done':''}"><input type="checkbox" data-t="${id}"${on?' checked':''}><span>${t}</span></label>`}).join('')}</div>`).join('');
+ $('tCount').textContent=`${d} מתוך ${n}`;$('tBar').style.width=(d/n*100)+'%';$('tBarWrap').setAttribute('aria-valuenow',Math.round(d/n*100))}
+$('taskList').addEventListener('change',e=>{const id=e.target.dataset.t;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];store.set('mp_tasks_v1',done);drawTasks()});
+$('resetBtn').onclick=()=>{$('confirmBox').hidden=false};
+$('resetNo').onclick=()=>{$('confirmBox').hidden=true};
+$('resetYes').onclick=()=>{done={};store.set('mp_tasks_v1',done);drawTasks();$('confirmBox').hidden=true;toast('הסימונים אופסו')};
+function drawLog(){$('logT').innerHTML=log.length?log.map((r,i)=>`<div class="rowc entry"><div class="n"><b><bdi>${esc(r.m)}</bdi></b><span>${esc(r.n)}</span></div><span class="v">${fmt(r.i)} ₪</span><button class="btn btn-g" type="button" data-del="${i}" aria-label="מחיקת חודש ${esc(r.m)}">מחיקה</button></div>`).join(''):'<p class="cap">עוד אין רשומות. הוסף את החודש הראשון.</p>'}
+$('logForm').addEventListener('submit',e=>{e.preventDefault();log.push({m:$('lMonth').value,i:+$('lIncome').value||0,n:$('lNote').value});log.sort((a,b)=>a.m<b.m?-1:1);store.set('mp_log_v1',log);e.target.reset();drawLog();toast('נשמר')});
+$('logT').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;log.splice(+b.dataset.del,1);store.set('mp_log_v1',log);drawLog()});
+$('printBtn').onclick=()=>{try{window.print()}catch(e){}setTimeout(()=>toast('אם לא נפתח חלון הדפסה: Ctrl+P'),400)};
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('הקישור הועתק')}catch(e){toast('לא הצלחתי להעתיק. העתק מהשורה למעלה.')}};
+
+/* presentation mode */
+const SL=[
+ {h:'תוכנית המיליון',p:'מ-100 אלף ל-500 אלף ולמיליון דולר בשנה, דרך בעלות על נכסים ולא דרך עוד שעות עבודה.'},
+ {h:'מאיפה מגיע עושר',p:'9 מתוך 10 העשירים בעולם בנו או מחזיקים חברה אחת. אף אחד לא התעשר ממשכורת.',l:RICH.slice(0,5).map(r=>`${r[0]}: ${r[1]} מיליארד $ (${r[2]})`)},
+ {h:'5 דפוסים שמעתיקים',l:PAT.map(p=>p[0]+': '+p[1])},
+ {h:'שקל או דולר?',m:'100K $ ≈ 338K ₪',p:'בשער 3.38. לכן 100 אלף ₪ הוא אבן הדרך הראשונה. תקרת עוסק פטור 2026: 122,833 ₪.'},
+ ...GOALS.map(g=>({h:'יעד '+g.label,l:PATHS[g.id].map(p=>p.t+': '+p.m)})),
+ {h:'5 בעיות ששווה לפתור',l:PROB.map(p=>p.t+' ('+p.p+')')},
+ {h:'הכנסה פסיבית',p:'אין פסיבי בלי עבודה מראש או הון מראש.',l:PASS.map(p=>p.t+': '+p.q)},
+ {h:'ההחלטה',m:'10 × 4,000 + 15 × 350 × 12 = 103,000',p:'שירות ארוז לנישה אחת עם תשלום חודשי. מוצר צד: תבניות בעברית ליוצרים.'},
+ {h:'90 הימים הראשונים',l:TASKS.map(t=>t[0]+': '+t[1].slice(0,2).join(', '))},
+ {h:'נקודת עצירה',p:'אם אחרי 30 פניות אין 3 שיחות רציניות, משנים נישה או הצעה. לא מעצבים אתר יפה יותר.'}];
+$('track').innerHTML=SL.map((s,i)=>`<section class="s" aria-label="שקופית ${i+1}"><span class="no">${i+1} / ${SL.length}</span><h2>${esc(s.h)}</h2>${s.m?`<div class="m">${esc(s.m)}</div>`:''}${s.p?`<p>${esc(s.p)}</p>`:''}${s.l?`<ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</section>`).join('');
+let cur=0;const slides=()=>[...$('track').children];
+function go(i){cur=Math.max(0,Math.min(SL.length-1,i));slides()[cur].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});$('dNum').textContent=(cur+1)+' / '+SL.length}
+$('openDeck2').onclick=()=>$('openDeck').click();
+$('openDeck').onclick=()=>{$('deck').classList.add('on');document.body.style.overflow='hidden';go(0);$('track').focus()};
+const closeDeck=()=>{$('deck').classList.remove('on');document.body.style.overflow='';$('openDeck').focus()};
+$('dClose').onclick=closeDeck;$('dNext').onclick=()=>go(cur+1);$('dPrev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{if(!$('deck').classList.contains('on'))return;if(e.key==='Escape')closeDeck();if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+$('track').addEventListener('scroll',()=>{const w=$('track').clientWidth;if(w){cur=Math.round(Math.abs($('track').scrollLeft)/w);$('dNum').textContent=(cur+1)+' / '+SL.length}},{passive:true});
+
+drawGoals();calc();drawPaths();drawTasks();drawLog();route();
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
