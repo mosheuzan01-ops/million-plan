@@ -21,7 +21,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/bg-home.webp" type="image/webp">
+<script>try{var t=JSON.parse(localStorage.getItem('mp_theme_v1'));if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;var l=document.createElement('link');l.rel='preload';l.as='image';l.href='assets/bg-home-'+t+'.webp';document.head.appendChild(l)}catch(e){}</script>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root,:root[data-theme=dark]{color-scheme:dark;--bg:#0A0C10;--s1:rgba(17,20,26,.80);--s2:rgba(30,34,44,.70);--s3:rgba(52,58,72,.75);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--t1:#F3F1EB;--t2:#B4B9C3;--t3:#8E94A0;--gold:#E3B04B;--gold-t:#EBC46E;--gold-s:rgba(227,176,75,.12);--ink:#1A1405;--ok:#6CCB97;--ok-s:rgba(108,203,151,.12);--bad:#F08A7A;--bar:rgba(10,12,16,.82);--sh:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.28);--dim:rgba(3,4,6,.72)}
@@ -67,12 +67,17 @@ img,svg{display:block;max-width:100%}a{color:inherit;text-underline-offset:3px}b
 /* one background per screen: two fixed layers cross-fade, overlay only in CSS */
 .bg{position:fixed;inset:0;z-index:-1;background:var(--bg) center/cover no-repeat;opacity:0;transition:opacity .6s var(--ease)}
 .bg.on{opacity:1}
-.bg-home{background-color:#08090C;background-image:linear-gradient(180deg,rgba(8,9,12,.28),rgba(8,9,12,.58) 55%,rgba(8,9,12,.80)),url(assets/bg-home.webp)}
-.bg-ideas{background-color:#F7F2EA;background-image:linear-gradient(180deg,rgba(250,246,238,.20),rgba(250,246,238,.50) 55%,rgba(250,246,238,.72)),url(assets/bg-ideas.webp)}
-.bg-projects{background-color:#07080B;background-image:linear-gradient(180deg,rgba(7,8,11,.30),rgba(7,8,11,.62) 55%,rgba(7,8,11,.82)),url(assets/bg-projects.webp)}
-.bg-plan{background-color:#04100C;background-image:linear-gradient(180deg,rgba(4,16,12,.25),rgba(4,16,12,.55) 55%,rgba(4,16,12,.78)),url(assets/bg-plan.webp)}
-.bg-learn{background-color:#F8EFE2;background-image:linear-gradient(180deg,rgba(251,245,236,.22),rgba(251,245,236,.50) 55%,rgba(251,245,236,.70)),url(assets/bg-learn.webp)}
-body[data-v=plan]{--s1:rgba(8,24,18,.78);--s2:rgba(18,40,31,.70);--s3:rgba(40,70,56,.75)}
+.bg-home-dark{background-color:#08090C;background-image:linear-gradient(180deg,rgba(8,9,12,.28),rgba(8,9,12,.58) 55%,rgba(8,9,12,.80)),url(assets/bg-home-dark.webp)}
+.bg-home-light{background-color:#F8F3EA;background-image:linear-gradient(180deg,rgba(250,246,238,.18),rgba(250,246,238,.48) 55%,rgba(250,246,238,.70)),url(assets/bg-home-light.webp)}
+.bg-ideas-dark{background-color:#0A0A0B;background-image:linear-gradient(180deg,rgba(10,10,12,.28),rgba(10,10,12,.58) 55%,rgba(10,10,12,.80)),url(assets/bg-ideas-dark.webp)}
+.bg-ideas-light{background-color:#F7F2EA;background-image:linear-gradient(180deg,rgba(250,246,238,.18),rgba(250,246,238,.48) 55%,rgba(250,246,238,.70)),url(assets/bg-ideas-light.webp)}
+.bg-projects-dark{background-color:#07080B;background-image:linear-gradient(180deg,rgba(7,8,11,.28),rgba(7,8,11,.58) 55%,rgba(7,8,11,.80)),url(assets/bg-projects-dark.webp)}
+.bg-projects-light{background-color:#F7F4EE;background-image:linear-gradient(180deg,rgba(250,247,240,.18),rgba(250,247,240,.48) 55%,rgba(250,247,240,.70)),url(assets/bg-projects-light.webp)}
+.bg-plan-dark{background-color:#04100C;background-image:linear-gradient(180deg,rgba(4,16,12,.28),rgba(4,16,12,.58) 55%,rgba(4,16,12,.80)),url(assets/bg-plan-dark.webp)}
+.bg-plan-light{background-color:#EEF5EF;background-image:linear-gradient(180deg,rgba(244,249,244,.18),rgba(244,249,244,.48) 55%,rgba(244,249,244,.70)),url(assets/bg-plan-light.webp)}
+.bg-learn-dark{background-color:#0C0A08;background-image:linear-gradient(180deg,rgba(12,10,8,.28),rgba(12,10,8,.58) 55%,rgba(12,10,8,.80)),url(assets/bg-learn-dark.webp)}
+.bg-learn-light{background-color:#F8EFE2;background-image:linear-gradient(180deg,rgba(251,245,236,.18),rgba(251,245,236,.48) 55%,rgba(251,245,236,.70)),url(assets/bg-learn-light.webp)}
+:root[data-theme=dark] body[data-v=plan]{--s1:rgba(8,24,18,.78);--s2:rgba(18,40,31,.70);--s3:rgba(40,70,56,.75)}
 .mark{width:52px;height:52px;flex:none}
 .titled{display:flex;align-items:center;gap:14px}
 .soft{background:var(--s2);border-radius:var(--r-s);padding:14px 16px}
@@ -275,10 +280,13 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
 }
 .card.path.alt,.card.phase{padding:0}
 .path.alt{display:block}
-@media (min-width:921px){.bg-home{background-position:center 62%}.bg-ideas{background-position:center 18%}.bg-learn{background-position:center 78%}.bg-projects{background-position:center 60%}}
+@media (min-width:921px){.bg-home-dark{background-position:center 62%}.bg-home-light{background-position:center 75%}.bg-ideas-light,.bg-ideas-dark{background-position:center 18%}.bg-learn-light,.bg-learn-dark{background-position:center 78%}.bg-projects-dark,.bg-projects-light{background-position:center 65%}}
 @media (max-width:420px){.fields{grid-template-columns:minmax(0,1fr)}.pats{grid-template-columns:minmax(0,1fr)}}
 /* presentation */
-#deck{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;color:#F4F2EC;background:#060A16 no-repeat center/cover;background-image:linear-gradient(rgba(8,9,12,.40),rgba(8,9,12,.72)),url(assets/bg-home.webp)}
+#deck{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;color:#F4F2EC;background:#08090C no-repeat center/cover;background-image:linear-gradient(rgba(8,9,12,.40),rgba(8,9,12,.72)),url(assets/bg-home-dark.webp)}
+:root[data-theme=light] #deck{color:#141925;background-color:#F8F3EA;background-image:linear-gradient(rgba(250,246,238,.35),rgba(250,246,238,.72)),url(assets/bg-home-light.webp)}
+:root[data-theme=light] #deck .s p,:root[data-theme=light] #deck .s li{color:#3E4556}:root[data-theme=light] #deck .s .m,:root[data-theme=light] #deck .s .no{color:#8A5F0E}
+:root[data-theme=light] #deck .ctl .btn-s{background:rgba(255,255,255,.7);border-color:rgba(20,25,40,.15);color:#141925}:root[data-theme=light] #deck .ctl span{color:#4A5163}
 #deck.on{display:flex}
 #deck .slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 #deck .s{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:8vh 10vw}
@@ -317,6 +325,7 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
 <nav class="nav" id="nav" aria-label="ניווט ראשי"></nav>
 <div class="top-end">
 <button class="btn btn-s help-b" type="button" id="helpBtn"><svg class="ico"><use href="#i-help"/></svg><span>הסבר</span><b class="sr">הפעלת הסבר על האתר</b></button>
+<button class="btn btn-s ib" type="button" id="themeBtn" aria-label="החלפה למצב בהיר"><svg class="ico"><use href="#i-sun"/></svg></button>
 <button class="btn btn-s ib deckb" type="button" id="openDeck" aria-label="מצב מצגת"><svg class="ico"><use href="#i-play"/></svg></button>
 </div></div>
 </header>
@@ -650,11 +659,17 @@ function chart(vals,goalM,h=150){const W=600,H=h,pad=22,max=Math.max(goalM*1.15,
 /* nav */
 $('nav').innerHTML=VIEWS.map(([id,l,ic])=>`<a href="#${id}" data-v="${id}">${svg(ic)}${l}</a>`).join('');
 $('tabs').innerHTML=VIEWS.map(([id,l,ic])=>`<a href="#${id}" data-v="${id}">${svg(ic)}${l}</a>`).join('');
-const SCHEME={home:'dark',ideas:'light',projects:'dark',plan:'dark',learn:'light'};
-let bgCur=null;
-function setBg(v){if(bgCur===v)return;const a=$('bgA'),b=$('bgB'),next=a.classList.contains('on')?b:a,prev=next===a?b:a;
- next.className='bg bg-'+v;void next.offsetWidth;next.classList.add('on');prev.classList.remove('on');bgCur=v;
- document.documentElement.dataset.theme=SCHEME[v];document.querySelector('meta[name=theme-color]').content=SCHEME[v]==='dark'?'#0A0C10':'#F5F1E8'}
+let theme=document.documentElement.dataset.theme==='light'?'light':'dark',bgCur=null,bgWant=null;
+const bgUrl=(v,t)=>`assets/bg-${v}-${t}.webp`;
+function setBg(v){const key=v+'-'+theme;if(bgCur===key)return;bgWant=key;const img=new Image();img.src=bgUrl(v,theme);
+ (img.decode?img.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(bgWant!==key)return;
+  const a=$('bgA'),b=$('bgB'),next=a.classList.contains('on')?b:a,prev=next===a?b:a;
+  next.className='bg bg-'+key;void next.offsetWidth;next.classList.add('on');prev.classList.remove('on');bgCur=key})}
+function applyTheme(){document.documentElement.dataset.theme=theme;document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#0A0C10':'#F5F1E8';
+ const b=$('themeBtn');b.innerHTML=svg(theme==='dark'?'i-sun':'i-moon');b.setAttribute('aria-label',theme==='dark'?'החלפה למצב בהיר':'החלפה למצב כהה');
+ setBg(document.body.dataset.v||'home')}
+function warmBg(){(window.requestIdleCallback||setTimeout)(()=>['home','ideas','projects','plan','learn'].forEach(n=>{const i=new Image();i.src=bgUrl(n,theme)}))}
+$('themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';store.set('mp_theme_v1',theme);applyTheme();warmBg()};
 const OLD={calc:'projects',paths:'plan',tasks:'plan',research:'learn',problems:'learn',passive:'learn'};
 function route(){let h=location.hash.slice(1);if(OLD[h])h=OLD[h];if(!VIEWS.some(v=>v[0]===h))h='home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
@@ -849,10 +864,10 @@ $('dClose').onclick=closeDeck;$('dNext').onclick=()=>go(cur+1);$('dPrev').onclic
 addEventListener('keydown',e=>{if(!$('deck').classList.contains('on'))return;if(e.key==='Escape')closeDeck();if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
 $('track').addEventListener('scroll',()=>{const w=$('track').clientWidth;if(w){cur=Math.round(Math.abs($('track').scrollLeft)/w);$('dNum').textContent=(cur+1)+' / '+SL.length}},{passive:true});
 
-drawGoals();drawAll();drawLog();route();
+drawGoals();drawAll();drawLog();route();applyTheme();
 if(!store.get('mp_tour_v1',0))setTimeout(tourOpen,500);
 /* warm the other backgrounds after first paint so page switches never flash */
-addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(()=>['ideas','projects','plan','learn','home'].forEach(n=>{const i=new Image();i.src='assets/bg-'+n+'.webp'})));
+addEventListener('load',warmBg);
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
