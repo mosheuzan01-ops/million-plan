@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>תוכנית המיליון</title>
-<meta name="description" content="תוכנית אישית להגדלת הכנסה ב-3 שלבים: 100 אלף, 500 אלף ומיליון דולר בשנה. מחשבון, מסלולים, תחקיר ומשימות.">
-<meta name="theme-color" content="#07090D">
+<meta name="description" content="רעיונות להגדלת הכנסה, פרויקטים עם צפי הכנסה ותוכנית פעולה פשוטה. מ-100 אלף למיליון דולר בשנה.">
+<meta name="theme-color" content="#0A0C10">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="תוכנית המיליון">
-<meta property="og:description" content="מ-100 אלף למיליון דולר בשנה. כל מספר מגיע עם החישוב שלו.">
+<meta property="og:description" content="רעיונות, פרויקטים וצפי הכנסה. כל מספר מגיע עם החישוב שלו.">
 <meta property="og:image" content="assets/og.jpg">
 <meta property="og:locale" content="he_IL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="תוכנית המיליון">
-<meta name="twitter:description" content="מ-100 אלף למיליון דולר בשנה. כל מספר מגיע עם החישוב שלו.">
+<meta name="twitter:description" content="רעיונות, פרויקטים וצפי הכנסה. כל מספר מגיע עם החישוב שלו.">
 <meta name="twitter:image" content="assets/og.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -22,329 +22,420 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/coin.webp">
 <style>
-:root,:root[data-theme=dark]{color-scheme:dark;--bg:#07090D;--glass:rgba(16,19,26,.58);--glass2:rgba(255,255,255,.05);--line:rgba(255,255,255,.09);--hi:rgba(255,255,255,.06);--t1:#F4F2EC;--t2:#B9BDC7;--t3:#8D93A0;--gold:#E3B04B;--gold2:#F6D58A;--gold-t:#EBC46E;--ink:#1A1405;--bar:rgba(9,11,15,.72);--shadow:0 20px 50px rgba(0,0,0,.35)}
-:root[data-theme=light]{color-scheme:light;--bg:#F4EFE4;--glass:rgba(255,255,255,.66);--glass2:rgba(16,25,46,.04);--line:rgba(16,25,46,.10);--hi:rgba(255,255,255,.7);--t1:#121826;--t2:#475066;--t3:#646B7D;--gold:#E3B04B;--gold2:#F6D58A;--gold-t:#8A5F0E;--ink:#1A1405;--bar:rgba(250,246,238,.78);--shadow:0 20px 50px rgba(60,45,10,.10)}
-.dk{--glass:rgba(10,14,16,.55);--glass2:rgba(255,255,255,.05);--line:rgba(255,255,255,.10);--hi:rgba(255,255,255,.06);--t1:#F4F2EC;--t2:#C3C7CF;--t3:#9AA0AC;--gold-t:#EBC46E;color:var(--t1)}
-:root{--r1:10px;--r2:14px;--r3:22px;--fb:Heebo,system-ui,sans-serif}
+:root,:root[data-theme=dark]{color-scheme:dark;--bg:#0A0C10;--s1:#12151B;--s2:#191D25;--s3:#222732;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--t1:#F3F1EB;--t2:#B4B9C3;--t3:#8E94A0;--gold:#E3B04B;--gold-t:#EBC46E;--gold-s:rgba(227,176,75,.12);--ink:#1A1405;--ok:#6CCB97;--ok-s:rgba(108,203,151,.12);--bad:#F08A7A;--bar:rgba(10,12,16,.82);--sh:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.28);--dim:rgba(3,4,6,.72)}
+:root[data-theme=light]{color-scheme:light;--bg:#F5F1E8;--s1:#FFFFFF;--s2:#FAF7F0;--s3:#F0EADC;--line:rgba(20,25,40,.10);--line2:rgba(20,25,40,.18);--t1:#141925;--t2:#4A5163;--t3:#5D6476;--gold:#E3B04B;--gold-t:#8A5F0E;--gold-s:rgba(227,176,75,.16);--ink:#1A1405;--ok:#1F8A55;--ok-s:rgba(31,138,85,.10);--bad:#B4412F;--bar:rgba(250,247,240,.86);--sh:0 1px 2px rgba(60,45,10,.06),0 12px 32px rgba(60,45,10,.08);--dim:rgba(20,16,8,.55)}
+:root{--r:14px;--r-s:10px;--fb:Heebo,system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
 *,*::before,*::after{box-sizing:border-box}*{margin:0;min-width:0}
-html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%;scrollbar-color:var(--s3) var(--bg)}
 body{background:var(--bg);color:var(--t1);font:400 16px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
-img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
-.w{max-width:1160px;margin-inline:auto;padding-inline:24px}
+::selection{background:var(--gold);color:var(--ink)}
+img,svg{display:block;max-width:100%}a{color:inherit;text-underline-offset:3px}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.w{max-width:1120px;margin-inline:auto;padding-inline:24px}
 .num{font-variant-numeric:tabular-nums}
-/* one background per screen, fixed behind everything, overlay in CSS */
-.bgl{position:fixed;inset:0;z-index:-1;background:var(--bg) no-repeat center top/cover;transition:opacity .4s}
-body[data-v=home] .bgl{background-image:radial-gradient(55% 40% at 50% 18%,rgba(227,176,75,.16),transparent 70%),linear-gradient(180deg,rgba(7,9,13,.15),rgba(7,9,13,.55) 55%,#07090D),url(assets/bg1.webp)}
-:root[data-theme=light] body[data-v=home] .bgl{background-image:radial-gradient(55% 40% at 50% 18%,rgba(227,176,75,.18),transparent 70%),linear-gradient(180deg,rgba(244,239,228,.05),rgba(244,239,228,.55) 60%,#F4EFE4),url(assets/bg2.webp)}
-body[data-v=paths] .bgl{background-image:linear-gradient(180deg,rgba(4,12,10,.20),rgba(4,12,10,.62) 55%,#040C0A),url(assets/bg3.webp)}
-body[data-v=passive] .bgl{background-image:linear-gradient(180deg,rgba(4,10,8,.15),rgba(4,10,8,.60) 50%,#040A08),url(assets/bg5.webp)}
-body[data-v=research] .bgl,body[data-v=problems] .bgl,body[data-v=tasks] .bgl{background-image:radial-gradient(60% 45% at 85% 0%,rgba(227,176,75,.10),transparent 70%),radial-gradient(50% 40% at 0% 30%,rgba(40,90,70,.14),transparent 70%)}
-body[data-v=paths],body[data-v=passive]{background:#040C0A}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* top bar */
-.top{position:sticky;top:0;z-index:30;background:var(--bar);backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid var(--line)}
-.top .w{display:flex;align-items:center;gap:28px;height:64px}
+.top{position:sticky;top:0;z-index:30;background:var(--bar);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:24px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none;white-space:nowrap}
-.logo img{width:30px;height:30px}
-.logo span{color:var(--gold-t)}
+.logo img{width:30px;height:30px}.logo span{color:var(--gold-t)}
 .nav{display:flex;gap:2px}
-.nav a{padding:8px 12px;border-radius:999px;font-size:14.5px;font-weight:500;color:var(--t2);text-decoration:none}
+.nav a{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-size:15px;font-weight:500;color:var(--t2);text-decoration:none;transition:color .2s,background .2s}
+.nav a .ico{width:18px;height:18px}
 .nav a:hover{color:var(--t1)}
-.nav a[aria-current]{color:var(--t1);background:var(--glass2);box-shadow:inset 0 0 0 1px var(--line)}
+.nav a[aria-current]{color:var(--t1);background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
 .top-end{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:700 15px var(--fb);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s,background .15s,box-shadow .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid transparent;font:700 15px var(--fb);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s var(--ease),background .2s,border-color .2s,color .2s}
 .btn:active{transform:scale(.97)}
-.btn-p{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#C8922E);color:var(--ink);box-shadow:0 8px 24px rgba(227,176,75,.28),inset 0 1px 0 rgba(255,255,255,.5)}
-.btn-p:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(227,176,75,.36),inset 0 1px 0 rgba(255,255,255,.5)}
-.btn-s{background:var(--glass);border-color:var(--line);color:var(--t1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.btn-s:hover{background:var(--glass2)}
-.btn-g{background:transparent;color:var(--t2)}.btn-g:hover{color:var(--t1)}
-.btn-lg{min-height:54px;padding:0 30px;font-size:17px}
-.ib{width:44px;padding:0;border-radius:50%;background:var(--glass);border-color:var(--line)}
-/* glass */
-.glass,.card,.rowc{background:var(--glass);border:1px solid var(--line);border-radius:var(--r3);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:var(--shadow),inset 0 1px 0 var(--hi)}
+.btn-p{background:var(--gold);color:var(--ink);box-shadow:0 6px 18px rgba(227,176,75,.22)}
+.btn-p:hover{background:#EDBE5E}
+.btn-s{background:var(--s2);border-color:var(--line2);color:var(--t1)}.btn-s:hover{background:var(--s3)}
+.btn-g{background:transparent;color:var(--t2);padding:0 12px}.btn-g:hover{color:var(--t1);background:var(--s2)}
+.btn-lg{min-height:52px;padding:0 26px;font-size:16.5px}
+.btn-sm{min-height:36px;padding:0 14px;font-size:14px}
+.ib{width:44px;padding:0}
+.btn[hidden]{display:none}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.help-b{gap:6px;padding:0 14px 0 12px}
+/* surfaces */
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.soft{background:var(--s2);border-radius:var(--r-s);padding:14px 16px}
 /* views */
-.view{display:none;padding-bottom:40px}.view.on{display:block;animation:vin .45s ease both}
-@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-/* hero */
-.hero{min-height:calc(100dvh - 64px);display:flex;align-items:center;text-align:center;padding:48px 0 72px}
-.hero .w{width:100%}
-.medal{position:relative;width:216px;height:216px;margin:0 auto 36px;display:grid;place-items:center}
-.medal::before{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,rgba(246,213,138,.30),rgba(227,176,75,.08) 55%,transparent 70%);animation:glow 5s ease-in-out infinite}
-.medal::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(227,176,75,.35)}
-.medal img{position:relative;width:200px;height:200px;filter:drop-shadow(0 26px 40px rgba(0,0,0,.45));animation:float 7s ease-in-out infinite}
-@keyframes glow{50%{opacity:.6;transform:scale(.96)}}
-@keyframes float{50%{transform:translateY(-6px)}}
-.hero h1{font:900 clamp(48px,8.4vw,108px)/1 var(--fb);letter-spacing:-.025em}
-.hero h1 em{font-style:normal;background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#B8822A);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lead{margin:22px auto 0;max-width:620px}
-.lead{font-size:clamp(17px,1.9vw,21px);color:var(--t2);line-height:1.55}
-.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.facts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:40px}
-.fact{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 18px;font-size:14px;color:var(--t2)}
-.fact b{color:var(--t1);font-weight:700}
-.fact img{width:22px;height:22px}
-/* page heads */
-.ph{padding:72px 0 36px}
-.ph h1{font:800 clamp(38px,5.4vw,64px)/1.06 var(--fb);letter-spacing:-.02em}
-.ph .lead{margin-top:14px;max-width:640px}
-.ph-ic{display:flex;align-items:center;gap:16px}
-.ph-ic img{width:60px;height:60px;flex:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
-/* sections */
-.sec{padding:28px 0 56px}
-.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-h2{font:800 clamp(26px,3vw,36px)/1.15 var(--fb);letter-spacing:-.015em}
-.sh p{color:var(--t2);margin-top:6px}
-h2.ic{display:flex;align-items:center;gap:12px}h2.ic img{width:36px;height:36px}
-h3{font:700 19px/1.3 var(--fb)}
+.view{display:none;padding-bottom:56px}.view.on{display:block;animation:vin .5s var(--ease) both}
+@keyframes vin{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ph{padding:56px 0 28px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ph h1{font:800 clamp(32px,4.4vw,50px)/1.08 var(--fb);letter-spacing:-.025em;text-wrap:balance}
+.lead{font-size:clamp(16.5px,1.6vw,19px);color:var(--t2);line-height:1.55;margin-top:10px;max-width:640px;text-wrap:pretty}
+.sec{margin-top:40px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+h2{font:800 clamp(22px,2.4vw,28px)/1.2 var(--fb);letter-spacing:-.015em}
+h3{font:700 18px/1.35 var(--fb)}
+.muted{color:var(--t2)}.cap{font-size:13.5px;color:var(--t3)}
+.link{display:inline-flex;align-items:center;gap:6px;color:var(--gold-t);font-weight:700;font-size:15px;text-decoration:none;min-height:44px}
+.link:hover{text-decoration:underline}
+.link .ico{width:16px;height:16px}
+/* home hero */
+.hero{position:relative;padding:56px 0 8px}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:32px;align-items:center}
+.hero h1{font:900 clamp(40px,6.4vw,80px)/1 var(--fb);letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--gold-t)}
+.coin{width:168px;height:168px;filter:drop-shadow(0 22px 34px rgba(0,0,0,.45));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px) rotate(-2deg)}}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 /* segmented */
-.seg{display:inline-flex;gap:4px;padding:5px;border-radius:999px}
-.seg button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--t2);font-weight:700;font-size:14.5px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--s2);border:1px solid var(--line)}
+.seg button{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--t2);font-weight:700;font-size:14.5px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
 .seg button:hover{color:var(--t1)}
-.seg button[aria-pressed=true]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink);box-shadow:0 6px 16px rgba(227,176,75,.25)}
-/* kpis */
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.kpi{padding:28px 30px}.kpi+.kpi{border-inline-start:1px solid var(--line)}
-.kpi .l{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--t2);font-weight:500}
-.kpi .l img{width:20px;height:20px}
-.kpi .v{font:800 clamp(32px,3.6vw,46px)/1.05 var(--fb);letter-spacing:-.02em;margin:12px 0 6px}
-.kpi .v.g{background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-:root[data-theme=light] .kpi .v.g{background:none;color:var(--gold-t)}
-.cap{font-size:13px;color:var(--t3)}
-.track{height:6px;background:var(--glass2);border-radius:99px;overflow:hidden;margin-top:16px;box-shadow:inset 0 0 0 1px var(--line)}
-.track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s}
-/* grids & cards */
-.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
-.card{padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-2px)}
-.card.pick{border-color:rgba(227,176,75,.55);box-shadow:var(--shadow),inset 0 1px 0 var(--hi),0 0 0 1px rgba(227,176,75,.25)}
-.card h3 .rec{display:block;font-size:13px;font-weight:700;color:var(--gold-t);margin-bottom:4px}
-.card p{color:var(--t2);font-size:15.5px}
-.dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14.5px}
-.dl dt{color:var(--t3)}.dl dd{color:var(--t1);font-weight:500}
-.math{direction:ltr;text-align:right;font:700 16px/1.4 var(--fb);font-variant-numeric:tabular-nums;color:var(--gold-t);background:var(--glass2);border:1px solid var(--line);border-radius:var(--r1);padding:10px 14px}
-details{border-top:1px solid var(--line);padding-top:4px}
-summary{cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";margin-inline-start:auto;color:var(--gold-t);font-size:20px}
-details[open] summary::after{content:"−"}
-ol.steps,ul.today-l{padding-inline-start:20px;font-size:15px;color:var(--t2);display:grid;gap:6px}
-.today{background:var(--glass2);border:1px solid var(--line);border-radius:var(--r2);padding:14px 16px}
-.today b{display:block;font-size:14px;margin-bottom:6px;color:var(--gold-t)}
-/* calculator */
-.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}
-.calc .glass{padding:30px}
-.field+.field{margin-top:22px}
-.field label{display:block;font-weight:600;font-size:14.5px;color:var(--t2);margin-bottom:8px}
-.field .row{display:flex;gap:16px;align-items:center}
-.field input[type=number]{width:130px;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r2);background:var(--glass2);color:var(--t1);font:700 17px var(--fb);font-variant-numeric:tabular-nums}
-.field input[type=range]{flex:1;accent-color:var(--gold);min-height:44px}
-.res{display:flex;flex-direction:column}
-.res .l{font-size:14.5px;color:var(--t2);font-weight:500}
-.res .big{font:900 clamp(46px,5.4vw,68px)/1 var(--fb);letter-spacing:-.03em;margin:14px 0 10px;background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#B8822A);-webkit-background-clip:text;background-clip:text;color:transparent}
-:root[data-theme=light] .res .big{color:var(--gold-t);background:none}
-.res .f{direction:ltr;text-align:right;font-size:13.5px;color:var(--t3);font-variant-numeric:tabular-nums}
-.res .row2{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:15px}
-.res .note{font-size:15px;color:var(--t2);margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
-.res .tax{font-size:13.5px;color:var(--t3);margin-top:8px}
-.choice{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 28px;margin-top:16px}
-.choice p{color:var(--t2)}.choice b{color:var(--t1)}
-/* rows */
-.rows{display:grid;gap:8px}
-.rowc{display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:var(--r2)}
-.rowc .i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--gold-t);background:var(--glass2);box-shadow:inset 0 0 0 1px var(--line);flex:none}
-.rowc .n{flex:1}.rowc .n b{display:block;font-weight:700}.rowc .n span{font-size:13px;color:var(--t3)}
-.rowc .v{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rowc .v small{font-weight:500;color:var(--t3);font-size:13px}
-details.person{display:block;padding:0;border-top:1px solid var(--line)}details.person summary{display:flex;align-items:center;gap:16px;padding:14px 20px;min-height:60px}details.person summary::after{margin-inline-start:4px;transition:transform .2s}details.person .n{flex:1}details.person .n b{display:block}details.person .n span{font-size:13px;color:var(--t3)}details.person p{padding:0 64px 18px 20px;font-size:15px;color:var(--t2);line-height:1.6}details.person[open]{border-color:rgba(227,176,75,.45)}details.person:hover{border-color:rgba(227,176,75,.3)}
-.src{font-size:13px;color:var(--t3);margin-top:12px}
-.pat .k{font:900 34px/1 var(--fb);color:var(--gold-t)}
-.note-card{padding:22px 28px;margin-top:18px;color:var(--t2)}.note-card b{color:var(--t1)}
-.link-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 28px;margin-top:18px;text-decoration:none}
-.link-card b{font-size:18px}
-/* tasks */
-.prog{display:flex;align-items:center;gap:16px;padding:18px 24px;margin-bottom:16px}
-.prog .track{flex:1;margin:0}
-.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);min-height:44px;cursor:pointer;font-size:15.5px}
-.task input{width:20px;height:20px;margin-top:3px;accent-color:var(--gold);flex:none}
-.task.done span{text-decoration:line-through;color:var(--t3)}
-.log{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:12px;align-items:end;padding:24px}
-.log label{font-size:14px;color:var(--t2);font-weight:600;display:grid;gap:6px}
-.log input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r2);background:var(--glass2);color:var(--t1);font:16px var(--fb)}
-.entries{display:grid;gap:8px;margin-top:14px}
-.entry .v{color:var(--gold-t)}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+/* goal / forecast */
+.fc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.fc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.big{font:900 clamp(40px,5vw,60px)/1 var(--fb);letter-spacing:-.03em;color:var(--gold-t);margin:10px 0 8px}
+.stat-l{font-size:14.5px;color:var(--t2);font-weight:500}
+.track{height:8px;background:var(--s3);border-radius:99px;overflow:hidden;margin-top:14px}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:var(--gold);transition:width .6s var(--ease)}
+.verdict{margin-top:16px;padding:12px 14px;border-radius:var(--r-s);font-size:15px;font-weight:500;background:var(--s2)}
+.verdict.ok{background:var(--ok-s);color:var(--ok)}
+.chart{width:100%;height:auto;overflow:visible}
+.chart .b{fill:var(--gold);opacity:.85}.chart .b.z{fill:var(--s3);opacity:1}
+.chart .gl{stroke:var(--t3);stroke-dasharray:4 4;stroke-width:1}
+.chart text{fill:var(--t3);font:500 11px var(--fb)}
+.chart .gt{fill:var(--t2);font-weight:700}
+.empty{text-align:center;padding:36px 24px}
+.empty h3{margin-bottom:6px}.empty p{color:var(--t2);max-width:440px;margin:0 auto 18px}
+/* steps (checkable) */
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;font-size:15.5px;min-height:48px}
+.check:first-child{border-top:0}
+.check input{appearance:none;width:22px;height:22px;margin-top:1px;border:1.5px solid var(--line2);border-radius:7px;flex:none;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.check input::after{content:"";width:10px;height:6px;border:2px solid var(--ink);border-top:0;border-inline-end:0;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.check input:checked{background:var(--gold);border-color:var(--gold)}.check input:checked::after{opacity:1}
+.check.done span{text-decoration:line-through;color:var(--t3)}
+.check small{display:block;font-size:13px;color:var(--t3)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.mini{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line);text-decoration:none}
+.mini:first-of-type{border-top:0}
+.mini b{display:block;font-weight:700}.mini span{font-size:13.5px;color:var(--t3)}
+.mini .v{margin-inline-start:auto;font-weight:800;color:var(--gold-t);white-space:nowrap;font-size:15px}
+/* ideas */
+.math{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.math p{max-width:700px;color:var(--t2)}.math b{color:var(--t1)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 16px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--t2);font-weight:600;font-size:14.5px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{color:var(--t1)}
+.chip[aria-pressed=true]{background:var(--t1);border-color:var(--t1);color:var(--bg)}
+.ideas{display:grid;gap:12px}
+.idea{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s}
+.idea[open]{border-color:var(--line2)}
+.idea.best{border-color:rgba(227,176,75,.45)}
+.idea summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 24px;gap:8px 24px;align-items:center;padding:20px 24px}
+.idea summary::-webkit-details-marker{display:none}
+.idea .tt{font:700 18.5px/1.35 var(--fb)}
+.idea .tt mark{display:inline-block;margin-inline-start:8px;padding:2px 8px;border-radius:6px;background:var(--gold-s);color:var(--gold-t);font-size:12.5px;font-weight:700;vertical-align:3px}
+.idea .one{color:var(--t2);font-size:15px;margin-top:4px}
+.idea .meta{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font-size:13.5px;color:var(--t3)}
+.idea .meta b{color:var(--t2);font-weight:600}
+.idea .inc{text-align:start}.idea .inc b{display:block;font:800 19px/1.2 var(--fb);color:var(--gold-t);white-space:nowrap}.idea .inc span{font-size:12.5px;color:var(--t3)}
+.chev{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;width:20px;height:20px;transition:transform .3s var(--ease);color:var(--t3)}
+details[open]>summary .chev{transform:rotate(180deg)}
+.idea .body{padding:0 24px 24px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px}
+.idea h4{font-size:14px;color:var(--t3);font-weight:700;margin-bottom:8px}
+.idea ol{padding-inline-start:20px;display:grid;gap:8px;font-size:15.5px}
+.idea ol li::marker{color:var(--gold-t);font-weight:800}
+.src{font-size:13px;color:var(--t3);margin-top:8px}.src a{color:var(--t2)}
+.idea .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.fund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fund .card{padding:20px}.fund h3{font-size:16.5px;margin-bottom:6px}.fund p{font-size:14.5px;color:var(--t2)}
+/* projects */
+.plist{display:grid;gap:12px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center}
+.proj .k{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px}
+.proj .k div{font-size:13px;color:var(--t3)}.proj .k b{display:block;font-size:18px;color:var(--t1);font-weight:800}
+.proj .row{display:flex;gap:4px;margin-top:12px;margin-inline-start:-12px}
+.type-l{font-size:13px;color:var(--gold-t);font-weight:700}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:16px;align-items:start}
+.editor .card{padding:26px}
+.form{display:grid;gap:18px}
+.fg{display:grid;gap:14px;padding-top:18px;border-top:1px solid var(--line)}
+.fg>b{font-size:14px;color:var(--t2)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f label{display:block;font-size:14px;font-weight:600;color:var(--t2);margin-bottom:6px}
+.f input,.f select{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line2);border-radius:var(--r-s);background:var(--s2);color:var(--t1);font-size:16px;font-variant-numeric:tabular-nums;transition:border-color .2s}
+.f input:focus{outline:none;border-color:var(--gold)}
+.f small{display:block;font-size:12.5px;color:var(--t3);margin-top:4px}
+.f.err input{border-color:var(--bad)}.f.err small{color:var(--bad)}
+.preview{position:sticky;top:84px}
+.preview .row2{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.preview .row2 b{font-variant-numeric:tabular-nums}
+.formula{direction:ltr;text-align:right;font-size:13px;color:var(--t3);font-variant-numeric:tabular-nums;margin-top:8px}
+.ed-acts{display:flex;gap:8px;flex-wrap:wrap}
+/* plan */
+.paths{display:grid;gap:12px}
+.path{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.path .tag{font-size:13px;font-weight:700;color:var(--gold-t);margin-bottom:4px}
+.path .m{direction:ltr;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--gold-t);margin-top:12px;font-size:15px}
+.path dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px;margin-top:12px}.path dt{color:var(--t3)}
+.path ul{padding-inline-start:18px;display:grid;gap:6px;font-size:15px;color:var(--t2)}
+.path.alt{padding:0}.path.alt summary{padding:18px 24px;display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;font-weight:700}
+.path.alt summary::-webkit-details-marker{display:none}.path.alt summary .chev{margin-inline-start:auto}
+.path.alt .in{padding:0 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.phase{padding:0}
+.phase summary{display:flex;align-items:center;gap:14px;padding:16px 24px;cursor:pointer;list-style:none;min-height:60px}
+.phase summary::-webkit-details-marker{display:none}
+.phase summary b{font-size:16.5px}.phase summary .cap{margin-inline-start:auto}
+.phase .in{padding:0 24px 12px}
+.pdot{width:10px;height:10px;border-radius:50%;background:var(--s3);flex:none}.pdot.half{background:var(--gold)}.pdot.full{background:var(--ok)}
+.phases{display:grid;gap:10px}
+.stop{margin-top:16px;font-size:15px;color:var(--t2)}.stop b{color:var(--t1)}
+.log{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:12px;align-items:end}
+.entries{display:grid;gap:0;margin-top:12px}
+.entry{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.entry .n{flex:1}.entry .n b{display:block}.entry .n span{font-size:13.5px;color:var(--t3)}
+.entry .v{font-weight:800;color:var(--gold-t)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.toast{position:fixed;bottom:100px;inset-inline:0;margin-inline:auto;width:max-content;max-width:90vw;background:var(--t1);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:70}
-.toast.on{opacity:1;transform:none}
+/* learn */
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.rows{display:grid}
+.person{border-top:1px solid var(--line)}.person:first-child{border-top:0}
+.person summary{display:flex;align-items:center;gap:14px;padding:14px 0;cursor:pointer;list-style:none;min-height:56px}
+.person summary::-webkit-details-marker{display:none}
+.person .i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--gold-t);background:var(--s2);flex:none}
+.person .n{flex:1}.person .n b{display:block}.person .n span{font-size:13px;color:var(--t3)}
+.person .v{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.person .v small{font-weight:500;color:var(--t3);font-size:12.5px}
+.person p{padding:0 42px 16px 0;color:var(--t2);font-size:15px}
+.pats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.pats .card{padding:20px}.pats h3{font-size:16.5px;margin-bottom:4px}.pats p{font-size:14.5px;color:var(--t2)}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px;margin-top:12px}.dl dt{color:var(--t3)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note{margin-top:14px;color:var(--t2);font-size:15px}.note b{color:var(--t1)}
 footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
+.toast{position:fixed;bottom:104px;inset-inline:0;margin-inline:auto;width:max-content;max-width:90vw;background:var(--t1);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .3s var(--ease);pointer-events:none;z-index:95}
+.toast.on{opacity:1;transform:none}
+/* tour */
+#tour{position:fixed;inset:0;z-index:90;display:none}
+#tour.on{display:block}
+#tour .veil{position:fixed;inset:0;background:var(--dim)}
+#tour.has-spot .veil{background:transparent}
+#tour .spot{position:fixed;border-radius:16px;box-shadow:0 0 0 2px var(--gold),0 0 0 200vmax var(--dim);transition:top .45s var(--ease),left .45s var(--ease),width .45s var(--ease),height .45s var(--ease);pointer-events:none;display:none}
+#tour.has-spot .spot{display:block}
+#tour .pop{position:fixed;width:min(380px,calc(100vw - 32px));background:var(--s1);border:1px solid var(--line2);border-radius:18px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.45);transition:top .45s var(--ease),left .45s var(--ease)}
+#tour .pop:focus{outline:none}
+#tour .pop.center{top:50%;left:50%;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 32px));padding:30px}
+#tour .pop img{width:64px;height:64px;margin-bottom:16px}
+#tour .pop h2{font-size:22px;margin-bottom:8px}
+#tour .pop p{color:var(--t2);font-size:15.5px}
+#tour .tnav{display:flex;align-items:center;gap:8px;margin-top:20px}
+#tour .dots{display:flex;gap:5px;margin-inline-end:auto}
+#tour .dots i{width:6px;height:6px;border-radius:99px;background:var(--s3);transition:width .3s var(--ease),background .3s}
+#tour .dots i.on{width:18px;background:var(--gold)}
 /* bottom tab bar (mobile) */
 .tabs{display:none}
-@media (max-width:900px){
- .nav,.top .deckb{display:none}
- .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:12px;inset-inline:12px;z-index:40;padding:6px;border-radius:24px;background:var(--bar);border:1px solid var(--line);backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);box-shadow:0 12px 30px rgba(0,0,0,.3);padding-bottom:max(6px,env(safe-area-inset-bottom))}
+@media (max-width:920px){
+ .nav,.deckb{display:none}
+ .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:12px;inset-inline:12px;z-index:40;padding:6px;border-radius:24px;background:var(--bar);border:1px solid var(--line);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);box-shadow:0 12px 30px rgba(0,0,0,.3);padding-bottom:max(6px,env(safe-area-inset-bottom))}
  .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:18px;font-size:11.5px;font-weight:600;color:var(--t3);text-decoration:none;min-height:52px}
- .tabs svg{width:23px;height:23px}
- .tabs a[aria-current]{color:var(--gold-t);background:var(--glass2)}
+ .tabs .ico{width:23px;height:23px}
+ .tabs a[aria-current]{color:var(--gold-t);background:var(--s2)}
  body{padding-bottom:96px}
- .g2,.g3,.g5,.calc,.kpis{grid-template-columns:minmax(0,1fr)}
- .kpi+.kpi{border-inline-start:0;border-top:1px solid var(--line)}
- .kpi,.calc .glass{padding:22px}
- .hero{min-height:calc(100dvh - 64px - 96px);padding:24px 0 40px}
- .medal{width:168px;height:168px;margin-bottom:28px}.medal img{width:156px;height:156px}
- .ph{padding:44px 0 24px}.ph-ic img{width:48px;height:48px}
- .seg{display:flex;width:100%}.seg button{flex:1;padding:0 6px;font-size:13.5px}
- .ctas .btn{flex:1 1 240px}
- .log{grid-template-columns:1fr 1fr}.log .wide{grid-column:1/-1}
- .choice,.link-card{flex-direction:column;align-items:stretch}
- .field input[type=number]{width:108px}
+ .w{padding-inline:18px}
  .top .w{gap:12px}
+ .help-b span{display:none}.help-b{width:44px;padding:0}
+ .hero{padding:32px 0 0}
+ .hero-in{grid-template-columns:minmax(0,1fr) 96px;gap:16px}.coin{width:96px;height:96px}
+ .hero .ctas .btn{flex:1 1 200px}
+ .ph{padding:36px 0 20px}
+ .fc,.two,.editor,.proj,.path,.path.alt .in,.idea .body,.fund,.g2{grid-template-columns:minmax(0,1fr)}
+ .pats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card{padding:20px}
+ .seg{display:flex;width:100%}.seg button{flex:1;padding:0 6px;font-size:13.5px}
+ .idea summary{grid-template-columns:minmax(0,1fr) 20px;padding:18px 18px}
+ .idea .inc{grid-column:1;grid-row:2}
+ .idea .chev{grid-column:2;grid-row:1}
+ .idea .body{padding:0 18px 20px}
+ .preview{position:static}
+ .log{grid-template-columns:1fr 1fr}.log .wide{grid-column:1/-1}
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding-inline:18px;scrollbar-width:none}
+ .chip{flex:none}
+ .fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #tour .pop:not(.center){left:16px!important;right:16px;width:auto;top:auto!important;bottom:calc(96px + env(safe-area-inset-bottom))}
+ #tour .pop.top-pos:not(.center){bottom:auto;top:80px!important}
 }
-/* presentation: background 4 only, no menus */
-#deck{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;color:#F4F2EC;background:#060A16 no-repeat center/cover;background-image:linear-gradient(rgba(6,10,22,.40),rgba(6,10,22,.72)),url(assets/bg4.webp)}
+.card.path.alt,.card.phase{padding:0}
+.path.alt{display:block}
+@media (max-width:420px){.fields{grid-template-columns:minmax(0,1fr)}.pats{grid-template-columns:minmax(0,1fr)}}
+/* presentation */
+#deck{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;color:#F4F2EC;background:#060A16 no-repeat center/cover;background-image:linear-gradient(rgba(6,10,22,.45),rgba(6,10,22,.78)),url(assets/bg4.webp)}
 #deck.on{display:flex}
 #deck .slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 #deck .s{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:8vh 10vw}
 #deck .s .no{font-size:14px;color:#C9B27A;font-weight:700;font-variant-numeric:tabular-nums}
-#deck .s h2{font-size:clamp(36px,5.6vw,80px);line-height:1.05}
-#deck .s p,#deck .s li{font-size:clamp(17px,2vw,25px);color:#D2D4DA;max-width:980px}
+#deck .s h2{font-size:clamp(34px,5.4vw,76px);line-height:1.05}
+#deck .s p,#deck .s li{font-size:clamp(17px,2vw,24px);color:#D2D4DA;max-width:980px}
 #deck .s ul{padding-inline-start:24px;display:grid;gap:8px}
-#deck .s .m{direction:ltr;text-align:right;font:800 clamp(26px,3.8vw,52px) var(--fb);color:#F0CA78;font-variant-numeric:tabular-nums}
+#deck .s .m{direction:ltr;text-align:right;font:800 clamp(24px,3.6vw,48px) var(--fb);color:#F0CA78;font-variant-numeric:tabular-nums}
 #deck .ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px calc(16px + env(safe-area-inset-bottom))}
 #deck .ctl .btn-s{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#F4F2EC}
 #deck .ctl span{font-size:14px;color:#C2C5CC;font-variant-numeric:tabular-nums}
-@media print{.top,.tabs,.actions,#deck,.seg,footer,.ctas,.bgl{display:none!important}.view{display:block!important}body{background:#fff;color:#111}.glass{background:#fff;box-shadow:none;backdrop-filter:none}}
+@media print{.top,.tabs,.actions,#deck,#tour,.seg,footer,.ctas,.chips,.btn{display:none!important}.view{display:block!important}body{background:#fff;color:#111}.card,.idea{background:#fff;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body data-v="home">
-<div class="bgl" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="7" width="3" height="10" rx="1"/><rect x="16" y="4" width="3" height="13" rx="1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M19 19v2H6"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><path d="M12 17.2h.01"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+</svg>
 <header class="top"><div class="w">
 <a class="logo" href="#home"><img src="assets/coin-64.png" alt="" width="30" height="30">תוכנית <span>המיליון</span></a>
 <nav class="nav" id="nav" aria-label="ניווט ראשי"></nav>
 <div class="top-end">
-<button class="btn ib" type="button" id="themeBtn" aria-label="החלפה למצב בהיר">☀</button>
-<button class="btn btn-s deckb" type="button" id="openDeck">מצב מצגת</button>
+<button class="btn btn-s help-b" type="button" id="helpBtn"><svg class="ico"><use href="#i-help"/></svg><span>הסבר</span><b class="sr">הפעלת הסבר על האתר</b></button>
+<button class="btn btn-s ib" type="button" id="themeBtn" aria-label="החלפה למצב בהיר"><svg class="ico"><use href="#i-sun"/></svg></button>
+<button class="btn btn-s ib deckb" type="button" id="openDeck" aria-label="מצב מצגת"><svg class="ico"><use href="#i-play"/></svg></button>
 </div></div>
 </header>
 
 <main>
+<!-- HOME -->
 <div class="view" id="v-home">
-<section class="hero"><div class="w">
-<div class="medal"><img src="assets/coin.webp" alt="מטבע תוכנית המיליון" width="200" height="200" fetchpriority="high"></div>
+<section class="hero"><div class="w hero-in">
+<div>
 <h1>תוכנית <em>המיליון</em></h1>
-<p class="lead">מ-100 אלף למיליון דולר בשנה, דרך נכסים שבבעלותך. כל מספר מגיע עם החישוב שלו.</p>
-<div class="ctas"><a class="btn btn-p btn-lg" href="#calc">לחשב כמה חסר ליעד</a><a class="btn btn-s btn-lg" href="#paths">לראות את המסלולים</a></div>
-<div class="facts">
-<div class="fact glass"><img src="assets/ic-goal.png" alt="" width="22" height="22"><span>3 שלבים עד <b>מיליון דולר</b> בשנה</span></div>
-<div class="fact glass"><img src="assets/ic-income.png" alt="" width="22" height="22"><span>אבן דרך ראשונה: <b>100 אלף ₪</b></span></div>
-<div class="fact glass"><img src="assets/ic-passive.png" alt="" width="22" height="22"><span>תוכנית ל-<b>90 יום</b></span></div>
+<p class="lead">רעיונות להגדלת הכנסה, פרויקטים עם צפי, ותוכנית פעולה פשוטה. כל מספר מגיע עם החישוב שלו.</p>
+<div class="ctas"><a class="btn btn-p btn-lg" href="#ideas">לרעיונות להגדלת הכנסה</a><button class="btn btn-s btn-lg" type="button" data-newproj>פרויקט חדש</button></div>
 </div>
+<img class="coin" src="assets/coin.webp" alt="" width="168" height="168" fetchpriority="high">
 </div></section>
 
 <section class="sec"><div class="w">
-<div class="sh"><h2 class="ic"><img src="assets/ic-goal.png" alt="" width="36" height="36">איפה אתה עומד</h2><div class="seg glass" role="group" aria-label="בחירת יעד" id="goals"></div></div>
-<div class="glass kpis">
-<div class="kpi"><div class="l">יעד שנתי</div><div class="v num" id="sGoal">—</div><div class="cap" id="sGoalF"></div></div>
-<div class="kpi"><div class="l">נדרש בחודש</div><div class="v num" id="sMonth">—</div><div class="cap">יעד ÷ 12</div></div>
-<div class="kpi"><div class="l">הקצב שלך כרגע</div><div class="v g num" id="sNow">—</div><div class="cap" id="sNowF"></div><div class="track" role="progressbar" aria-label="התקדמות ליעד" aria-valuemin="0" aria-valuemax="100" id="rBarWrap"><i id="rBar"></i></div></div>
+<div class="card" id="goalCard">
+<div class="fc-top"><h2>הצפי שלך מול היעד</h2><div class="seg" role="group" aria-label="בחירת יעד" id="goals"></div></div>
+<div id="homeFc"></div>
 </div>
 </div></section>
 
-<section class="sec" id="calc"><div class="w">
-<div class="sh"><div><h2 class="ic"><img src="assets/ic-income.png" alt="" width="36" height="36">מחשבון הכנסה</h2><p>מחיר ומספר לקוחות. הכול נשמר רק במכשיר שלך.</p></div></div>
-<div class="calc">
-<div class="glass" id="fields"></div>
-<div class="glass res" aria-live="polite">
-<div class="l">הכנסה שנתית לפי ההנחות</div>
-<div class="big num" id="rYear">—</div>
-<div class="f" id="rFormula"></div>
-<div class="row2"><b id="rPct"></b><span class="cap" id="rGoalL"></span></div>
-<p class="note" id="rGap"></p>
-<p class="tax" id="rPatur"></p>
+<section class="sec"><div class="w two">
+<div class="card" id="nextSteps">
+<div class="sh"><h2>הצעדים הבאים</h2><a class="link" href="#plan">לכל התוכנית<svg class="ico"><use href="#i-left"/></svg></a></div>
+<div id="nextList"></div>
 </div>
+<div class="card">
+<div class="sh"><h2>רעיונות להתחלה</h2><a class="link" href="#ideas">לכל הרעיונות<svg class="ico"><use href="#i-left"/></svg></a></div>
+<div id="topIdeas"></div>
 </div>
-<div class="glass choice"><p><b>המסלול שנבחר:</b> שירות ארוז לנישה אחת, אתר שמביא פניות ואוטומציית וואטסאפ, עם תשלום חודשי.</p><a class="btn btn-s" href="#paths">לכל המסלולים</a></div>
 </div></section>
 </div>
 
-<div class="view dk" id="v-paths">
-<section class="ph"><div class="w">
-<div class="ph-ic"><img src="assets/coin.webp" alt="" width="60" height="60"><h1 id="pathsTitle">3 מסלולים ליעד</h1></div>
-<p class="lead">מה עושים, המתמטיקה, הזמן, ההון והסיכון. לכל מסלול: 5 צעדים לשבוע ו-3 פעולות להיום.</p>
-<div class="seg glass" role="group" aria-label="בחירת יעד" id="goals2" style="margin-top:28px"></div>
-</div></section>
-<section class="sec"><div class="w"><div class="grid g3" id="pathCards"></div></div></section>
+<!-- IDEAS -->
+<div class="view" id="v-ideas">
+<div class="w">
+<header class="ph"><div><h1>רעיונות להגדלת הכנסה</h1><p class="lead">מותאמים לגיל 24, לנתניה ולהון התחלתי קטן. לכל רעיון: כמה אפשר להרוויח, תוך כמה זמן, מקור, ו-3 צעדים להתחלה.</p></div></header>
+<div class="card math"><p id="mathLine"></p><a class="link" href="#projects">לחשב את שלך<svg class="ico"><use href="#i-left"/></svg></a></div>
+<div class="chips" id="ideaFilters" role="group" aria-label="סינון רעיונות"></div>
+<p class="cap" id="ideaCount" aria-live="polite"></p>
+<div class="ideas" id="ideaList" style="margin-top:12px"></div>
+
+<section class="sec">
+<div class="sh"><h2>כסף להתחלה שאולי כבר מגיע לך</h2></div>
+<div class="fund">
+<div class="card"><h3>הפיקדון מהצבא</h3><p>ב-5 השנים אחרי השחרור אפשר להשתמש בו גם לפתיחת עסק ולהכשרה מקצועית. לוחם בשירות מלא מקבל כ-53,000 ₪ עם המענק.</p><p class="src"><a href="https://www.kolzchut.org.il/he/%D7%A4%D7%99%D7%A7%D7%93%D7%95%D7%9F_%D7%90%D7%99%D7%A9%D7%99_%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D_%D7%9E%D7%A9%D7%95%D7%97%D7%A8%D7%A8%D7%99%D7%9D_%D7%95%D7%9E%D7%A1%D7%99%D7%99%D7%9E%D7%99_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%90%D7%96%D7%A8%D7%97%D7%99" target="_blank" rel="noopener">כל זכות</a> · <a href="https://www.bizportal.co.il/additives/744/after-army-money.html" target="_blank" rel="noopener">ביזפורטל</a></p></div>
+<div class="card"><h3>מעוף: ליווי לעסקים קטנים</h3><p>הסוכנות הממשלתית לעסקים קטנים נותנת ייעוץ, הדרכות וליווי לפתיחת עסק, בעלות נמוכה.</p><p class="src"><a href="https://www.gov.il/he/departments/units/small_medium_business_agency_about" target="_blank" rel="noopener">gov.il</a></p></div>
+<div class="card"><h3>עוסק פטור</h3><p>עד 122,833 ₪ בשנה (2026) אפשר לעבוד כעוסק פטור, בלי לגבות מע״מ. מעל זה צריך עוסק מורשה.</p><p class="src">כל זכות, 2026</p></div>
+</div>
+</section>
+</div>
 </div>
 
-<div class="view" id="v-research">
-<section class="ph"><div class="w"><h1>מי הכי עשיר בעולם, ואיך</h1><p class="lead">9 מתוך 10 העשירים בנו או מחזיקים חברה אחת לאורך עשרות שנים. אף אחד לא התעשר ממשכורת.</p></div></section>
-<section class="sec"><div class="w">
-<div class="grid g2" style="gap:40px">
-<div><h2 style="margin-bottom:18px">10 העשירים</h2><div class="rows" id="richT"></div><p class="src">נכון ל-1 בדצמבר 2026. מקור: <a href="https://www.forbes.com.au/news/billionaires/the-top-10-richest-people-in-the-world-june-2026/">Forbes</a>. ברשימה השנתית (מרץ 2026): 3,428 מיליארדרים (<a href="https://www.businesswire.com/news/home/20260310629058/en">BusinessWire</a>).</p></div>
-<div><h2 style="margin-bottom:18px">10 החברות הגדולות</h2><div class="rows" id="compT"></div><p class="src">לפי שווי שוק, 2 בדצמבר 2026 (<a href="https://currentaffairs.adda247.com/top-10-biggest-companies-in-the-world-by-market-capitalisation-december-2026/">לפי CompaniesMarketCap</a>).</p></div>
-</div></div></section>
-<section class="sec"><div class="w">
-<h2 style="margin-bottom:18px">5 דפוסים שמעתיקים, בקטן</h2>
-<div class="grid g5 pat" id="patterns"></div>
-<div class="glass note-card"><b>מה מעתיקים:</b> בעיה יומיומית, פתרון שנמכר שוב ושוב, ובעלות שנשארת אצלך. <b>מה לא:</b> תזמון, הון משפחתי ושוק של מיליארדים.</div>
-<a class="glass link-card" href="#problems"><span><b>5 בעיות ששווה לפתור</b><br><span class="cap">מי משלם, למה עכשיו, MVP ותמחור</span></span><span class="btn btn-p">לבעיות</span></a>
-</div></section>
+<!-- PROJECTS -->
+<div class="view" id="v-projects">
+<div class="w">
+<header class="ph"><div><h1>הפרויקטים שלי</h1><p class="lead">כל דבר שמכניס כסף הוא פרויקט. מזינים מחיר ולקוחות, ורואים צפי ל-12 חודשים מול היעד.</p></div><button class="btn btn-p btn-lg" type="button" id="newProj" data-newproj><svg class="ico"><use href="#i-plus"/></svg>פרויקט חדש</button></header>
+<section id="editorSec" hidden></section>
+<section class="card" id="projTotal" style="margin-bottom:12px"></section>
+<div class="plist" id="projList"></div>
+</div>
 </div>
 
-<div class="view" id="v-problems">
-<section class="ph"><div class="w"><h1>5 בעיות ששווה לפתור</h1><p class="lead">מי סובל, למה עכשיו, MVP ותמחור. המחירים הם השערה לבדיקה בשיחות עם לקוחות.</p></div></section>
-<section class="sec"><div class="w"><div class="grid g2" id="probCards"></div></div></section>
-</div>
-
-<div class="view dk" id="v-passive">
-<section class="ph"><div class="w">
-<div class="ph-ic"><img src="assets/ic-passive.png" alt="" width="60" height="60"><h1>הכנסה פסיבית</h1></div>
-<p class="lead">אין פסיבי בלי עבודה מראש או הון מראש. הכי טוב לשלב אחד מכל סוג.</p>
-</div></section>
-<section class="sec"><div class="w"><div class="grid g2" id="passCards"></div>
-<div class="glass note-card"><b>הסדר:</b> הכנסה פעילה, שירות ארוז, הכנסה חוזרת, אוטומציה, ורק אז נכסים. 2,000 $ בחודש פסיבי באמת דורשים הון משמעותי או נכס שבנית קודם.</div>
-</div></section>
-</div>
-
-<div class="view" id="v-tasks">
-<section class="ph"><div class="w"><h1>90 הימים הראשונים</h1><p class="lead">סמן כשסיימת. הסימונים נשמרים במכשיר הזה.</p></div></section>
-<section class="sec"><div class="w">
-<div class="glass prog"><div class="track" role="progressbar" aria-label="משימות שהושלמו" aria-valuemin="0" aria-valuemax="100" id="tBarWrap"><i id="tBar"></i></div><b class="num" id="tCount"></b></div>
-<div class="grid g3" id="taskList"></div>
-<div class="glass note-card"><b>נקודת עצירה:</b> אם אחרי 30 פניות אין 3 שיחות רציניות, משנים נישה או הצעה. לא מעצבים אתר יפה יותר.</div>
-</div></section>
-<section class="sec"><div class="w">
-<div class="sh"><div><h2>יומן חודשי</h2><p>כל סוף חודש: הכנסה, מה עבד ומה משנים.</p></div></div>
-<form class="log glass" id="logForm">
-<label>חודש<input id="lMonth" type="month" required></label>
-<label>הכנסה (₪)<input id="lIncome" type="number" min="0" step="100" inputmode="numeric" required></label>
-<label class="wide">מה עבד / מה משנים<input id="lNote" type="text" maxlength="200"></label>
-<button class="btn btn-p wide" type="submit">הוסף</button>
+<!-- PLAN -->
+<div class="view" id="v-plan">
+<div class="w">
+<header class="ph"><div><h1>תוכנית פעולה</h1><p class="lead">מה עושים בשלב הזה, ומה עושים השבוע. מסמנים כשמסיימים, והכול נשמר במכשיר.</p></div></header>
+<section>
+<div class="sh"><h2 id="pathsTitle">המסלול ליעד</h2><div class="seg" role="group" aria-label="בחירת יעד" id="goals2"></div></div>
+<div class="paths" id="pathCards"></div>
+</section>
+<section class="sec" id="taskBlock">
+<div class="sh"><h2>90 הימים הראשונים</h2><b class="num muted" id="tCount"></b></div>
+<div class="track" role="progressbar" aria-label="משימות שהושלמו" aria-valuemin="0" aria-valuemax="100" id="tBarWrap" style="margin:0 0 16px"><i id="tBar"></i></div>
+<div class="phases" id="taskList"></div>
+<p class="stop"><b>נקודת עצירה:</b> אם אחרי 30 פניות אין 3 שיחות רציניות, משנים נישה או הצעה. לא מעצבים אתר יפה יותר.</p>
+</section>
+<section class="sec">
+<div class="sh"><div><h2>יומן חודשי</h2><p class="muted">כל סוף חודש: כמה נכנס, מה עבד ומה משנים.</p></div></div>
+<form class="card log" id="logForm">
+<div class="f"><label for="lMonth">חודש</label><input id="lMonth" type="month" required></div>
+<div class="f"><label for="lIncome">הכנסה (₪)</label><input id="lIncome" type="number" min="0" step="100" inputmode="numeric" required></div>
+<div class="f wide"><label for="lNote">מה עבד, מה משנים</label><input id="lNote" type="text" maxlength="200"></div>
+<button class="btn btn-p wide" type="submit">הוספה</button>
 </form>
 <div class="entries" id="logT"></div>
 <div class="actions">
 <button class="btn btn-s" type="button" id="printBtn">הדפסה / PDF</button>
 <button class="btn btn-g" type="button" id="copyBtn">העתקת קישור</button>
 <button class="btn btn-g" type="button" id="resetBtn">איפוס סימונים</button>
-<button class="btn btn-g" type="button" id="openDeck2">מצב מצגת</button>
 </div>
-<div class="glass note-card" id="confirmBox" hidden><p><b>לאפס את כל הסימונים?</b> היומן נשאר.</p><div class="actions" style="margin-top:12px"><button class="btn btn-p" type="button" id="resetYes">כן, לאפס</button><button class="btn btn-g" type="button" id="resetNo">ביטול</button></div></div>
-</div></section>
+<div class="card" id="confirmBox" hidden style="margin-top:12px"><p><b>לאפס את כל הסימונים?</b> היומן והפרויקטים נשארים.</p><div class="actions" style="margin-top:12px"><button class="btn btn-p" type="button" id="resetYes">כן, לאפס</button><button class="btn btn-g" type="button" id="resetNo">ביטול</button></div></div>
+</section>
+</div>
+</div>
+
+<!-- LEARN -->
+<div class="view" id="v-learn">
+<div class="w">
+<header class="ph"><div><h1>מה למדנו מהעשירים</h1><p class="lead">9 מתוך 10 העשירים בעולם בנו או מחזיקים חברה אחת לאורך עשרות שנים. אף אחד לא התעשר ממשכורת.</p></div></header>
+<nav class="jump" aria-label="קפיצה לנושא"><a class="chip" href="#l-pat" data-jump>5 דפוסים</a><a class="chip" href="#l-rich" data-jump>10 העשירים</a><a class="chip" href="#l-comp" data-jump>10 החברות</a><a class="chip" href="#l-prob" data-jump>בעיות ששווה לפתור</a><a class="chip" href="#l-pass" data-jump>הכנסה פסיבית</a></nav>
+<section class="sec" id="l-pat"><h2 style="margin-bottom:16px">5 דפוסים שמעתיקים, בקטן</h2><div class="pats" id="patterns"></div>
+<p class="note"><b>מה מעתיקים:</b> בעיה יומיומית, פתרון שנמכר שוב ושוב, ובעלות שנשארת אצלך. <b>מה לא:</b> תזמון, הון משפחתי ושוק של מיליארדים.</p></section>
+<section class="sec two">
+<div class="card" id="l-rich"><h2 style="margin-bottom:8px">10 העשירים</h2><div class="rows" id="richT"></div><p class="src">נכון ל-1 בדצמבר 2026. מקור: <a href="https://www.forbes.com.au/news/billionaires/the-top-10-richest-people-in-the-world-june-2026/" target="_blank" rel="noopener">Forbes</a>.</p></div>
+<div class="card" id="l-comp"><h2 style="margin-bottom:8px">10 החברות הגדולות</h2><div class="rows" id="compT"></div><p class="src">לפי שווי שוק, 2 בדצמבר 2026 (<a href="https://currentaffairs.adda247.com/top-10-biggest-companies-in-the-world-by-market-capitalisation-december-2026/" target="_blank" rel="noopener">CompaniesMarketCap</a>).</p></div>
+</section>
+<section class="sec" id="l-prob"><div class="sh"><div><h2>5 בעיות ששווה לפתור</h2><p class="muted">המחירים הם השערה לבדיקה בשיחות עם לקוחות.</p></div></div><div class="g2" id="probCards"></div></section>
+<section class="sec" id="l-pass"><div class="sh"><div><h2>הכנסה פסיבית</h2><p class="muted">אין פסיבי בלי עבודה מראש או הון מראש.</p></div></div><div class="g2" id="passCards"></div>
+<p class="note"><b>הסדר:</b> הכנסה פעילה, שירות ארוז, הכנסה חוזרת, אוטומציה, ורק אז נכסים. זה מידע כללי ולא ייעוץ השקעות.</p></section>
+</div>
 </div>
 </main>
 
-<footer><div class="w">נתוני Forbes מדצמבר 2026 · שער 3.38 ₪ לדולר · תקרת עוסק פטור 2026: 122,833 ₪ · המספרים הם תרחישים לתכנון, לא תחזית.</div></footer>
+<footer><div class="w">שער 3.38 ₪ לדולר · תקרת עוסק פטור 2026: 122,833 ₪ · המספרים הם תרחישים לתכנון, לא תחזית · הנתונים נשמרים רק במכשיר הזה</div></footer>
 
-<nav class="tabs" id="tabs" aria-label="ניווט תחתון">
-<a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>בית</a>
-<a href="#paths" data-v="paths"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/></svg>מסלולים</a>
-<a href="#research" data-v="research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>תחקיר</a>
-<a href="#passive" data-v="passive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>פסיבי</a>
-<a href="#tasks" data-v="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>משימות</a>
-</nav>
+<nav class="tabs" id="tabs" aria-label="ניווט תחתון"></nav>
+
+<div id="tour" role="dialog" aria-modal="true" aria-labelledby="tourH">
+<div class="veil"></div><div class="spot"></div>
+<div class="pop" id="tourPop" tabindex="-1">
+<div id="tourBody"></div>
+<div class="tnav"><div class="dots" id="tourDots" aria-hidden="true"></div>
+<button class="btn btn-g btn-sm" type="button" id="tSkip">דילוג</button>
+<button class="btn btn-s btn-sm" type="button" id="tPrev">הקודם</button>
+<button class="btn btn-p btn-sm" type="button" id="tNext">הבא</button></div>
+</div>
+</div>
 
 <div id="deck" role="dialog" aria-modal="true" aria-label="מצב מצגת">
 <div class="slides" id="track" tabindex="0"></div>
@@ -359,13 +450,6 @@ const fmt=n=>Math.round(n).toLocaleString('he-IL');
 const short=n=>{if(n>=1e6)return (n/1e6).toFixed(2).replace(/\.?0+$/,'')+' מיליון ₪';if(n>=1e4)return fmt(n/1000)+' אלף ₪';if(n>=1000)return (n/1000).toFixed(1).replace(/\.0$/,'')+' אלף ₪';return fmt(n)+' ₪'};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
-
-const VIEWS=[['home','דשבורד'],['paths','מסלולים'],['research','תחקיר'],['problems','בעיות'],['passive','פסיבי'],['tasks','המשימות שלי']];
-const GOALS=[
- {id:'g1',v:100000,label:'100 אלף ₪',sub:'אבן דרך ראשונה',note:'אבן דרך בשקלים'},
- {id:'g2',v:338000,label:'100K $',sub:'שלב 1',note:'100K $ × 3.38 ₪'},
- {id:'g3',v:1690000,label:'500K $',sub:'שלב 2',note:'500K $ × 3.38 ₪'},
- {id:'g4',v:3380000,label:'1M $',sub:'שלב 3',note:'1M $ × 3.38 ₪'}];
 const PATHS={
 g1:[
  {t:'שירות ארוז לנישה אחת',w:'אתר שמביא פניות + אוטומציית וואטסאפ לעסקים קטנים בנישה אחת (למשל קליניקות או מאמנים). מחיר הקמה + תשלום חודשי.',m:'10 × 4,000 + 15 × 350 × 12 = 103,000',h:'3–4 שעות ביום',c:'0–500 ₪',r:'תלוי בזמן שלך; צריך לסגור לקוחות',best:1,
@@ -427,76 +511,313 @@ const TASKS=[
  ['שבוע 3–4',['מעקב אחרי כל הצעת מחיר','לסגור לקוח ראשון בתשלום','לתעד כמה שעות הלקוח לקח','לבקש משוב ואישור להציג את העבודה']],
  ['חודש 2',['3–5 לקוחות','להציע תחזוקה חודשית','לחשב רווח לכל לקוח','להגיע ל-5,000 ₪ בחודש']],
  ['חודש 3',['תבנית עבודה קבועה','להשיק את מוצר הצד','3 לקוחות ריטיינר','להגיע ל-8,000–10,000 ₪ בחודש']]];
-const FIELDS=[['pPrice','מחיר פרויקט (₪)',500,20000],['pCount','פרויקטים בחודש',1,10],['rPrice','תשלום חודשי ללקוח קבוע (₪)',50,3000],['rCount','לקוחות קבועים',1,200]];
+const SRC={
+ upwork:['Upwork: In-Demand Skills 2026','https://upwork.com/research/in-demand-skills-2026'],
+ aiprice:['סקר מחירי אוטומציה 2026','https://dev.to/jahanzaibai/what-do-ai-automation-services-actually-cost-the-2026-pricing-reality-595k'],
+ wage:['נתוני הלמ״ס, מאי 2026','https://taxes-refund.co.il/%D7%A9%D7%9B%D7%A8-%D7%9E%D7%9E%D7%95%D7%A6%D7%A2-%D7%91%D7%9E%D7%A9%D7%A7/'],
+ olim:['ynet, נתוני משרד העלייה','https://www.ynetnews.com/real-estate/article/ryfiimj6lx'],
+ french:['i24 בצרפתית','https://www.i24news.tv/fr/actu/israel/artc-les-achats-immobiliers-de-francais-non-residents-en-israel-bondissent-de-55-au-premier-trimestre-sur-fond-d-interet-croissant-pour-l-alyah'],
+ ugc:['Influee: UGC Rates 2026','https://influee.co/blog/ugc-price'],
+ jobs:['מעריב: המקצועות המבוקשים 2026','https://www.maariv.co.il/economy/israel/article-1369929'],
+ hitech:['רשות החדשנות: שכר בהייטק','https://innovationisrael.org.il/article/salaries-in-high-tech-2026/'],
+ build:['מעריב: מחסור בעובדים בבנייה','https://www.maariv.co.il/economy/israel/article-1341866'],
+ pikadon:['כל זכות: פיקדון לחיילים משוחררים','https://www.kolzchut.org.il/he/%D7%A4%D7%99%D7%A7%D7%93%D7%95%D7%9F_%D7%90%D7%99%D7%A9%D7%99_%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D_%D7%9E%D7%A9%D7%95%D7%97%D7%A8%D7%A8%D7%99%D7%9D_%D7%95%D7%9E%D7%A1%D7%99%D7%99%D7%9E%D7%99_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%90%D7%96%D7%A8%D7%97%D7%99'],
+ maof:['הסוכנות לעסקים קטנים ובינוניים','https://www.gov.il/he/departments/units/small_medium_business_agency_about']};
+/* tags: c0 = no capital, side = next to a job, local = Netanya, online = worldwide, next = later stage */
+const IDEAS=[
+ {id:'ai',t:'אוטומציית וואטסאפ ו-AI לעסקים קטנים',one:'בוט שעונה ללקוחות, קובע תורים ושולח תזכורות. גובים הקמה ותשלום חודשי.',
+  inc:'3,000–15,000 ₪',incN:'בחודש, אחרי 6 חודשים',first:'3–6 שבועות',cap:'0–500 ₪',hrs:'15–25 שעות בשבוע',tags:['c0','side','local','online'],best:1,
+  why:'הביקוש בפרילנס לשילוב AI בעסקים עלה ב-178% בשנה. בארה״ב ריטיינר בסיסי עולה 500–800 $ בחודש, ובישראל אפשר להתחיל ב-350 ₪.',src:['upwork','aiprice'],
+  steps:['לבחור נישה אחת בנתניה: קליניקות, מספרות או מאמני כושר','לבנות בוט אחד בחינם לעסק אמיתי, תמורת המלצה','להציע ל-20 עסקים: הקמה 2,500 ₪ ועוד 350 ₪ בחודש'],
+  risk:'צריך למכור בעצמך, והכלים משתנים מהר.',
+  pre:{type:'service',setup:2500,units:1,grow:0.3,fee:350,subs:1,churn:3,fixed:0,cost:150,hours:18}},
+ {id:'cohost',t:'ניהול דירות נופש של בעלים מצרפת',one:'הבעלים מגיעים רק בחגים. אתה מנהל השכרה קצרה: צ׳ק-אין, ניקיון ומחירים, ולוקח אחוז.',
+  inc:'4,000–12,000 ₪',incN:'בחודש, עם 5–8 דירות',first:'1–2 חודשים',cap:'0–1,000 ₪',hrs:'10–20 שעות בשבוע',tags:['c0','side','local'],
+  why:'נתניה עקפה את תל אביב כיעד מספר 1 של עולים חדשים, ו-26% מהם הגיעו מצרפת. רכישות דירות של צרפתים שלא גרים בארץ זינקו ב-55% ברבעון. עמלת ניהול מקובלת היא 15–25% מההכנסה (לבדוק מול מנהלים קיימים).',src:['olim','french'],
+  steps:['לבדוק מה מותר בהשכרה קצרה בבניין ובעירייה','לפרסם בקבוצות פייסבוק של צרפתים בנתניה (את הנוסח בצרפתית אפשר לכתוב עם AI)','לנהל דירה ראשונה בעמלה מופחתת כדי לצבור ביקורות'],
+  risk:'עונתי, ותלוי באישור הבניין והעירייה.',
+  pre:{type:'service',setup:0,units:0,grow:0,fee:900,subs:0.7,churn:2,fixed:0,cost:200,hours:12}},
+ {id:'olim',t:'ליווי קליטה לעולים חדשים',one:'חבילת סידורים לחודש הראשון: בנק, קופת חולים, ארנונה ומשרד הפנים. יתרון גדול אם אתה מדבר צרפתית, רוסית או אנגלית.',
+  inc:'3,000–10,000 ₪',incN:'בחודש',first:'2–4 שבועות',cap:'0 ₪',hrs:'10–20 שעות בשבוע',tags:['c0','side','local'],
+  why:'1,688 עולים הגיעו לנתניה בשבעה חודשים: 62% מברית המועצות לשעבר ו-26% מצרפת. כל אחד מהם צריך את אותם 10 סידורים.',src:['olim'],
+  steps:['לכתוב את 10 הסידורים שכל עולה צריך בחודש הראשון','לתמחר 3 חבילות: בסיס, מלא ו-VIP (למשל 900, 1,800 ו-3,000 ₪)','לבקש הפניות ממתווכים, אולפנים וקהילות'],
+  risk:'תלוי בשפה ובאמון. עובד הכי טוב דרך המלצות.',
+  pre:{type:'product',setup:1800,units:2,grow:0.4,fee:0,subs:0,churn:0,fixed:0,cost:100,hours:12}},
+ {id:'video',t:'עריכת סרטונים קצרים עם AI לעסקים',one:'8–12 רילס בחודש לכל עסק. מצלמים בטלפון ועורכים עם כלי AI.',
+  inc:'4,500–14,000 ₪',incN:'בחודש, עם 3–5 לקוחות',first:'2–4 שבועות',cap:'0–1,000 ₪',hrs:'15–25 שעות בשבוע',tags:['c0','side','local','online'],
+  why:'עריכת וידאו עם AI היא הכישור עם הגידול הגבוה ביותר בפרילנס: 329% בשנה. מחיר מקובל בישראל: 1,500–3,500 ₪ לעסק בחודש (הערכה).',src:['upwork'],
+  steps:['לערוך 3 סרטוני דוגמה לעסקים מנתניה בלי לבקש כסף','לבנות חבילה: 8 רילס, צילום אחד בחודש, 2,000 ₪','להציע ל-15 עסקים שכבר מפרסמים באינסטגרם'],
+  risk:'שוק תחרותי. מנצחים בעקביות ובתוצאות, לא באפקטים.',
+  pre:{type:'service',setup:0,units:0,grow:0,fee:2000,subs:0.5,churn:6,fixed:0,cost:120,hours:18}},
+ {id:'ugc',t:'יוצר תוכן UGC למותגים',one:'סרטונים בסגנון "לקוח אמיתי" שמותגים מריצים כפרסומת. לא צריך עוקבים.',
+  inc:'1,500–8,000 ₪',incN:'בחודש',first:'2–6 שבועות',cap:'0 ₪',hrs:'5–15 שעות בשבוע',tags:['c0','side','online'],
+  why:'מתחילים גובים בערך 100 $ לסרטון, ורוב היוצרים 150–300 $. אפשר לעבוד מול מותגים בכל העולם.',src:['ugc'],
+  steps:['לצלם 5 סרטוני דוגמה על מוצרים שיש לך בבית','לפתוח תיק עבודות בעמוד אחד','לשלוח 20 הצעות למותגים בפלטפורמות UGC ובאינסטגרם'],
+  risk:'הכנסה לא קבועה בהתחלה.',
+  pre:{type:'product',setup:400,units:3,grow:1,fee:0,subs:0,churn:0,fixed:0,cost:0,hours:8}},
+ {id:'sdr',t:'משרת מכירות בהייטק (SDR)',one:'משרת כניסה להייטק בלי תואר: פותחים שיחות עם לקוחות בחו״ל. בסיס ועמלות, ומשם לאיש מכירות בכיר.',
+  inc:'12,000–20,000 ₪',incN:'בחודש בהתחלה (הערכה, לבדוק במודעות)',first:'1–3 חודשים',cap:'0 ₪',hrs:'משרה מלאה',tags:['c0'],
+  why:'אנשי מכירות ומפתחים הם בין המבוקשים במשק ב-2026. ממוצע השכר של גברים בהייטק: 33,212 ₪ בחודש (נתוני 2023). השכר הממוצע במשק: 14,263 ₪.',src:['jobs','hitech','wage'],
+  steps:['לכתוב קורות חיים באנגלית עם כל ניסיון של שירות או מכירה','לשלוח 10 מועמדויות בשבוע למשרות SDR ו-BDR','לתרגל כל יום שיחת מכירה באנגלית מול AI'],
+  risk:'זו משכורת, לא נכס. היא שווה כבסיס כלכלי ליד עסק צד.',
+  pre:{type:'salary',setup:1500,units:1,grow:0.1,fee:0,subs:0,churn:0,fixed:14000,cost:0,hours:42}},
+ {id:'trade',t:'מקצוע ידיים מבוקש: מיזוג או חשמל',one:'קורס של כמה חודשים, ואז עבודה עצמאית בשטח. מעט אנשים צעירים נכנסים לתחום.',
+  inc:'15,000–30,000 ₪',incN:'בחודש לעצמאי מנוסה (הערכה)',first:'3–6 חודשים',cap:'3,000–10,000 ₪',hrs:'משרה מלאה',tags:['local'],
+  why:'בענף הבנייה והשיפוצים יש מחסור חריף: המדינה אישרה 5,000 עובדים מחו״ל והגיעו פחות מ-900. את הקורס אפשר לממן מהפיקדון.',src:['build','pikadon'],
+  steps:['לדבר עם 3 בעלי מקצוע בנתניה ולשאול כמה הם מרוויחים ומה היו עושים אחרת','לבחור קורס מוכר ולבדוק מימון מהפיקדון','לעבוד חצי שנה כשכיר אצל בעל מקצוע לפני שיוצאים לבד'],
+  risk:'עבודה פיזית, ועד הרישיון ההכנסה נמוכה.',
+  pre:{type:'service',setup:450,units:15,grow:2,fee:0,subs:0,churn:0,fixed:0,cost:1500,hours:40}},
+ {id:'agent',t:'מתווך נדל״ן בנתניה',one:'מלווים קונים, בעיקר עולים, בקניית דירה. עמלה אחת יכולה להיות שווה חודשים של שכר.',
+  inc:'0–40,000 ₪',incN:'בחודש, תלוי בעסקאות',first:'3–6 חודשים',cap:'1,000–3,000 ₪',hrs:'20–40 שעות בשבוע',tags:['local'],
+  why:'עולים חדשים קונים בנתניה יותר מבכל עיר אחרת. עמלה מקובלת: עד 2% ועוד מע״מ, כך שעסקה על דירה של 2.5 מיליון ₪ שווה עד 50,000 ₪. צריך רישיון מתווך.',src:['olim'],
+  steps:['לבדוק את תנאי מבחן הרישוי למתווכים','לעבוד במשרד תיווך בנתניה כדי ללמוד','להתמחות בקהל אחד: עולים מצרפת או משקיעים מחו״ל'],
+  risk:'הכנסה לא יציבה, ולפעמים חודשים בלי עסקה.',
+  pre:{type:'product',setup:20000,units:0.3,grow:0.03,fee:0,subs:0,churn:0,fixed:0,cost:400,hours:30}},
+ {id:'templates',t:'מוצר דיגיטלי בעברית',one:'חבילת תבניות לתסריט, מצגת והצעת מחיר ליוצרים, תסריטאים ופרילנסרים. בונים פעם אחת ומוכרים שוב ושוב.',
+  inc:'500–6,000 ₪',incN:'בחודש',first:'1–3 חודשים',cap:'0–300 ₪',hrs:'5–10 שעות בשבוע',tags:['c0','side','online'],
+  why:'עלות שולית אפס: כל מכירה נוספת לא דורשת עוד זמן. הכלים הטובים באנגלית, ובעברית אין כמעט תחרות.',src:[],
+  steps:['לראיין 5 יוצרים על הכלי שחסר להם','לבנות 3 תבניות ודף מכירה פשוט','למכור 10 עותקים ראשונים לאנשים שאתה מכיר'],
+  risk:'בלי קהל אין מכירות. לבנות קהל במקביל.',
+  pre:{type:'product',setup:129,units:5,grow:3,fee:0,subs:0,churn:0,fixed:0,cost:50,hours:6}},
+ {id:'saas',t:'מיקרו-SaaS מהבעיה שחוזרת',one:'הכלי שבנית ל-10 הלקוחות הראשונים הופך למנוי חודשי. פיצ׳ר אחד שאי אפשר לוותר עליו.',
+  inc:'5,000–60,000 ₪',incN:'בחודש, אחרי 12–24 חודשים',first:'3–9 חודשים',cap:'1,000–30,000 ₪',hrs:'20–40 שעות בשבוע',tags:['online','next'],
+  why:'המודל של החברות הגדולות בעולם: מוכרים מערכת ולא זמן, בתשלום חודשי. מתחילים רק אחרי שיש לקוחות בשירות.',src:[],
+  steps:['לרשום את 3 הפעולות שחוזרות אצל כל הלקוחות','לבנות גרסה אחת שעובדת, עם AI','לגבות מ-10 לקוחות מראש, 120 ₪ בחודש'],
+  risk:'פיתוח, תמיכה ונטישה.',
+  pre:{type:'service',setup:0,units:0,grow:0,fee:120,subs:12,churn:4,fixed:0,cost:600,hours:25}},
+ {id:'buy',t:'קניית עסק קטן קיים',one:'קונים עסק שכבר מרוויח, משפרים אותו ומוכרים לפי מכפיל רווח. רק אחרי שיש הון וניסיון.',
+  inc:'15,000–40,000 ₪',incN:'רווח בחודש (דוגמה)',first:'מיידי אחרי הקנייה',cap:'200,000 ₪ ומעלה',hrs:'משרה מלאה',tags:['next','local'],
+  why:'קונים תזרים קיים במקום לבנות מאפס, כמו Buffett בקטן. עסק שמרוויח 15 אלף ₪ בחודש ומשופר ל-40 אלף שווה 24–36 חודשי רווח.',src:[],
+  steps:['לחשב כמה הון זמין לך','לרשום 3 סוגי עסקים שאתה מבין','לא לחתום על כלום בלי עורך דין ורואה חשבון'],
+  risk:'הון גבוה וסיכון לקנות בעיה. שלב 3 בלבד.',
+  pre:{type:'salary',setup:0,units:0,grow:0,fee:0,subs:0,churn:0,fixed:15000,cost:0,hours:45}}];
+
+const VIEWS=[['home','בית','i-home'],['ideas','רעיונות','i-bulb'],['projects','פרויקטים','i-chart'],['plan','תוכנית','i-check'],['learn','ללמוד','i-book']];
+const GOALS=[
+ {id:'g1',v:100000,label:'100 אלף ₪',note:'אבן דרך בשקלים'},
+ {id:'g2',v:338000,label:'100K $',note:'100K $ × 3.38 ₪'},
+ {id:'g3',v:1690000,label:'500K $',note:'500K $ × 3.38 ₪'},
+ {id:'g4',v:3380000,label:'1M $',note:'1M $ × 3.38 ₪'}];
+const TYPES={
+ service:{l:'שירות + מנוי חודשי',g:['one','sub','cost'],one:['מחיר עבודה או הקמה (₪)','עבודות חדשות בחודש']},
+ product:{l:'מוצר או מכירה',g:['one','cost'],one:['מחיר למכירה (₪)','מכירות בחודש']},
+ salary:{l:'משכורת + עמלות',g:['fix','one','cost'],one:['עמלה ממוצעת (₪)','עסקאות בחודש']},
+ custom:{l:'משולב',g:['fix','one','sub','cost'],one:['מחיר למכירה (₪)','מכירות בחודש']}};
+const svg=(id,c='ico')=>`<svg class="${c}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 let st=Object.assign({goal:'g1',pPrice:4000,pCount:1,rPrice:350,rCount:15},store.get('mp_v1',{}));
 if(!GOALS.some(g=>g.id===st.goal))st.goal='g1';
 let done=store.get('mp_tasks_v1',{});
 let log=store.get('mp_log_v1',[]);
+let projects=store.get('mp_projects_v1',null);
+/* first run after the update: turn the old calculator numbers into a first project */
+if(!Array.isArray(projects)){projects=[];const had=localStorage.getItem('mp_v1');
+ if(had)projects.push({id:'p'+Date.now(),name:'שירות ארוז לנישה אחת',type:'service',setup:st.pPrice,units:st.pCount,grow:0,fee:st.rPrice,subs:0,start0:st.rCount,churn:0,fixed:0,cost:0,hours:20,startM:1});
+ store.set('mp_projects_v1',projects)}
 const goal=()=>GOALS.find(g=>g.id===st.goal);
+const save=()=>store.set('mp_v1',st);
+const saveP=()=>store.set('mp_projects_v1',projects);
+
+/* forecast: 12 months, net income per month */
+function forecast(p){const out=[];let c=+p.start0||0;
+ for(let m=1;m<=12;m++){if(m<(+p.startM||1)){out.push(0);continue}
+  const k=m-(+p.startM||1)+1;
+  c=c*(1-(+p.churn||0)/100)+(+p.subs||0);
+  const u=Math.max(0,(+p.units||0)+(+p.grow||0)*(k-1));
+  out.push(u*(+p.setup||0)+c*(+p.fee||0)+(+p.fixed||0)-(+p.cost||0))}
+ return out}
+const sumF=()=>{const t=Array(12).fill(0);projects.forEach(p=>forecast(p).forEach((v,i)=>t[i]+=v));return t};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+
+function chart(vals,goalM,h=150){const W=600,H=h,pad=22,max=Math.max(goalM*1.15,...vals,1),bw=(W-12*6)/12;
+ const y=v=>H-pad-(Math.max(0,v)/max)*(H-pad-8);
+ let s=`<svg class="chart" direction="ltr" viewBox="0 0 ${W} ${H}" role="img" aria-label="צפי הכנסה ל-12 חודשים">`;
+ vals.forEach((v,i)=>{const x=W-(i+1)*(bw+6)+3,top=y(v);s+=`<rect class="b${v<=0?' z':''}" x="${x.toFixed(1)}" y="${(v<=0?H-pad-3:top).toFixed(1)}" width="${bw.toFixed(1)}" height="${(v<=0?3:H-pad-top).toFixed(1)}" rx="4"><title>חודש ${i+1}: ${fmt(v)} ₪</title></rect>`;
+  if(i%2===0||i===11)s+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-5}" text-anchor="middle">${i+1}</text>`});
+ if(goalM){const gy=y(goalM);s+=`<line class="gl" x1="0" x2="${W}" y1="${gy.toFixed(1)}" y2="${gy.toFixed(1)}"/><text class="gt" x="2" y="${(gy-6).toFixed(1)}" text-anchor="start">יעד ${short(goalM)}</text>`}
+ return s+'</svg>'}
 
 /* nav */
-const links=VIEWS.map(([id,l])=>`<a href="#${id}" data-v="${id}">${l}</a>`).join('');
-$('nav').innerHTML=links;
-/* theme: dark default, choice saved on this device */
+$('nav').innerHTML=VIEWS.map(([id,l,ic])=>`<a href="#${id}" data-v="${id}">${svg(ic)}${l}</a>`).join('');
+$('tabs').innerHTML=VIEWS.map(([id,l,ic])=>`<a href="#${id}" data-v="${id}">${svg(ic)}${l}</a>`).join('');
 let theme=store.get('mp_theme_v1','dark')==='light'?'light':'dark';
-function applyTheme(){document.documentElement.dataset.theme=theme;document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#07090D':'#F4EFE4';const b=$('themeBtn');b.textContent=theme==='dark'?'☀':'☾';b.setAttribute('aria-label',theme==='dark'?'החלפה למצב בהיר':'החלפה למצב כהה')}
+function applyTheme(){document.documentElement.dataset.theme=theme;document.querySelector('meta[name=theme-color]').content=theme==='dark'?'#0A0C10':'#F5F1E8';const b=$('themeBtn');b.innerHTML=svg(theme==='dark'?'i-sun':'i-moon');b.setAttribute('aria-label',theme==='dark'?'החלפה למצב בהיר':'החלפה למצב כהה')}
 applyTheme();
 $('themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';store.set('mp_theme_v1',theme);applyTheme()};
-function route(){let h=location.hash.slice(1);if(h==='calc')h='home';if(!VIEWS.some(v=>v[0]===h))h='home';
+const OLD={calc:'projects',paths:'plan',tasks:'plan',research:'learn',problems:'learn',passive:'learn'};
+function route(){let h=location.hash.slice(1);if(OLD[h])h=OLD[h];if(!VIEWS.some(v=>v[0]===h))h='home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
  document.querySelectorAll('[data-v]').forEach(a=>a.dataset.v===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- document.body.dataset.v=h;
- if(location.hash==='#calc')$('calc').scrollIntoView();else window.scrollTo(0,0)}
+ document.body.dataset.v=h;window.scrollTo(0,0)}
 addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.querySelector(j.getAttribute('href')).scrollIntoView({behavior:'smooth'})}});
 
 /* goals */
-const goalBtns=()=>GOALS.map(g=>`<button type="button" data-goal="${g.id}" aria-pressed="${g.id===st.goal}" title="${g.sub}"><bdi>${g.label}</bdi></button>`).join('');
+const goalBtns=()=>GOALS.map(g=>`<button type="button" data-goal="${g.id}" aria-pressed="${g.id===st.goal}" title="${g.note}"><bdi>${g.label}</bdi></button>`).join('');
 function drawGoals(){$('goals').innerHTML=goalBtns();$('goals2').innerHTML=goalBtns()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-goal]');if(b){st.goal=b.dataset.goal;save();drawGoals();calc();drawPaths()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-goal]');if(b){st.goal=b.dataset.goal;save();drawGoals();drawAll()}});
 
-/* calculator */
-$('fields').innerHTML=FIELDS.map(([k,l,s,max])=>`<div class="field"><label for="${k}">${l}</label><div class="row"><input id="${k}" type="number" min="0" step="${s}" inputmode="numeric"><input type="range" id="${k}R" min="0" max="${max}" step="${s}" aria-label="${l}"></div></div>`).join('');
-FIELDS.forEach(([k])=>{$(k).oninput=e=>{st[k]=Math.max(0,+e.target.value||0);$(k+'R').value=st[k];save();calc()};$(k+'R').oninput=e=>{st[k]=+e.target.value;$(k).value=st[k];save();calc()};$(k).value=st[k];$(k+'R').value=st[k]});
-function save(){store.set('mp_v1',st)}
-function calc(){const g=goal().v,y=st.pPrice*st.pCount*12+st.rPrice*st.rCount*12;
- $('sGoal').textContent=short(g);$('sGoalF').textContent=goal().note;$('sMonth').textContent=short(g/12);
- $('sNow').textContent=short(y/12);$('sNowF').textContent=y>=g?'עברת את היעד לפי ההנחות':'חסר '+short((g-y)/12)+' בחודש';
- $('rYear').textContent=short(y);
- $('rFormula').textContent=`${fmt(st.pPrice)} × ${st.pCount} × 12 + ${fmt(st.rPrice)} × ${st.rCount} × 12 = ${fmt(y)}`;
- const pct=g?Math.min(100,y/g*100):0;$('rBar').style.width=pct+'%';$('rBarWrap').setAttribute('aria-valuenow',Math.round(pct));
- $('rPct').textContent=Math.round(y/g*100)+'% מהיעד';$('rGoalL').textContent='יעד: '+goal().label;
- const need=st.rPrice>0?Math.max(0,Math.ceil((g-st.pPrice*st.pCount*12)/(st.rPrice*12))):null;
- $('rGap').textContent=y>=g?'היעד מכוסה לפי ההנחות האלה.':need===null?'הכנס תשלום חודשי כדי לראות כמה לקוחות קבועים חסרים.':`כדי להגיע ליעד במחירים האלה: ${fmt(need)} לקוחות קבועים (עוד ${fmt(Math.max(0,need-st.rCount))}).`;
- $('rPatur').textContent=y>122833?'מעל תקרת עוסק פטור (122,833 ₪), צריך עוסק מורשה.':'בתוך תקרת עוסק פטור (122,833 ₪).'}
+/* home */
+function fcBlock(vals){const g=goal().v,gm=g/12,last=vals[11],yr=sum(vals),hit=vals.findIndex(v=>v>=gm),pct=Math.min(100,last/gm*100);
+ return `<div class="fc"><div>
+ <div class="stat-l">הכנסה צפויה בחודש 12, מכל הפרויקטים</div>
+ <div class="big num">${short(last)}</div>
+ <div class="cap">צריך ${short(gm)} בחודש ליעד ${esc(goal().label)} · סה״כ שנה ראשונה ${short(yr)}</div>
+ <div class="track" role="progressbar" aria-label="התקדמות ליעד החודשי" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%"></i></div>
+ <p class="verdict${hit>=0?' ok':''}">${hit>=0?`לפי ההנחות, עוברים את היעד החודשי בחודש ${hit+1}.`:`חסרים ${short(gm-last)} בחודש. ${projects.length<2?'פרויקט נוסף או מחיר גבוה יותר יסגרו את הפער.':'כדאי להעלות מחיר או להוסיף לקוחות חוזרים.'}`}</p>
+ </div><div>${chart(vals,gm)}</div></div>`}
+function drawHome(){
+ $('homeFc').innerHTML=projects.length?fcBlock(sumF()):`<div class="empty"><h3>עוד אין פרויקט</h3><p>פרויקט הוא כל דבר שמכניס כסף. בוחרים רעיון, מזינים מחיר ולקוחות, ורואים כאן צפי מול היעד.</p><div class="ctas" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn btn-p" type="button" data-newproj>פרויקט חדש</button><a class="btn btn-s" href="#ideas">לבחור רעיון</a></div></div>`;
+ const next=[];TASKS.forEach(([ph,items],i)=>items.forEach((t,j)=>{const id='t'+i+'_'+j;if(!done[id]&&next.length<3)next.push([id,t,ph])}));
+ $('nextList').innerHTML=next.length?next.map(([id,t,ph])=>`<label class="check"><input type="checkbox" data-t="${id}"><span>${esc(t)}<small>${esc(ph)}</small></span></label>`).join(''):'<p class="muted">סיימת את כל 90 הימים. הגיע הזמן לשלב הבא במסלול.</p>';
+ $('topIdeas').innerHTML=IDEAS.filter(x=>x.tags.includes('c0')).slice(0,3).map(x=>`<a class="mini" href="#ideas" data-open="${x.id}"><span><b>${esc(x.t)}</b><span>כסף ראשון: ${esc(x.first)}</span></span><span class="v">${esc(x.inc)}</span></a>`).join('')}
 
-/* paths */
-function drawPaths(){$('pathsTitle').innerHTML='3 מסלולים ליעד <bdi>'+esc(goal().label)+'</bdi>';
- $('pathCards').innerHTML=PATHS[st.goal].map(p=>`<article class="card${p.best?' pick':''}"><h3>${esc(p.t)}${p.best?'<span class="rec">מומלץ</span>':''}</h3><p>${esc(p.w)}</p><div class="math">${esc(p.m)}</div>
- <dl class="dl"><dt>זמן</dt><dd>${esc(p.h)}</dd><dt>הון בהתחלה</dt><dd>${esc(p.c)}</dd><dt>סיכון</dt><dd>${esc(p.r)}</dd></dl>
- <details><summary>5 צעדים לשבוע הקרוב</summary><ol class="steps">${p.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>
- <div class="today"><b>3 פעולות להיום</b><ul class="today-l">${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('')}
+/* ideas */
+const FILT=[['all','הכול'],['c0','בלי הון'],['side','ליד עבודה'],['local','בנתניה'],['online','אונליין, לכל העולם'],['next','לשלב הבא']];
+let filt='all';
+const ss=k=>{const s=SRC[k];return `<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`};
+function drawIdeas(){const g=goal(),gm=g.v/12;
+ $('mathLine').innerHTML=`היעד שבחרת, <b>${esc(g.label)}</b> בשנה, הוא <b>${short(gm)} בחודש</b>: ${gm>=14263*1.05?'פי '+(gm/14263).toFixed(1)+' מ':'כ-'+Math.round(gm/14263*100)+'% מ'}השכר הממוצע במשק (14,263 ₪, ${ss('wage')}). לכן מחפשים הכנסה שלא תלויה רק בשעות.`;
+ $('ideaFilters').innerHTML=FILT.map(([k,l])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${k===filt}">${l}</button>`).join('');
+ const list=IDEAS.filter(x=>filt==='all'||x.tags.includes(filt));
+ $('ideaCount').textContent=`${list.length} רעיונות`;
+ $('ideaList').innerHTML=list.map(x=>`<details class="idea${x.best?' best':''}" id="idea-${x.id}"><summary>
+ <div><div class="tt">${esc(x.t)}${x.best?'<mark>מומלץ להתחלה</mark>':''}</div><div class="one">${esc(x.one)}</div>
+ <div class="meta"><span>כסף ראשון: <b>${esc(x.first)}</b></span><span>הון: <b>${esc(x.cap)}</b></span><span>זמן: <b>${esc(x.hrs)}</b></span></div></div>
+ <div class="inc"><b>${esc(x.inc)}</b><span>${esc(x.incN)}</span></div>${svg('i-down','chev')}</summary>
+ <div class="body"><div><h4>3 צעדים לשבוע הזה</h4><ol>${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ <div class="acts"><button class="btn btn-p" type="button" data-fromidea="${x.id}">${svg('i-plus')}פתח פרויקט מהרעיון</button></div></div>
+ <div class="soft"><h4>למה עכשיו</h4><p style="font-size:15px">${esc(x.why)}</p>${x.src.length?`<p class="src">מקור: ${x.src.map(ss).join(' · ')}</p>`:''}<h4 style="margin-top:14px">סיכון</h4><p style="font-size:15px">${esc(x.risk)}</p></div></div></details>`).join('')}
+$('ideaFilters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;drawIdeas()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(!a)return;filt='all';drawIdeas();setTimeout(()=>{const d=$('idea-'+a.dataset.open);if(d){d.open=true;d.scrollIntoView({block:'start'})}},60)});
 
-/* research, problems, passive */
-$('richT').innerHTML=RICH.map((r,i)=>`<details class="rowc person"><summary><span class="i">${i+1}</span><span class="n"><b><bdi>${r[0]}</bdi></b><span><bdi>${r[2]}</bdi></span></span><span class="v">${r[1]} <small>מיליארד $</small></span></summary><p>${esc(r[3])}</p></details>`).join('');
-$('compT').innerHTML=COMP.map((c,i)=>`<details class="rowc person"><summary><span class="i">${i+1}</span><span class="n"><b><bdi>${c[0]}</bdi></b></span></summary><p>${esc(c[1])}</p></details>`).join('');
-$('patterns').innerHTML=PAT.map((p,i)=>`<div class="card"><div class="k">${i+1}</div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
-$('probCards').innerHTML=PROB.map(p=>`<article class="card${p.top?' pick':''}"><h3>${p.t}${p.top?'<span class="rec">מתאים לך</span>':''}</h3><dl class="dl"><dt>מי משלם</dt><dd>${p.who}</dd><dt>למה עכשיו</dt><dd>${p.why}</dd><dt>MVP</dt><dd>${p.mvp}</dd><dt>תמחור</dt><dd>${p.p}</dd></dl></article>`).join('');
-$('passCards').innerHTML=PASS.map(p=>`<article class="card"><h3>${p.t}</h3><dl class="dl"><dt>סוג</dt><dd>${p.g}</dd><dt>מאמץ הקמה</dt><dd>${p.e} מתוך 10</dd><dt>הון</dt><dd>${p.c}</dd><dt>כסף ראשון</dt><dd>${p.f}</dd><dt>תחזוקה</dt><dd>${p.m}</dd><dt>פסיבי באמת?</dt><dd>${p.q}</dd></dl></article>`).join('');
+/* projects */
+let edit=null; /* working copy */
+const blank=()=>({id:'p'+Date.now(),name:'',type:'service',setup:2500,units:1,grow:0,fee:350,subs:1,start0:0,churn:3,fixed:0,cost:0,hours:15,startM:1});
+function openEditor(p){edit=JSON.parse(JSON.stringify(p));location.hash!=='#projects'?(location.hash='#projects',setTimeout(drawEditor,30)):drawEditor()}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-newproj]')){openEditor(blank());return}
+ const fi=e.target.closest('[data-fromidea]');if(fi){const x=IDEAS.find(i=>i.id===fi.dataset.fromidea);openEditor(Object.assign(blank(),x.pre,{name:x.t,start0:0,idea:x.id}));return}
+ const ed=e.target.closest('[data-edit]');if(ed){openEditor(projects.find(p=>p.id===ed.dataset.edit));return}
+ const dl=e.target.closest('[data-delp]');if(dl){const p=projects.find(q=>q.id===dl.dataset.delp);if(dl.dataset.sure){projects=projects.filter(q=>q!==p);saveP();drawAll();toast('הפרויקט נמחק')}else{dl.dataset.sure=1;dl.innerHTML=svg('i-trash')+'בטוח? למחוק';setTimeout(()=>{if(dl.isConnected){delete dl.dataset.sure;dl.innerHTML=svg('i-trash')+'מחיקה'}},4000)}}});
+const F=(k,l,hint,step=1,min=0,max)=>`<div class="f" data-k="${k}"><label for="e_${k}">${l}</label><input id="e_${k}" data-e="${k}" type="number" inputmode="decimal" step="${step}" min="${min}"${max!=null?` max="${max}"`:''} value="${edit[k]??0}">${hint?`<small>${hint}</small>`:''}</div>`;
+function drawEditor(){$('projTotal').hidden=!projects.length;const s=$('editorSec'),T=TYPES[edit.type],isNew=!projects.some(p=>p.id===edit.id);s.hidden=false;
+ const grp={
+  fix:`<div class="fg"><b>הכנסה קבועה</b><div class="fields">${F('fixed','משכורת או סכום קבוע בחודש (₪)','נטו, בערך',500)}</div></div>`,
+  one:`<div class="fg"><b>מכירות חד-פעמיות</b><div class="fields">${F('setup',T.one[0],'',50)}${F('units',T.one[1],'בחודש הראשון',0.1)}${F('grow','גדילה בכל חודש','כמה מכירות נוספות כל חודש',0.1,-100)}</div></div>`,
+  sub:`<div class="fg"><b>לקוחות במנוי חודשי</b><div class="fields">${F('fee','תשלום חודשי ללקוח (₪)','',10)}${F('start0','לקוחות קבועים כבר היום','',1)}${F('subs','לקוחות קבועים חדשים בחודש','',0.1)}${F('churn','נטישה בחודש (%)','כמה אחוז עוזבים כל חודש',0.5,0,100)}</div></div>`,
+  cost:`<div class="fg"><b>הוצאות וזמן</b><div class="fields">${F('cost','הוצאות בחודש (₪)','כלים, פרסום, קבלנים',50)}${F('hours','שעות עבודה בשבוע','כדי לחשב כמה שווה לך שעה',1)}${F('startM','מתחיל בחודש','1 = החודש הזה',1,1,12)}</div></div>`};
+ s.innerHTML=`<div class="editor"><form class="card form" id="pForm" novalidate>
+ <h2>${isNew?'פרויקט חדש':'עריכת פרויקט'}</h2>
+ <div class="f" data-k="name"><label for="e_name">שם הפרויקט</label><input id="e_name" type="text" maxlength="60" value="${esc(edit.name)}" placeholder="למשל: בוטים לקליניקות בנתניה" required><small>חובה</small></div>
+ <div><div class="f"><label id="typeL">סוג ההכנסה</label></div><div class="seg" role="group" aria-labelledby="typeL" id="typeSeg">${Object.entries(TYPES).map(([k,t])=>`<button type="button" data-type="${k}" aria-pressed="${k===edit.type}">${t.l}</button>`).join('')}</div></div>
+ ${T.g.map(x=>grp[x]).join('')}
+ <div class="ed-acts"><button class="btn btn-p btn-lg" type="submit">${isNew?'שמירת הפרויקט':'שמירת שינויים'}</button><button class="btn btn-g" type="button" id="pCancel">ביטול</button></div>
+ </form><aside class="card preview" aria-live="polite" id="pPrev"></aside></div>`;
+ drawPrev();s.scrollIntoView({block:'start'});
+ $('e_name').focus({preventScroll:true});
+ $('pForm').addEventListener('input',e=>{const k=e.target.dataset.e;if(k){edit[k]=e.target.value===''?0:+e.target.value;drawPrev()}if(e.target.id==='e_name'){edit.name=e.target.value;e.target.closest('.f').classList.remove('err')}});
+ $('typeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;edit.name=$('e_name').value;edit.type=b.dataset.type;if(edit.type==='salary'&&!edit.fixed)edit.fixed=12000;drawEditor()});
+ $('pCancel').onclick=closeEditor;
+ $('pForm').addEventListener('submit',e=>{e.preventDefault();edit.name=$('e_name').value.trim();if(!edit.name){const f=$('e_name').closest('.f');f.classList.add('err');f.querySelector('small').textContent='צריך לתת לפרויקט שם';$('e_name').focus();return}
+  /* zero out groups the chosen type does not use */
+  const g=TYPES[edit.type].g;if(!g.includes('sub')){edit.fee=0;edit.subs=0;edit.start0=0}if(!g.includes('fix'))edit.fixed=0;
+  const i=projects.findIndex(p=>p.id===edit.id);if(i>=0)projects[i]=edit;else projects.push(edit);saveP();closeEditor();drawAll();toast('הפרויקט נשמר')})}
+function closeEditor(){edit=null;$('projTotal').hidden=false;$('editorSec').hidden=true;$('editorSec').innerHTML=''}
+function drawPrev(){const v=forecast(edit),last=v[11],yr=sum(v),gm=goal().v/12,hr=edit.hours>0?last/(edit.hours*4.33):0;
+ $('pPrev').innerHTML=`<div class="stat-l">צפי לחודש 12</div><div class="big num">${short(last)}</div>${chart(v,gm,130)}
+ <div class="row2"><span class="muted">סה״כ שנה ראשונה</span><b>${short(yr)}</b></div>
+ <div class="row2"><span class="muted">כמה שווה שעה שלך בחודש 12</span><b>${hr>0?short(hr):'—'}</b></div>
+ <div class="row2"><span class="muted">מהיעד החודשי (${esc(goal().label)})</span><b>${Math.round(last/gm*100)}%</b></div>
+ <p class="formula">${formula(edit,12)}</p>`}
+function formula(p,m){const k=m-(+p.startM||1)+1;if(k<1)return '';const u=Math.max(0,(+p.units||0)+(+p.grow||0)*(k-1));const parts=[];
+ if(+p.setup&&u)parts.push(`${fmt(p.setup)} × ${+u.toFixed(1)}`);if(+p.fee){const c=forecast({...p,setup:0,units:0,fixed:0,cost:0,fee:1})[m-1];parts.push(`${fmt(p.fee)} × ${c.toFixed(1)}`)}if(+p.fixed)parts.push(fmt(p.fixed));
+ return parts.length?`${parts.join(' + ')}${+p.cost?' − '+fmt(p.cost):''} = ${fmt(forecast(p)[m-1])}`:''}
+function drawProjects(){const gm=goal().v/12;
+ if(!projects.length){$('projTotal').innerHTML=`<div class="empty"><h3>פותחים פרויקט ראשון</h3><p>אפשר להתחיל מרעיון מוכן, עם מספרים שכבר מולאו, ולשנות אותם.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn btn-p" type="button" data-newproj>פרויקט ריק</button><a class="btn btn-s" href="#ideas">לבחור רעיון</a></div></div>`;$('projList').innerHTML='';return}
+ $('projTotal').innerHTML=`<div class="sh" style="margin-bottom:8px"><h2>כל הפרויקטים יחד</h2><span class="cap">${projects.length} פרויקטים · יעד ${esc(goal().label)}</span></div>${fcBlock(sumF())}`;
+ $('projList').innerHTML=projects.map(p=>{const v=forecast(p),hr=p.hours>0?v[11]/(p.hours*4.33):0;return `<article class="card proj"><div>
+ <div class="type-l">${esc(TYPES[p.type]?.l||'')}</div><h3>${esc(p.name)}</h3>
+ <div class="k"><div>חודש 12<b class="num">${short(v[11])}</b></div><div>שנה ראשונה<b class="num">${short(sum(v))}</b></div><div>לשעה<b class="num">${hr>0?short(hr):'—'}</b></div></div>
+ <div class="row"><button class="btn btn-g btn-sm" type="button" data-edit="${p.id}">${svg('i-edit')}עריכה</button><button class="btn btn-g btn-sm" type="button" data-delp="${p.id}">${svg('i-trash')}מחיקה</button></div>
+ </div><div>${chart(v,gm,120)}</div></article>`}).join('')}
 
-/* tasks */
-function drawTasks(){let n=0,d=0;
- $('taskList').innerHTML=TASKS.map(([ph,items],i)=>`<div class="card" style="gap:0"><h3 style="margin-bottom:8px">${ph}</h3>${items.map((t,j)=>{const id='t'+i+'_'+j,on=!!done[id];n++;if(on)d++;return `<label class="task${on?' done':''}"><input type="checkbox" data-t="${id}"${on?' checked':''}><span>${t}</span></label>`}).join('')}</div>`).join('');
+/* plan */
+function drawPaths(){const ps=PATHS[st.goal],best=ps.find(p=>p.best)||ps[0];
+ $('pathsTitle').innerHTML='המסלול ליעד <bdi>'+esc(goal().label)+'</bdi>';
+ const inner=p=>`<div><p class="muted">${esc(p.w)}</p><div class="m">${esc(p.m)}</div><dl><dt>זמן</dt><dd>${esc(p.h)}</dd><dt>הון</dt><dd>${esc(p.c)}</dd><dt>סיכון</dt><dd>${esc(p.r)}</dd></dl></div>
+ <div class="soft"><h3 style="font-size:15px;margin-bottom:8px">3 פעולות להיום</h3><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3 style="font-size:15px;margin:14px 0 8px">5 צעדים לשבוע</h3><ul>${p.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+ $('pathCards').innerHTML=`<article class="card path"><div style="grid-column:1/-1"><div class="tag">המסלול המומלץ</div><h3 style="font-size:21px">${esc(best.t)}</h3></div>${inner(best)}</article>`+
+ ps.filter(p=>p!==best).map(p=>`<details class="card path alt"><summary>${esc(p.t)}<span class="cap" style="font-weight:500">חלופה</span>${svg('i-down','chev')}</summary><div class="in">${inner(p)}</div></details>`).join('')}
+function drawTasks(){let n=0,d=0;const openSet=new Set([...document.querySelectorAll('#taskList details[open]')].map(x=>x.dataset.ph));const first=!document.querySelector('#taskList details');
+ let firstOpen=-1;
+ const html=TASKS.map(([ph,items],i)=>{let pd=0;const rows=items.map((t,j)=>{const id='t'+i+'_'+j,on=!!done[id];n++;if(on){d++;pd++}return `<label class="check${on?' done':''}"><input type="checkbox" data-t="${id}"${on?' checked':''}><span>${esc(t)}</span></label>`}).join('');
+  if(firstOpen<0&&pd<items.length)firstOpen=i;
+  const open=first?i===firstOpen:openSet.has(String(i));
+  return `<details class="card phase" data-ph="${i}"${open?' open':''}><summary><span class="pdot${pd===items.length?' full':pd?' half':''}"></span><b>${esc(ph)}</b><span class="cap num">${pd} מתוך ${items.length}</span>${svg('i-down','chev')}</summary><div class="in">${rows}</div></details>`}).join('');
+ $('taskList').innerHTML=html;
  $('tCount').textContent=`${d} מתוך ${n}`;$('tBar').style.width=(d/n*100)+'%';$('tBarWrap').setAttribute('aria-valuenow',Math.round(d/n*100))}
-$('taskList').addEventListener('change',e=>{const id=e.target.dataset.t;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];store.set('mp_tasks_v1',done);drawTasks()});
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.t;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];store.set('mp_tasks_v1',done);drawTasks();drawHome();if(e.target.checked)toast('כל הכבוד, סומן')});
 $('resetBtn').onclick=()=>{$('confirmBox').hidden=false};
 $('resetNo').onclick=()=>{$('confirmBox').hidden=true};
-$('resetYes').onclick=()=>{done={};store.set('mp_tasks_v1',done);drawTasks();$('confirmBox').hidden=true;toast('הסימונים אופסו')};
-function drawLog(){$('logT').innerHTML=log.length?log.map((r,i)=>`<div class="rowc entry"><div class="n"><b><bdi>${esc(r.m)}</bdi></b><span>${esc(r.n)}</span></div><span class="v">${fmt(r.i)} ₪</span><button class="btn btn-g" type="button" data-del="${i}" aria-label="מחיקת חודש ${esc(r.m)}">מחיקה</button></div>`).join(''):'<p class="cap">עוד אין רשומות. הוסף את החודש הראשון.</p>'}
+$('resetYes').onclick=()=>{done={};store.set('mp_tasks_v1',done);drawTasks();drawHome();$('confirmBox').hidden=true;toast('הסימונים אופסו')};
+function drawLog(){$('logT').innerHTML=log.length?log.map((r,i)=>`<div class="entry"><div class="n"><b><bdi>${esc(r.m)}</bdi></b><span>${esc(r.n)}</span></div><span class="v num">${fmt(r.i)} ₪</span><button class="btn btn-g btn-sm" type="button" data-del="${i}" aria-label="מחיקת חודש ${esc(r.m)}">${svg('i-trash')}</button></div>`).join(''):'<p class="cap" style="padding:8px 0">עוד אין רשומות. בסוף החודש הראשון מוסיפים כאן כמה נכנס.</p>'}
 $('logForm').addEventListener('submit',e=>{e.preventDefault();log.push({m:$('lMonth').value,i:+$('lIncome').value||0,n:$('lNote').value});log.sort((a,b)=>a.m<b.m?-1:1);store.set('mp_log_v1',log);e.target.reset();drawLog();toast('נשמר')});
 $('logT').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;log.splice(+b.dataset.del,1);store.set('mp_log_v1',log);drawLog()});
 $('printBtn').onclick=()=>{try{window.print()}catch(e){}setTimeout(()=>toast('אם לא נפתח חלון הדפסה: Ctrl+P'),400)};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('הקישור הועתק')}catch(e){toast('לא הצלחתי להעתיק. העתק מהשורה למעלה.')}};
+
+/* learn */
+$('richT').innerHTML=RICH.map((r,i)=>`<details class="person"><summary><span class="i">${i+1}</span><span class="n"><b><bdi>${r[0]}</bdi></b><span><bdi>${r[2]}</bdi></span></span><span class="v">${r[1]} <small>מיליארד $</small></span>${svg('i-down','chev')}</summary><p>${esc(r[3])}</p></details>`).join('');
+$('compT').innerHTML=COMP.map((c,i)=>`<details class="person"><summary><span class="i">${i+1}</span><span class="n"><b><bdi>${c[0]}</bdi></b></span>${svg('i-down','chev')}</summary><p>${esc(c[1])}</p></details>`).join('');
+$('patterns').innerHTML=PAT.map(p=>`<div class="card"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+$('probCards').innerHTML=PROB.map(p=>`<article class="card"><h3>${p.t}</h3><dl class="dl"><dt>מי משלם</dt><dd>${p.who}</dd><dt>למה עכשיו</dt><dd>${p.why}</dd><dt>MVP</dt><dd>${p.mvp}</dd><dt>תמחור</dt><dd>${p.p}</dd></dl></article>`).join('');
+$('passCards').innerHTML=PASS.map(p=>`<article class="card"><h3>${p.t}</h3><dl class="dl"><dt>סוג</dt><dd>${p.g}</dd><dt>מאמץ הקמה</dt><dd>${p.e} מתוך 10</dd><dt>הון</dt><dd>${p.c}</dd><dt>כסף ראשון</dt><dd>${p.f}</dd><dt>תחזוקה</dt><dd>${p.m}</dd><dt>פסיבי באמת?</dt><dd>${p.q}</dd></dl></article>`).join('');
+
+function drawAll(){drawHome();drawIdeas();drawProjects();drawPaths();drawTasks()}
+
+/* tour: one minute over the five screens, replayable from the help button */
+const TOUR=[
+ {v:'home',h:'ברוך הבא לתוכנית המיליון',p:'סיור של דקה על 5 המסכים: איפה מוצאים רעיונות, איך פותחים פרויקט עם צפי הכנסה, ואיפה התוכנית לשבוע.',welcome:1},
+ {v:'home',sel:'#goalCard',h:'בוחרים יעד, רואים צפי',p:'למעלה בוחרים יעד. כאן מופיע הצפי של כל הפרויקטים שלך ל-12 חודשים, והקו המקווקו הוא היעד החודשי.'},
+ {v:'home',sel:'#nextSteps',h:'הצעדים הבאים',p:'3 המשימות הבאות מהתוכנית. מסמנים ישר מכאן כשמסיימים.'},
+ {v:'ideas',sel:'#ideaFilters',h:'רעיונות להגדלת הכנסה',p:'11 רעיונות מבוססי מחקר, מותאמים לנתניה ולגיל שלך. מסננים לפי הון, זמן או מיקום.'},
+ {v:'ideas',sel:'#ideaList .idea',open:1,h:'מרעיון לפרויקט בלחיצה',p:'פותחים רעיון ורואים 3 צעדים, מקור ומספרים. הכפתור "פתח פרויקט מהרעיון" ממלא את המספרים בשבילך.'},
+ {v:'projects',sel:'#newProj',h:'הפרויקטים שלך',p:'פרויקט חדש: שם, סוג הכנסה, מחיר ולקוחות. הצפי מתעדכן תוך כדי הקלדה, כולל כמה שווה שעה שלך.'},
+ {v:'plan',sel:'#taskBlock',h:'תוכנית 90 יום',p:'מחולקת לשבועות. מסמנים, והתקדמות נשמרת. למטה יש יומן חודשי להכנסה בפועל.'},
+ {v:'learn',sel:'#l-pat',h:'ללמוד מהעשירים',p:'הדפוסים, העשירים והחברות הגדולות, ומה מעתיקים מהם בקטן.'},
+ {v:'home',sel:'#helpBtn',h:'אפשר לחזור לכאן תמיד',p:'הכפתור "הסבר" למעלה מפעיל את הסיור הזה שוב, מכל מסך.',last:1}];
+let ti=0,lastFocus=null;
+function tourOpen(){lastFocus=document.activeElement;ti=0;$('tour').classList.add('on');document.body.style.overflow='hidden';tourShow()}
+function tourClose(){$('tour').classList.remove('on');document.body.style.overflow='';store.set('mp_tour_v1',1);location.hash='#home';(lastFocus&&lastFocus.focus?lastFocus:$('helpBtn')).focus()}
+function visible(sel){return [...document.querySelectorAll(sel)].find(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0})}
+function tourShow(){const s=TOUR[ti],T=$('tour'),pop=$('tourPop');
+ if(location.hash!=='#'+s.v){location.hash='#'+s.v;route()}
+ $('tourBody').innerHTML=`${s.welcome?'<img src="assets/coin.webp" alt="" width="64" height="64">':''}<h2 id="tourH">${esc(s.h)}</h2><p>${esc(s.p)}</p>`;
+ $('tourDots').innerHTML=TOUR.map((_,i)=>`<i class="${i===ti?'on':''}"></i>`).join('');
+ $('tPrev').hidden=ti===0;$('tSkip').hidden=!!s.last;$('tNext').textContent=s.welcome?'בוא נתחיל':s.last?'סיום':'הבא';
+ $('tSkip').textContent=s.welcome?'אחר כך':'דילוג';
+ const el=s.sel&&(s.sel==='#helpBtn'?$('helpBtn'):visible(s.sel));
+ if(s.open&&el)el.open=true;
+ if(!el){T.classList.remove('has-spot');pop.classList.add('center');pop.style.top=pop.style.left='';pop.focus();return}
+ pop.classList.remove('center');T.classList.add('has-spot');
+ const r0=el.getBoundingClientRect(),mob=innerWidth<=920;
+ if(s.sel!=='#helpBtn'){const want=mob?90:Math.max(90,(innerHeight-Math.min(r0.height,innerHeight*.5))/2-60);window.scrollTo(0,scrollY+r0.top-want)}
+ requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),pad=8,sp=T.querySelector('.spot');
+  const hgt=Math.min(r.height,innerHeight-(mob?300:160));
+  sp.style.top=(r.top-pad)+'px';sp.style.left=(r.left-pad)+'px';sp.style.width=(r.width+pad*2)+'px';sp.style.height=(hgt+pad*2)+'px';
+  pop.classList.toggle('top-pos',mob&&r.top>innerHeight*.5);
+  if(!mob){const pw=pop.offsetWidth,ph=pop.offsetHeight;let top=r.top+hgt+pad+14;if(top+ph>innerHeight-12)top=Math.max(12,r.top-pad-14-ph);
+   let left=r.left+r.width-pw;left=Math.min(Math.max(12,left),innerWidth-pw-12);pop.style.top=top+'px';pop.style.left=left+'px'}
+  pop.focus({preventScroll:true})})}
+$('helpBtn').onclick=tourOpen;
+$('tNext').onclick=()=>{if(ti>=TOUR.length-1)return tourClose();ti++;tourShow()};
+$('tPrev').onclick=()=>{if(ti>0){ti--;tourShow()}};
+$('tSkip').onclick=tourClose;
+addEventListener('keydown',e=>{if(!$('tour').classList.contains('on'))return;
+ if(e.key==='Escape')tourClose();else if(e.key==='ArrowLeft')$('tNext').click();else if(e.key==='ArrowRight')$('tPrev').click();
+ else if(e.key==='Tab'){const f=[...$('tourPop').querySelectorAll('button:not([hidden])')];const a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f.length-1){e.preventDefault();f[0].focus()}}});
+addEventListener('resize',()=>{if($('tour').classList.contains('on'))tourShow()});
 
 /* presentation mode */
 const SL=[
@@ -504,23 +825,21 @@ const SL=[
  {h:'מאיפה מגיע עושר',p:'9 מתוך 10 העשירים בעולם בנו או מחזיקים חברה אחת. אף אחד לא התעשר ממשכורת.',l:RICH.slice(0,5).map(r=>`${r[0]}: ${r[1]} מיליארד $ (${r[2]})`)},
  {h:'5 דפוסים שמעתיקים',l:PAT.map(p=>p[0]+': '+p[1])},
  {h:'שקל או דולר?',m:'100K $ ≈ 338K ₪',p:'בשער 3.38. לכן 100 אלף ₪ הוא אבן הדרך הראשונה. תקרת עוסק פטור 2026: 122,833 ₪.'},
+ {h:'רעיונות להתחלה, בלי הון',l:IDEAS.filter(x=>x.tags.includes('c0')).slice(0,6).map(x=>`${x.t}: ${x.inc} ${x.incN}`)},
  ...GOALS.map(g=>({h:'יעד '+g.label,l:PATHS[g.id].map(p=>p.t+': '+p.m)})),
- {h:'5 בעיות ששווה לפתור',l:PROB.map(p=>p.t+' ('+p.p+')')},
- {h:'הכנסה פסיבית',p:'אין פסיבי בלי עבודה מראש או הון מראש.',l:PASS.map(p=>p.t+': '+p.q)},
- {h:'ההחלטה',m:'10 × 4,000 + 15 × 350 × 12 = 103,000',p:'שירות ארוז לנישה אחת עם תשלום חודשי. מוצר צד: תבניות בעברית ליוצרים.'},
  {h:'90 הימים הראשונים',l:TASKS.map(t=>t[0]+': '+t[1].slice(0,2).join(', '))},
  {h:'נקודת עצירה',p:'אם אחרי 30 פניות אין 3 שיחות רציניות, משנים נישה או הצעה. לא מעצבים אתר יפה יותר.'}];
 $('track').innerHTML=SL.map((s,i)=>`<section class="s" aria-label="שקופית ${i+1}"><span class="no">${i+1} / ${SL.length}</span><h2>${esc(s.h)}</h2>${s.m?`<div class="m">${esc(s.m)}</div>`:''}${s.p?`<p>${esc(s.p)}</p>`:''}${s.l?`<ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</section>`).join('');
 let cur=0;const slides=()=>[...$('track').children];
 function go(i){cur=Math.max(0,Math.min(SL.length-1,i));slides()[cur].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});$('dNum').textContent=(cur+1)+' / '+SL.length}
-$('openDeck2').onclick=()=>$('openDeck').click();
 $('openDeck').onclick=()=>{$('deck').classList.add('on');document.body.style.overflow='hidden';go(0);$('track').focus()};
 const closeDeck=()=>{$('deck').classList.remove('on');document.body.style.overflow='';$('openDeck').focus()};
 $('dClose').onclick=closeDeck;$('dNext').onclick=()=>go(cur+1);$('dPrev').onclick=()=>go(cur-1);
 addEventListener('keydown',e=>{if(!$('deck').classList.contains('on'))return;if(e.key==='Escape')closeDeck();if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
 $('track').addEventListener('scroll',()=>{const w=$('track').clientWidth;if(w){cur=Math.round(Math.abs($('track').scrollLeft)/w);$('dNum').textContent=(cur+1)+' / '+SL.length}},{passive:true});
 
-drawGoals();calc();drawPaths();drawTasks();drawLog();route();
+drawGoals();drawAll();drawLog();route();
+if(!store.get('mp_tour_v1',0))setTimeout(tourOpen,500);
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
