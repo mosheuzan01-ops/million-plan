@@ -7,4 +7,5 @@
 - HTML, CSS ו-JavaScript רגילים, בלי שרת, בלי מסד נתונים ובלי תשלומים.
 - הנתונים נשמרים רק ב-localStorage של הדפדפן (mp_v1, mp_tasks_v1, mp_log_v1, mp_projects_v1, mp_tour_v1, mp_theme_v1).
 - PWA: אפשר להוסיף למסך הבית, ועובד גם בלי אינטרנט.
+- הפונט Heebo שמור באתר (assets/fonts, רישיון SIL OFL 1.1). אין טעינה משרתים חיצוניים.
 - אחסון: GitHub Pages מהענף main.
