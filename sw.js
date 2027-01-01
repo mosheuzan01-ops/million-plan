@@ -1,4 +1,4 @@
-const V='mp-v9-1';
+const V='mp-v10-1';
 const CORE=['./','index.html','manifest.webmanifest','favicon.png','apple-touch-icon.png','assets/coin.webp','assets/coin-64.png','assets/ic-goal.png','assets/ic-income.png','assets/ic-paths.png','assets/ic-passive.png',
  'assets/fonts/heebo-hebrew.woff2','assets/fonts/heebo-math.woff2','assets/fonts/heebo-symbols.woff2','assets/fonts/heebo-latin-ext.woff2','assets/fonts/heebo-latin.woff2',
  'assets/bg-home-dark.webp','assets/bg-home-light.webp','assets/bg-ideas-dark.webp','assets/bg-ideas-light.webp','assets/bg-projects-dark.webp','assets/bg-projects-light.webp','assets/bg-plan-dark.webp','assets/bg-plan-light.webp','assets/bg-learn-dark.webp','assets/bg-learn-light.webp'];
