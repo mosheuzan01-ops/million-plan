@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>תוכנית המיליון</title>
-<meta name="description" content="רעיונות להגדלת הכנסה, פרויקטים עם צפי הכנסה ותוכנית פעולה פשוטה. מ-100 אלף למיליון דולר בשנה.">
+<meta name="description" content="המטרה, כללי הכסף, רעיונות, פרויקטים עם צפי הכנסה ותוכנית פעולה פשוטה.">
 <meta name="theme-color" content="#0A0C10">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
@@ -229,6 +229,11 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px;margin-top:12px}.dl dt{color:var(--t3)}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .note{margin-top:14px;color:var(--t2);font-size:15px}.note b{color:var(--t1)}
+/* goal + rules */
+.goalz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;padding:0}
+.goalz h3{margin-bottom:4px}.goalz p{color:var(--t2);font-size:15.5px}
+.when{display:block;font-size:14px;font-weight:700;color:var(--gold-t);margin-bottom:4px}
+.pts{display:grid;gap:12px;padding-inline-start:20px;margin-top:12px;font-size:15.5px;color:var(--t2)}.pts b{color:var(--t1)}.pts li::marker{color:var(--gold-t)}
 footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
 .toast{position:fixed;bottom:104px;inset-inline:0;margin-inline:auto;width:max-content;max-width:90vw;background:var(--t1);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .3s var(--ease);pointer-events:none;z-index:95}
 .toast.on{opacity:1;transform:none}
@@ -267,6 +272,7 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
  .ph{padding:36px 0 20px}
  .fc,.two,.editor,.proj,.path,.path.alt .in,.idea .body,.fund,.g2{grid-template-columns:minmax(0,1fr)}
  .pats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .goalz{grid-template-columns:minmax(0,1fr);gap:20px}
  .card{padding:20px}
  .seg{display:flex;width:100%}.seg button{flex:1;padding:0 6px;font-size:13.5px}
  .idea summary{grid-template-columns:minmax(0,1fr) 20px;padding:18px 18px}
@@ -342,6 +348,17 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
 <h1 class="titled"><img class="mark" src="assets/coin.webp" alt="" width="52" height="52" fetchpriority="high">תוכנית <em>המיליון</em></h1>
 <p class="lead">רעיונות להגדלת הכנסה, פרויקטים עם צפי, ותוכנית פעולה פשוטה. כל מספר מגיע עם החישוב שלו.</p>
 <div class="ctas"><a class="btn btn-p btn-lg" href="#ideas">לרעיונות להגדלת הכנסה</a><button class="btn btn-s btn-lg" type="button" data-newproj>פרויקט חדש</button></div>
+</div>
+</div></section>
+
+<section class="sec"><div class="w">
+<div class="card" id="aim">
+<div class="sh"><h2>המטרה</h2><a class="link" href="#rules">לכללי הכסף<svg class="ico"><use href="#i-left"/></svg></a></div>
+<ol class="goalz">
+<li><span class="when">קודם כול</span><h3>פרנסה בכבוד</h3><p>לך, למשפחה ולעתיד. הכנסה יציבה לצד הקולנוע, כי קולנוע לבדו לא מבטיח אותה.</p></li>
+<li><span class="when">עדיפות עליונה ל-2027</span><h3>קבלה ללימודי קולנוע</h3><p>הלימודים מתחילים באוקטובר 2027. החברה צריכה לשרת את זה, לא לבלוע את זה.</p></li>
+<li><span class="when">אחר כך</span><h3>מיליונר, ומעבר לזה</h3><p>רק אחרי שיש בסיס יציב.</p></li>
+</ol>
 </div>
 </div></section>
 
@@ -430,9 +447,41 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
 <!-- LEARN -->
 <div class="view" id="v-learn">
 <div class="w">
-<header class="ph"><div><div class="vt" role="heading" aria-level="1">מה למדנו מהעשירים</div><p class="lead">9 מתוך 10 העשירים בעולם בנו או מחזיקים חברה אחת לאורך עשרות שנים. אף אחד לא התעשר ממשכורת.</p></div></header>
-<nav class="jump" aria-label="קפיצה לנושא"><a class="chip" href="#l-pat" data-jump>5 דפוסים</a><a class="chip" href="#l-rich" data-jump>10 העשירים</a><a class="chip" href="#l-comp" data-jump>10 החברות</a><a class="chip" href="#l-prob" data-jump>בעיות ששווה לפתור</a><a class="chip" href="#l-pass" data-jump>הכנסה פסיבית</a></nav>
-<section class="sec" id="l-pat"><h2 style="margin-bottom:16px">5 דפוסים שמעתיקים, בקטן</h2><div class="pats" id="patterns"></div>
+<header class="ph"><div><div class="vt" role="heading" aria-level="1">כללים וידע</div><p class="lead">קודם הכללים ששומרים על הכסף ועל מכסת Claude. אחר כך מה לומדים מהעשירים.</p></div></header>
+<nav class="jump" aria-label="קפיצה לנושא"><a class="chip" href="#l-rules" data-jump>כללי הכסף</a><a class="chip" href="#l-clip" data-jump>Paperclip</a><a class="chip" href="#l-pat" data-jump>5 דפוסים</a><a class="chip" href="#l-rich" data-jump>10 העשירים</a><a class="chip" href="#l-comp" data-jump>10 החברות</a><a class="chip" href="#l-prob" data-jump>בעיות ששווה לפתור</a><a class="chip" href="#l-pass" data-jump>הכנסה פסיבית</a></nav>
+<section class="sec" id="l-rules"><div class="sh"><h2>כללי הכסף והטוקנים</h2></div>
+<div class="two" style="align-items:start">
+<div class="card"><h3>מה שהחלטת</h3><ul class="pts">
+<li><b>רק כלים חיצוניים חינמיים.</b> שום דבר בתשלום בלי אישור מפורש שלך.</li>
+<li><b>ההוצאה היחידה היא המנוי החודשי <span style="white-space:nowrap">ב-Claude.</span></b></li>
+<li><b>חוסכים בטוקנים.</b></li>
+</ul></div>
+<div class="card"><h3>המלצות אייס, עוד לא החלטה שלך</h3><ul class="pts">
+<li><b>תשלום מראש.</b> בלי תשלום אין עבודה.</li>
+<li><b>לפחות 1,900 ₪ לעבודת פיילוט, או ריטיינר חודשי.</b> זה מחיר יעד לבדיקה, לא מחיר שוק. ביקורת כניסה יכולה לעלות פחות.</li>
+<li><b>תוצר אחד קבוע מתבנית.</b> לא ממציאים מחדש לכל לקוח.</li>
+<li><b>אתה מוכר ובודק.</b> סוכנים מכינים רק טיוטה, שלד או בדיקה פנימית.</li>
+<li><b>עד שליש ממכסת Claude השבועית לחברה.</b> השאר לך, לאתרים ולסרטים.</li>
+<li><b>סוכנים לא רצים ברצף.</b> מפעילים ידנית או פעמיים בשבוע, ורק כשיש עבודה משולמת.</li>
+<li><b>בלי הוצאות נוספות:</b> בלי API key, קרדיטים, פרסום ממומן, מלאי או שרת בתשלום.</li>
+<li><b>בלי בוט שמדבר עם לקוחות</b> על המנוי שלך.</li>
+</ul></div>
+</div></section>
+<section class="sec" id="l-clip"><div class="sh"><div><h2>Paperclip: מנהל עבודה, לא עסק</h2><p class="muted">עוד לא החלטת אם להתקין ומתי.</p></div></div>
+<div class="two">
+<div class="card"><h3>מה נבדק ב-1.1.2027</h3><ul class="pts">
+<li>תוכנה שמתזמרת צוות סוכני AI: תרשים ארגוני, תקציבים, אישורים ומעקב עלויות.</li>
+<li>היא יכולה לעבוד עם מנוי Claude או Codex שמחובר במחשב שלך.</li>
+<li><b>במנוי Claude היא רושמת 0 דולר ומציגה טוקנים, אבל לא מגבילה אותם.</b></li>
+</ul><a class="link" href="https://paperclip.ing/blog/how-paperclip-uses-your-claude-or-openai-subscription/" target="_blank" rel="noopener">המקור באתר Paperclip</a></div>
+<div class="card"><h3>מה זה אומר</h3><ul class="pts">
+<li><b>תקציב בדולרים לא יגן על המכסה שלך.</b> צריך גבול משימות וטוקנים משלך, והשהיה ידנית.</li>
+<li>המכסה משותפת לצ׳אט, ל-Claude Code ולסוכנים. בלי גבול, הם יאכלו את המכסה של האתרים והסרטים.</li>
+<li><b>המלצת אייס:</b> לא להתקין עכשיו. קודם אותה הצעה נמכרת שלוש פעמים.</li>
+<li><b>המלצת אייס:</b> להריץ רק מקומית או ברשת פרטית, לא באינטרנט הציבורי.</li>
+</ul></div>
+</div></section>
+<section class="sec" id="l-pat"><h2 style="margin-bottom:16px">5 דפוסים שמעתיקים, בקטן</h2><p class="muted" style="margin:-8px 0 16px">9 מתוך 10 העשירים בעולם בנו או מחזיקים חברה אחת לאורך עשרות שנים. אף אחד לא התעשר ממשכורת.</p><div class="pats" id="patterns"></div>
 <p class="note"><b>מה מעתיקים:</b> בעיה יומיומית, פתרון שנמכר שוב ושוב, ובעלות שנשארת אצלך. <b>מה לא:</b> תזמון, הון משפחתי ושוק של מיליארדים.</p></section>
 <section class="sec two">
 <div class="card" id="l-rich"><h2 style="margin-bottom:8px">10 העשירים</h2><div class="rows" id="richT"></div><p class="src">נכון ל-1 בדצמבר 2026. מקור: <a href="https://www.forbes.com.au/news/billionaires/the-top-10-richest-people-in-the-world-june-2026/" target="_blank" rel="noopener">Forbes</a>.</p></div>
@@ -674,11 +723,11 @@ function applyTheme(){document.documentElement.dataset.theme=theme;document.quer
  setBg(document.body.dataset.v||'home')}
 function warmBg(){(window.requestIdleCallback||setTimeout)(()=>['home','ideas','projects','plan','learn'].forEach(n=>{const i=new Image();i.src=bgUrl(n,theme)}))}
 $('themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';store.set('mp_theme_v1',theme);applyTheme();warmBg()};
-const OLD={calc:'projects',paths:'plan',tasks:'plan',research:'learn',problems:'learn',passive:'learn'};
+const OLD={calc:'projects',paths:'plan',tasks:'plan',research:'learn',problems:'learn',passive:'learn',rules:'learn'};
 function route(){let h=location.hash.slice(1);if(OLD[h])h=OLD[h];if(!VIEWS.some(v=>v[0]===h))h='home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
  document.querySelectorAll('[data-v]').forEach(a=>a.dataset.v===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- document.body.dataset.v=h;setBg(h);window.scrollTo(0,0)}
+ document.body.dataset.v=h;setBg(h);window.scrollTo(0,0);if(location.hash==='#rules')$('l-rules').scrollIntoView()}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.querySelector(j.getAttribute('href')).scrollIntoView({behavior:'smooth'})}});
 
@@ -815,7 +864,7 @@ const TOUR=[
  {v:'ideas',sel:'#ideaList .idea',open:1,h:'מרעיון לפרויקט בלחיצה',p:'פותחים רעיון ורואים 3 צעדים, מקור ומספרים. הכפתור "פתח פרויקט מהרעיון" ממלא את המספרים בשבילך.'},
  {v:'projects',sel:'#newProj',h:'הפרויקטים שלך',p:'פרויקט חדש: שם, סוג הכנסה, מחיר ולקוחות. הצפי מתעדכן תוך כדי הקלדה, כולל כמה שווה שעה שלך.'},
  {v:'plan',sel:'#taskBlock',h:'תוכנית 90 יום',p:'מחולקת לשבועות. מסמנים, והתקדמות נשמרת. למטה יש יומן חודשי להכנסה בפועל.'},
- {v:'learn',sel:'#l-pat',h:'ללמוד מהעשירים',p:'הדפוסים, העשירים והחברות הגדולות, ומה מעתיקים מהם בקטן.'},
+ {v:'learn',sel:'#l-rules',h:'כללים וידע',p:'כללי הכסף והטוקנים: מה החלטת ומה רק המלצה. מתחתם הדפוסים של העשירים והחברות הגדולות.'},
  {v:'home',sel:'#helpBtn',h:'אפשר לחזור לכאן תמיד',p:'הכפתור "הסבר" למעלה מפעיל את הסיור הזה שוב, מכל מסך.',last:1}];
 let ti=0,lastFocus=null;
 function tourOpen(){lastFocus=document.activeElement;ti=0;$('tour').classList.add('on');document.body.style.overflow='hidden';tourShow()}
