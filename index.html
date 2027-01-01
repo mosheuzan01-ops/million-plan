@@ -156,13 +156,14 @@ h3{font:700 18px/1.35 var(--fb)}
 .idea .one{color:var(--t2);font-size:15px;margin-top:4px}
 .idea .meta{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:10px;font-size:13.5px;color:var(--t3)}
 .idea .meta b{color:var(--t2);font-weight:600}
-.idea .inc{text-align:start}.idea .inc b{display:block;font:800 19px/1.2 var(--fb);color:var(--gold-t);white-space:nowrap}.idea .inc span{font-size:12.5px;color:var(--t3)}
+.idea .inc{text-align:start;max-width:270px;text-wrap:balance}.idea .inc b{display:block;font:800 19px/1.2 var(--fb);color:var(--gold-t);white-space:nowrap}.idea .inc span{font-size:12.5px;color:var(--t3)}
 .chev{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;width:20px;height:20px;transition:transform .3s var(--ease);color:var(--t3)}
 details[open]>summary .chev{transform:rotate(180deg)}
 .idea .body{padding:0 24px 24px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px}
-.idea h3{font:700 14px/1.6 var(--fb);color:var(--t3);margin-bottom:8px}
+.idea h4{font:700 14px/1.6 var(--fb);color:var(--t3);margin-bottom:8px}
 .idea ol{padding-inline-start:20px;display:grid;gap:8px;font-size:15.5px}
 .idea ol li::marker{color:var(--gold-t);font-weight:800}
+.idea .body p,.idea .body li{font-size:15px}.idea .body p+h4,.idea .body ul+h4{margin-top:14px}.idea .pts{margin-top:0;gap:8px}.idea .body.solo{grid-template-columns:minmax(0,1fr)}
 .src{font-size:13px;color:var(--t3);margin-top:8px}.src a{color:var(--t2)}
 .idea .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .fund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -276,7 +277,7 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
  .card{padding:20px}
  .seg{display:flex;width:100%}.seg button{flex:1;padding:0 6px;font-size:13.5px}
  .idea summary{grid-template-columns:minmax(0,1fr) 20px;padding:18px 18px}
- .idea .inc{grid-column:1;grid-row:2}
+ .idea .inc{grid-column:1;grid-row:2;max-width:none}
  .idea .chev{grid-column:2;grid-row:1}
  .idea .body{padding:0 18px 20px}
  .preview{position:static}
@@ -375,7 +376,7 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
 <div id="nextList"></div>
 </div>
 <div class="card">
-<div class="sh"><h2>רעיונות להתחלה</h2><a class="link" href="#ideas">לכל הרעיונות<svg class="ico"><use href="#i-left"/></svg></a></div>
+<div class="sh"><h2>ההצעות הראשונות</h2><a class="link" href="#ideas">לכל הרעיונות<svg class="ico"><use href="#i-left"/></svg></a></div>
 <div id="topIdeas"></div>
 </div>
 </div></section>
@@ -384,11 +385,14 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
 <!-- IDEAS -->
 <div class="view" id="v-ideas">
 <div class="w">
-<header class="ph"><div><div class="vt" role="heading" aria-level="1">רעיונות להגדלת הכנסה</div><p class="lead">מותאמים לגיל 24, לנתניה ולהון התחלתי קטן. לכל רעיון: כמה אפשר להרוויח, תוך כמה זמן, מקור, ו-3 צעדים להתחלה.</p></div></header>
+<header class="ph"><div><div class="vt" role="heading" aria-level="1">רעיונות להגדלת הכנסה</div><p class="lead">קודם שלוש ההצעות הראשונות, ואחריהן כל הרעיונות עם סטטוס. מחירי היעד הם לבדיקה מול לקוחות, לא מחירי שוק ולא הכנסה קיימת.</p></div></header>
+<section><div class="sh"><h2>שלוש ההצעות הראשונות</h2></div>
+<div class="ideas" id="offerList"></div></section>
+<section class="sec"><div class="sh"><div><h2>כל הרעיונות</h2><p class="muted">הסטטוסים הם המלצת אייס, לא החלטה שלך. טווחי ההכנסה ברעיונות מדצמבר הם הערכות, לא תחזית.</p></div></div>
 <div class="card math"><p id="mathLine"></p><a class="link" href="#projects">לחשב את שלך<svg class="ico"><use href="#i-left"/></svg></a></div>
 <div class="chips" id="ideaFilters" role="group" aria-label="סינון רעיונות"></div>
 <p class="cap" id="ideaCount" aria-live="polite"></p>
-<div class="ideas" id="ideaList" style="margin-top:12px"></div>
+<div class="ideas" id="ideaList" style="margin-top:12px"></div></section>
 
 <section class="sec">
 <div class="sh"><h2>כסף להתחלה שאולי כבר מגיע לך</h2></div>
@@ -595,10 +599,49 @@ const SRC={
  build:['מעריב: מחסור בעובדים בבנייה','https://www.maariv.co.il/economy/israel/article-1341866'],
  pikadon:['כל זכות: פיקדון לחיילים משוחררים','https://www.kolzchut.org.il/he/%D7%A4%D7%99%D7%A7%D7%93%D7%95%D7%9F_%D7%90%D7%99%D7%A9%D7%99_%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D_%D7%9E%D7%A9%D7%95%D7%97%D7%A8%D7%A8%D7%99%D7%9D_%D7%95%D7%9E%D7%A1%D7%99%D7%99%D7%9E%D7%99_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%90%D7%96%D7%A8%D7%97%D7%99'],
  maof:['הסוכנות לעסקים קטנים ובינוניים','https://www.gov.il/he/departments/units/small_medium_business_agency_about']};
-/* tags: c0 = no capital, side = next to a job, local = Netanya, online = worldwide, next = later stage */
+/* the first three offers. Only the first was chosen by Moshe; prices are pilot targets */
+const OFFERS=[
+ {id:'rescue',t:'Vibe Code Rescue: הצלת אתרי AI תקועים',status:'החלטה שלך, 1.1.2027',short:'נבחרה על ידך',one:'ביקורת, תיקון החסימות, והחזרת אתר שעובד בטלפון. בלי שכתוב מלא.',
+  inc:'490 ₪',incN:'ביקורת, מתקזזת מתיקון ב-2,900–6,900 ₪',pl:'מחירי פיילוט לבדיקה, עוד לא אישרת אותם',
+  packs:['<b>ביקורת, 490 ₪ מראש.</b> דוח עם הוכחות מהטלפון ומחיר סגור לתיקון. מתקזזת אם מאשרים תיקון תוך 14 יום.','<b>תיקון קטן, 2,900 ₪.</b> עד חמש תקלות באזור אחד.','<b>תיקון בינוני, 4,900 ₪.</b> עד עשר תקלות או שני אזורים.','<b>תיקון גדול, 6,900 ₪.</b> רק בהיקף סגור בכתב אחרי הביקורת.','<b>תחזוקה, 299 ₪ בחודש.</b> עד שני תיקונים קטנים ובדיקה חודשית.'],
+  who:'בעל עסק, יזם או יוצר שבנה אתר עם AI ונתקע, ויש לו גישה לקוד ואפשרות לגיבוי.',not:'אפליקציה נייטיב, חנות מורכבת, אירוע אבטחה פעיל או אתר חדש מאפס.',
+  me:'עברת את זה בעצמך: מוזג אבל לא רואים בטלפון, כפתור שבור, ונתונים שאסור לפגוע בהם.',save:'רשימת תקלות סגורה ו-PR אחד לנושא.',test:'להציע ביקורת לחמישה אנשים לפחות. אם אף אחד לא משלם, מחליפים קהל, מחיר או הצעה.',
+  pre:{type:'product',setup:2900,units:1,grow:0,fee:0,subs:0,churn:0}},
+ {id:'trades',t:'אתר שמביא פניות לבעלי מקצוע',status:'המלצת אייס, שנייה בעדיפות',short:'המלצת אייס, שנייה',one:'דף אחד בעברית עם שירותים, הוכחות, מחשבון מחיר וכפתור וואטסאפ, מוכן תוך שבעה ימים.',
+  inc:'2,500–4,900 ₪',incN:'ועוד 149–299 ₪ בחודש',pl:'מחירי יעד לבדיקה',
+  packs:['<b>הקמה, 2,500–4,900 ₪.</b> שירותים, אזור עבודה, הוכחות, מחיר התחלתי, מחשבון וכפתור וואטסאפ.','<b>תחזוקה, 149–299 ₪ בחודש.</b> כולל עדכונים קטנים.'],
+  who:'בעל מקצוע או עסק קטן בישראל שצריך פניות, לא אתר תדמית.',
+  me:'עברית RTL, עיצוב, מובייל וטפסים הם בדיוק מה שאתה בונה.',save:'תבנית אחת, שאלון סגור, סוכן אחד בונה ואחד בודק.',test:'למכור פיילוט אחד לאיש מקצוע שאתה מכיר, בתשלום מלא מראש.',
+  pre:{type:'service',setup:2500,units:1,grow:0,fee:149,subs:1,churn:3}},
+ {id:'callcenter',t:'חבילת מכירות ושירות למוקדים קטנים',status:'המלצת אייס, שלישית בעדיפות',short:'המלצת אייס, שלישית',one:'תסריטי שיחה, טיפול בהתנגדויות, דף הדרכה לעובד חדש וטופס QA.',
+  inc:'4,900–9,900 ₪',incN:'להקמה, ועוד ריטיינר חודשי',pl:'מחירי יעד לבדיקה',
+  packs:['<b>הקמה, 4,900–9,900 ₪.</b> חבילה כתובה אחת מתבנית.','<b>ריטיינר חודשי לעדכון.</b> עוד בלי מחיר.'],
+  who:'עסק עם 3 עד 15 נציגי מכירות או שירות.',
+  me:'יש לך ניסיון אמיתי במוקד מכירות ושירות.',save:'בלי בוט שמדבר עם לקוחות, ובלי הקלטות לקוחות בסוכן.',test:'שיחה עם בעל עסק אחד שמעסיק נציגים, ומכירת ביקורת תסריטים קטנה.',risk:'המחיר הכי גבוה מהשלוש, אבל המכירה הכי איטית.',
+  pre:{type:'product',setup:4900,units:1,grow:0,fee:0,subs:0,churn:0}}];
+/* status: check = target price to test, next = stage two, defer = not now, dec = December research */
+const ST={check:'לבדיקה, עוד לא דורג',next:'שלב שני',defer:'לדחות',dec:'מחקר מדצמבר, עוד לא דורג'};
 const IDEAS=[
+ {id:'trailer',st:'check',t:'טריילר או דמו קצר ליוצרים ולעסקים',one:'סרטון של 30–60 שניות מחומרים שכבר יש ללקוח.',inc:'1,900–4,900 ₪',incN:'לסרטון',d:'תסריט, סטוריבורד, חיתוך, כתוביות וגרסת רילס. אפשר גם ארבעה סרטונים בחודש בריטיינר. בלי יצירת וידאו AI יקרה.',pre:{type:'product',setup:1900,units:1,grow:0,fee:0,subs:0,churn:0}},
+ {id:'speed',st:'check',t:'אודיט מהירות ונגישות לאתרים קטנים',one:'דוח לפני ואחרי, ואז תיקון.',inc:'490 ₪',incN:'לדוח. תיקון: 1,900–3,900 ₪',d:'דלת כניסה ל-Vibe Code Rescue.',pre:{type:'product',setup:490,units:1,grow:0,fee:0,subs:0,churn:0}},
+ {id:'leads',st:'check',t:'לידים לוואטסאפ ויומן לקבלנים ומרפאות',one:'טופס, הודעת וואטסאפ מוכנה ותזכורת.',inc:'1,900–3,900 ₪',incN:'להקמה, ועוד ריטיינר קטן',d:'בלי מערכת CRM כבדה ובלי בוט.',pre:{type:'product',setup:1900,units:1,grow:0,fee:0,subs:0,churn:0}},
+ {id:'bids',st:'check',t:'הכנת הצעות מחיר ומכרזים',one:'תבנית חכמה ובדיקת סעיפים חסרים.',inc:'',incN:'',d:'למכור כחבילת תבניות, לא כשירות ידני לכל הצעה.',pre:{type:'product',setup:0,units:0,grow:0,fee:0,subs:0,churn:0}},
+ {id:'rtl',st:'check',t:'לוקליזציה לעברית ו-RTL',one:'תיקון יישור, קופי ובדיקת מובייל למוצרים דיגיטליים.',inc:'',incN:'',d:'נישה צרה, עם לקוחות מחוץ לישראל.',pre:{type:'product',setup:0,units:0,grow:0,fee:0,subs:0,churn:0}},
+ {id:'reviews',st:'check',t:'ניהול ביקורות לעסקים מקומיים',one:'מענה, מעקב ודוח חודשי.',inc:'',incN:'',d:'הכנסה נמוכה מכל לקוח. מתאים רק כתוספת לאתר.',pre:{type:'product',setup:0,units:0,grow:0,fee:0,subs:0,churn:0}},
+ {id:'course',st:'check',t:'אריזת קורסים מוקלטים למוצר',one:'חלוקה לפרקים, סיכומים, דפי עבודה ודף מכירה.',inc:'',incN:'',d:'למרצים ומאמנים שכבר יש להם חומר.',pre:{type:'product',setup:0,units:0,grow:0,fee:0,subs:0,churn:0}},
+ {id:'calc',st:'check',t:'מחשבוני מחיר לאתרי שירותים',one:'הלקוח מקבל מחיר משוער ומשאיר פרטים.',inc:'',incN:'',d:'תוספת חזקה לאתר לבעלי מקצוע.',pre:{type:'product',setup:0,units:0,grow:0,fee:0,subs:0,churn:0}},
+ {id:'pitch',st:'check',t:'מצגות משקיעים',one:'נרטיב, שקפים וגרפים.',inc:'',incN:'',d:'הכנסה גבוהה מכל לקוח, אבל תלוי ברשת קשרים. לא בסיס יציב ראשון.',pre:{type:'product',setup:0,units:0,grow:0,fee:0,subs:0,churn:0}},
+ {id:'aiaudit',st:'check',t:'ביקורת AI לעסק קטן',one:'פגישה אחת, ודוח על שלושה מקומות שבהם AI חוסך זמן.',inc:'990 ₪',incN:'לביקורת, מתקזזת מיישום שמתחיל ב-3,900 ₪',d:'הדוח כולל סדר עדיפויות ומחיר יישום.',pre:{type:'product',setup:990,units:1,grow:0,fee:0,subs:0,churn:0}},
+ {id:'launch',st:'check',t:'חבילת השקה לסדנה או קורס',one:'דף מכירה, שאלות נפוצות, חמישה מיילים וחומרי משתתפים.',inc:'2,900–5,900 ₪',incN:'לחבילה',d:'למי שכבר יש לו קהל וחומר.',pre:{type:'product',setup:2900,units:1,grow:0,fee:0,subs:0,churn:0}},
+ {id:'onboard',st:'check',t:'ערכת קליטת עובד חדש',one:'מדריך תפקיד, תסריטים, מבחן קצר ורשימת בדיקה למנהל.',inc:'2,900–6,900 ₪',incN:'לתפקיד אחד',d:'עדכון חודשי בריטיינר.',pre:{type:'product',setup:2900,units:1,grow:0,fee:0,subs:0,churn:0}},
+ {id:'demo',st:'check',t:'סרטון הדגמה למוצר בלי צילום',one:'30 שניות עם כתוביות, מתמונות, צילומי מסך וטקסט של הלקוח.',inc:'1,500–3,500 ₪',incN:'לסרטון',d:'בלי יום צילום ובלי יצירת וידאו AI.',pre:{type:'product',setup:1500,units:1,grow:0,fee:0,subs:0,churn:0}},
+ {id:'index',st:'next',t:'אינדקס נישה שמביא לידים',one:'אינדקס צר בעברית. עסקים משלמים על הופעה מודגשת או על ליד.',inc:'99–299 ₪',incN:'בחודש לעסק רשום',d:'הכי איטי לכסף ראשון, לכן לא מתחילים מזה. גובים רק אחרי שיש תנועה.',pre:{type:'product',setup:0,units:0,grow:0,fee:0,subs:0,churn:0}},
+ {id:'compare',st:'next',t:'עמודי השוואה לחברות תוכנה',one:'דפי חיפוש שממירים גולשים ממתחרים.',inc:'',incN:'',d:'הכנסה גבוהה מכל לקוח, אבל המכירה איטית.',pre:{type:'product',setup:0,units:0,grow:0,fee:0,subs:0,churn:0}},
+ {id:'templates',st:'next',t:'חבילות תבניות בעברית',one:'תבניות אתר RTL, הצעת מחיר, תסריט מכירה ודף נחיתה. בונים פעם אחת ומוכרים שוב ושוב.',inc:'149–499 ₪',incN:'לחבילה',d:'אפס טוקנים לכל מכירה נוספת, אבל צריך קהל. לבנות רק אחרי ששירות הביא לקוחות.',steps:['לראיין 5 יוצרים על הכלי שחסר להם','לבנות 3 תבניות ודף מכירה פשוט','למכור 10 עותקים ראשונים לאנשים שאתה מכיר'],pre:{type:'product',setup:149,units:1,grow:0,fee:0,subs:0,churn:0}},
+ {id:'finsaas',st:'defer',t:'מיקרו-SaaS לדוחות כספיים לעצמאים',one:'כלי דוחות במנוי.',inc:'',incN:'',d:'תמיכה, רגולציה ואמון כבדים מדי להתחלה בלי תקציב.',pre:{type:'product',setup:0,units:0,grow:0,fee:0,subs:0,churn:0}},
  {id:'ai',t:'אוטומציית וואטסאפ ו-AI לעסקים קטנים',one:'בוט שעונה ללקוחות, קובע תורים ושולח תזכורות. גובים הקמה ותשלום חודשי.',
-  inc:'3,000–15,000 ₪',incN:'בחודש, אחרי 6 חודשים',first:'3–6 שבועות',cap:'0–500 ₪',hrs:'15–25 שעות בשבוע',tags:['c0','side','local','online'],best:1,
+  st:'defer',note:'סותר כלל של אייס: בלי בוט שמדבר עם לקוחות על מנוי Claude שלך. החלופה ברשימה: לידים לוואטסאפ ויומן, בלי בוט.',
+  inc:'3,000–15,000 ₪',incN:'בחודש, אחרי 6 חודשים',first:'3–6 שבועות',cap:'0–500 ₪',hrs:'15–25 שעות בשבוע',tags:['c0','side','local','online'],
   why:'הביקוש בפרילנס לשילוב AI בעסקים עלה ב-178% בשנה. בארה״ב ריטיינר בסיסי עולה 500–800 $ בחודש, ובישראל אפשר להתחיל ב-350 ₪.',src:['upwork','aiprice'],
   steps:['לבחור נישה אחת בנתניה: קליניקות, מספרות או מאמני כושר','לבנות בוט אחד בחינם לעסק אמיתי, תמורת המלצה','להציע ל-20 עסקים: הקמה 2,500 ₪ ועוד 350 ₪ בחודש'],
   risk:'צריך למכור בעצמך, והכלים משתנים מהר.',
@@ -645,13 +688,7 @@ const IDEAS=[
   steps:['לבדוק את תנאי מבחן הרישוי למתווכים','לעבוד במשרד תיווך בנתניה כדי ללמוד','להתמחות בקהל אחד: עולים מצרפת או משקיעים מחו״ל'],
   risk:'הכנסה לא יציבה, ולפעמים חודשים בלי עסקה.',
   pre:{type:'product',setup:20000,units:0.3,grow:0.03,fee:0,subs:0,churn:0,fixed:0,cost:400,hours:30}},
- {id:'templates',t:'מוצר דיגיטלי בעברית',one:'חבילת תבניות לתסריט, מצגת והצעת מחיר ליוצרים, תסריטאים ופרילנסרים. בונים פעם אחת ומוכרים שוב ושוב.',
-  inc:'500–6,000 ₪',incN:'בחודש',first:'1–3 חודשים',cap:'0–300 ₪',hrs:'5–10 שעות בשבוע',tags:['c0','side','online'],
-  why:'עלות שולית אפס: כל מכירה נוספת לא דורשת עוד זמן. הכלים הטובים באנגלית, ובעברית אין כמעט תחרות.',src:[],
-  steps:['לראיין 5 יוצרים על הכלי שחסר להם','לבנות 3 תבניות ודף מכירה פשוט','למכור 10 עותקים ראשונים לאנשים שאתה מכיר'],
-  risk:'בלי קהל אין מכירות. לבנות קהל במקביל.',
-  pre:{type:'product',setup:129,units:5,grow:3,fee:0,subs:0,churn:0,fixed:0,cost:50,hours:6}},
- {id:'saas',t:'מיקרו-SaaS מהבעיה שחוזרת',one:'הכלי שבנית ל-10 הלקוחות הראשונים הופך למנוי חודשי. פיצ׳ר אחד שאי אפשר לוותר עליו.',
+ {id:'saas',st:'defer',note:'המלצת אייס: לא SaaS בשלב הזה.',t:'מיקרו-SaaS מהבעיה שחוזרת',one:'הכלי שבנית ל-10 הלקוחות הראשונים הופך למנוי חודשי. פיצ׳ר אחד שאי אפשר לוותר עליו.',
   inc:'5,000–60,000 ₪',incN:'בחודש, אחרי 12–24 חודשים',first:'3–9 חודשים',cap:'1,000–30,000 ₪',hrs:'20–40 שעות בשבוע',tags:['online','next'],
   why:'המודל של החברות הגדולות בעולם: מוכרים מערכת ולא זמן, בתשלום חודשי. מתחילים רק אחרי שיש לקוחות בשירות.',src:[],
   steps:['לרשום את 3 הפעולות שחוזרות אצל כל הלקוחות','לבנות גרסה אחת שעובדת, עם AI','לגבות מ-10 לקוחות מראש, 120 ₪ בחודש'],
@@ -749,24 +786,31 @@ function drawHome(){
  $('homeFc').innerHTML=projects.length?fcBlock(sumF()):`<div class="empty"><h3>עוד אין פרויקט</h3><p>פרויקט הוא כל דבר שמכניס כסף. בוחרים רעיון, מזינים מחיר ולקוחות, ורואים כאן צפי מול היעד.</p><div class="ctas" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn btn-p" type="button" data-newproj>פרויקט חדש</button><a class="btn btn-s" href="#ideas">לבחור רעיון</a></div></div>`;
  const next=[];TASKS.forEach(([ph,items],i)=>items.forEach((t,j)=>{const id='t'+i+'_'+j;if(!done[id]&&next.length<3)next.push([id,t,ph])}));
  $('nextList').innerHTML=next.length?next.map(([id,t,ph])=>`<label class="check"><input type="checkbox" data-t="${id}"><span>${esc(t)}<small>${esc(ph)}</small></span></label>`).join(''):'<p class="muted">סיימת את כל 90 הימים. הגיע הזמן לשלב הבא במסלול.</p>';
- $('topIdeas').innerHTML=IDEAS.filter(x=>x.tags.includes('c0')).slice(0,3).map(x=>`<a class="mini" href="#ideas" data-open="${x.id}"><span><b>${esc(x.t)}</b><span>כסף ראשון: ${esc(x.first)}</span></span><span class="v">${esc(x.inc)}</span></a>`).join('')}
+ $('topIdeas').innerHTML=OFFERS.map(x=>`<a class="mini" href="#ideas" data-open="${x.id}"><span><b>${esc(x.t)}</b><span>${esc(x.short)} · מחיר לבדיקה</span></span><span class="v">${esc(x.inc)}</span></a>`).join('')}
 
 /* ideas */
-const FILT=[['all','הכול'],['c0','בלי הון'],['side','ליד עבודה'],['local','בנתניה'],['online','אונליין, לכל העולם'],['next','לשלב הבא']];
+const FILT=[['all','הכול'],['check','לבדיקה'],['next','שלב שני'],['defer','לדחות'],['dec','מחקר מדצמבר']];
+const stOf=x=>x.st||'dec',ORD=['check','next','dec','defer'];
+const projBtn=x=>`<div class="acts"><button class="btn btn-s" type="button" data-fromidea="${x.id}">${svg('i-plus')}פתח פרויקט מהרעיון</button></div>`;
 let filt='all';
 const ss=k=>{const s=SRC[k];return `<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`};
 function drawIdeas(){const g=goal(),gm=g.v/12;
  $('mathLine').innerHTML=`היעד שבחרת, <b>${esc(g.label)}</b> בשנה, הוא <b>${short(gm)} בחודש</b>: ${gm>=14263*1.05?'פי '+(gm/14263).toFixed(1)+' מ':'כ-'+Math.round(gm/14263*100)+'% מ'}השכר הממוצע במשק (14,263 ₪, ${ss('wage')}). לכן מחפשים הכנסה שלא תלויה רק בשעות.`;
  $('ideaFilters').innerHTML=FILT.map(([k,l])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${k===filt}">${l}</button>`).join('');
- const list=IDEAS.filter(x=>filt==='all'||x.tags.includes(filt));
- $('ideaCount').textContent=`${list.length} רעיונות`;
- $('ideaList').innerHTML=list.map(x=>`<details class="idea${x.best?' best':''}" id="idea-${x.id}"><summary>
- <div><h2 class="tt">${esc(x.t)}${x.best?'<mark>מומלץ להתחלה</mark>':''}</h2><div class="one">${esc(x.one)}</div>
- <div class="meta"><span>כסף ראשון: <b>${esc(x.first)}</b></span><span>הון: <b>${esc(x.cap)}</b></span><span>זמן: <b>${esc(x.hrs)}</b></span></div></div>
+ const list=IDEAS.filter(x=>filt==='all'||stOf(x)===filt).sort((a,b)=>ORD.indexOf(stOf(a))-ORD.indexOf(stOf(b)));
+ $('ideaCount').textContent=`${list.length} רעיונות`+(filt==='all'?', בנוסף לשלוש ההצעות':'');
+ $('offerList').innerHTML=OFFERS.map((x,i)=>`<details class="idea${i?'':' best'}" id="idea-${x.id}"><summary>
+ <div><h3 class="tt">${esc(x.t)}</h3><div class="one">${esc(x.one)}</div><div class="meta"><span>סטטוס: <b>${esc(x.status)}</b></span></div></div>
  <div class="inc"><b>${esc(x.inc)}</b><span>${esc(x.incN)}</span></div>${svg('i-down','chev')}</summary>
- <div class="body"><div><h3>3 צעדים לשבוע הזה</h3><ol>${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
- <div class="acts"><button class="btn btn-p" type="button" data-fromidea="${x.id}">${svg('i-plus')}פתח פרויקט מהרעיון</button></div></div>
- <div class="soft"><h3>למה עכשיו</h3><p style="font-size:15px">${esc(x.why)}</p>${x.src.length?`<p class="src">מקור: ${x.src.map(ss).join(' · ')}</p>`:''}<h3 style="margin-top:14px">סיכון</h3><p style="font-size:15px">${esc(x.risk)}</p></div></div></details>`).join('')}
+ <div class="body"><div><h4>${esc(x.pl)}</h4><ul class="pts">${x.packs.map(p=>`<li>${p}</li>`).join('')}</ul>${projBtn(x)}</div>
+ <div class="soft"><h4>למי זה מתאים</h4><p>${esc(x.who)}</p>${x.not?`<h4>למי לא</h4><p>${esc(x.not)}</p>`:''}<h4>למה אתה</h4><p>${esc(x.me)}</p><h4>חיסכון בטוקנים</h4><p>${esc(x.save)}</p><h4>בדיקה ראשונה</h4><p>${esc(x.test)}</p>${x.risk?`<h4>סיכון</h4><p>${esc(x.risk)}</p>`:''}</div></div></details>`).join('');
+ $('ideaList').innerHTML=list.map(x=>`<details class="idea" id="idea-${x.id}"><summary>
+ <div><h3 class="tt">${esc(x.t)}</h3><div class="one">${esc(x.one)}</div>
+ <div class="meta"><span>סטטוס: <b>${ST[stOf(x)]}</b></span>${x.first?`<span>כסף ראשון: <b>${esc(x.first)}</b></span><span>הון: <b>${esc(x.cap)}</b></span><span>זמן: <b>${esc(x.hrs)}</b></span>`:''}</div></div>
+ <div class="inc">${x.inc?`<b>${esc(x.inc)}</b><span>${esc(x.incN)}${x.why?'':' · מחיר יעד'}</span>`:'<span>עוד אין מחיר יעד</span>'}</div>${svg('i-down','chev')}</summary>
+ ${x.why?`<div class="body"><div>${x.note?`<h4>למה לדחות</h4><p style="margin-bottom:14px">${esc(x.note)}</p>`:''}<h4>3 צעדים ראשונים</h4><ol>${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${projBtn(x)}</div>
+ <div class="soft"><h4>מה מצאנו בדצמבר</h4><p>${esc(x.why)}</p>${x.src.length?`<p class="src">מקור: ${x.src.map(ss).join(' · ')}</p>`:''}<h4 style="margin-top:14px">סיכון</h4><p>${esc(x.risk)}</p></div></div>`
+ :`<div class="body solo"><div><p>${esc(x.d)}</p>${x.steps?`<h4>צעדים ראשונים</h4><ol>${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}${projBtn(x)}</div></div>`}</details>`).join('')}
 $('ideaFilters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;drawIdeas()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(!a)return;filt='all';drawIdeas();setTimeout(()=>{const d=$('idea-'+a.dataset.open);if(d){d.open=true;d.scrollIntoView({block:'start'})}},60)});
 
@@ -776,7 +820,7 @@ const blank=()=>({id:'p'+Date.now(),name:'',type:'service',setup:2500,units:1,gr
 function openEditor(p){edit=JSON.parse(JSON.stringify(p));location.hash!=='#projects'?(location.hash='#projects',setTimeout(drawEditor,30)):drawEditor()}
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-newproj]')){openEditor(blank());return}
- const fi=e.target.closest('[data-fromidea]');if(fi){const x=IDEAS.find(i=>i.id===fi.dataset.fromidea);openEditor(Object.assign(blank(),x.pre,{name:x.t,start0:0,idea:x.id}));return}
+ const fi=e.target.closest('[data-fromidea]');if(fi){const x=[...OFFERS,...IDEAS].find(i=>i.id===fi.dataset.fromidea);openEditor(Object.assign(blank(),x.pre,{name:x.t,start0:0,idea:x.id}));return}
  const ed=e.target.closest('[data-edit]');if(ed){openEditor(projects.find(p=>p.id===ed.dataset.edit));return}
  const dl=e.target.closest('[data-delp]');if(dl){const p=projects.find(q=>q.id===dl.dataset.delp);if(dl.dataset.sure){projects=projects.filter(q=>q!==p);saveP();drawAll();toast('הפרויקט נמחק')}else{dl.dataset.sure=1;dl.innerHTML=svg('i-trash')+'בטוח? למחוק';setTimeout(()=>{if(dl.isConnected){delete dl.dataset.sure;dl.innerHTML=svg('i-trash')+'מחיקה'}},4000)}}});
 const F=(k,l,hint,step=1,min=0,max)=>`<div class="f" data-k="${k}"><label for="e_${k}">${l}</label><input id="e_${k}" data-e="${k}" type="number" inputmode="decimal" step="${step}" min="${min}"${max!=null?` max="${max}"`:''} value="${edit[k]??0}">${hint?`<small>${hint}</small>`:''}</div>`;
@@ -860,8 +904,8 @@ const TOUR=[
  {v:'home',h:'ברוך הבא לתוכנית המיליון',p:'סיור של דקה על 5 המסכים: איפה מוצאים רעיונות, איך פותחים פרויקט עם צפי הכנסה, ואיפה התוכנית לשבוע.',welcome:1},
  {v:'home',sel:'#goalCard',h:'בוחרים יעד, רואים צפי',p:'למעלה בוחרים יעד. כאן מופיע הצפי של כל הפרויקטים שלך ל-12 חודשים, והקו המקווקו הוא היעד החודשי.'},
  {v:'home',sel:'#nextSteps',h:'הצעדים הבאים',p:'3 המשימות הבאות מהתוכנית. מסמנים ישר מכאן כשמסיימים.'},
- {v:'ideas',sel:'#ideaFilters',h:'רעיונות להגדלת הכנסה',p:'11 רעיונות מבוססי מחקר, מותאמים לנתניה ולגיל שלך. מסננים לפי הון, זמן או מיקום.'},
- {v:'ideas',sel:'#ideaList .idea',open:1,h:'מרעיון לפרויקט בלחיצה',p:'פותחים רעיון ורואים 3 צעדים, מקור ומספרים. הכפתור "פתח פרויקט מהרעיון" ממלא את המספרים בשבילך.'},
+ {v:'ideas',sel:'#ideaFilters',h:'רעיונות להגדלת הכנסה',p:'כל הרעיונות עם סטטוס: לבדיקה, שלב שני, לדחות או מחקר מדצמבר. מסננים בלחיצה.'},
+ {v:'ideas',sel:'#offerList .idea',open:1,h:'מהצעה לפרויקט בלחיצה',p:'פותחים הצעה ורואים מחירים, למי היא מתאימה ומה בודקים קודם. הכפתור "פתח פרויקט מהרעיון" ממלא מספרי התחלה, ואתה משנה אותם.'},
  {v:'projects',sel:'#newProj',h:'הפרויקטים שלך',p:'פרויקט חדש: שם, סוג הכנסה, מחיר ולקוחות. הצפי מתעדכן תוך כדי הקלדה, כולל כמה שווה שעה שלך.'},
  {v:'plan',sel:'#taskBlock',h:'תוכנית 90 יום',p:'מחולקת לשבועות. מסמנים, והתקדמות נשמרת. למטה יש יומן חודשי להכנסה בפועל.'},
  {v:'learn',sel:'#l-rules',h:'כללים וידע',p:'כללי הכסף והטוקנים: מה החלטת ומה רק המלצה. מתחתם הדפוסים של העשירים והחברות הגדולות.'},
@@ -904,7 +948,7 @@ const SL=[
  {h:'מאיפה מגיע עושר',p:'9 מתוך 10 העשירים בעולם בנו או מחזיקים חברה אחת. אף אחד לא התעשר ממשכורת.',l:RICH.slice(0,5).map(r=>`${r[0]}: ${r[1]} מיליארד $ (${r[2]})`)},
  {h:'5 דפוסים שמעתיקים',l:PAT.map(p=>p[0]+': '+p[1])},
  {h:'שקל או דולר?',m:'100K $ ≈ 338K ₪',p:'בשער 3.38. לכן 100 אלף ₪ הוא אבן הדרך הראשונה. תקרת עוסק פטור 2026: 122,833 ₪.'},
- {h:'רעיונות להתחלה, בלי הון',l:IDEAS.filter(x=>x.tags.includes('c0')).slice(0,6).map(x=>`${x.t}: ${x.inc} ${x.incN}`)},
+ {h:'שלוש ההצעות הראשונות',l:OFFERS.map(x=>`${x.t} (${x.short}): ${x.inc}, ${x.incN}. מחיר לבדיקה`)},
  ...GOALS.map(g=>({h:'יעד '+g.label,l:PATHS[g.id].map(p=>p.t+': '+p.m)})),
  {h:'90 הימים הראשונים',l:TASKS.map(t=>t[0]+': '+t[1].slice(0,2).join(', '))},
  {h:'נקודת עצירה',p:'אם אחרי 30 פניות אין 3 שיחות רציניות, משנים נישה או הצעה. לא מעצבים אתר יפה יותר.'}];
