@@ -422,10 +422,19 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
 <!-- PLAN -->
 <div class="view" id="v-plan">
 <div class="w">
-<header class="ph"><div><div class="vt titled" role="heading" aria-level="1"><img class="mark" src="assets/coin.webp" alt="" width="52" height="52" loading="lazy">תוכנית פעולה</div><p class="lead">מה עושים בשלב הזה, ומה עושים השבוע. מסמנים כשמסיימים, והכול נשמר במכשיר.</p></div></header>
-<section>
-<div class="sh"><h2 id="pathsTitle">המסלול ליעד</h2><div class="seg" role="group" aria-label="בחירת יעד" id="goals2"></div></div>
-<div class="paths" id="pathCards"></div>
+<header class="ph"><div><div class="vt titled" role="heading" aria-level="1"><img class="mark" src="assets/coin.webp" alt="" width="52" height="52" loading="lazy">תוכנית פעולה</div><p class="lead">קודם בדיקה של 14 יום, אחריה אבני הדרך והחשבון. מסמנים כשמסיימים, והכול נשמר במכשיר.</p></div></header>
+<section id="testBlock">
+<div class="sh"><div><h2>בדיקה של 14 יום</h2><p class="muted">הצעת אייס לבדיקת Vibe Code Rescue, בלי לבנות כלום. עוד לא החלטת מתי מתחילים.</p></div><b class="num muted" id="dCount"></b></div>
+<div class="phases" id="testList"></div>
+<div class="two" style="margin-top:12px">
+<div class="card"><h3>עבר, אם קרו כל אלה</h3><ul class="pts"><li>שיחות עם 10 אנשים מתאימים.</li><li>הצעת ביקורת נשלחה לחמישה מהם לפחות.</li><li>ביקורת אחת לפחות שולמה מראש.</li><li>נמדדו הזמן שלך ומכסת Claude בכל ביקורת.</li></ul></div>
+<div class="card"><h3>נכשל, אם אף אחד לא שילם</h3><ul class="pts"><li>מחליפים קהל, מחיר או הצעה.</li><li>לא מוסיפים סוכנים ולא בונים מערכת.</li></ul><p class="note"><b>אם נמכר:</b> חוזרים על זה עוד פעמיים. רק אחרי שלוש מכירות בונים תבנית, ואז Paperclip מינימלי.</p></div>
+</div>
+<p class="stop"><b>מבחן הסיום:</b> אם אין לקוח משלם, אין חברה. יש תחביב יקר בטוקנים.</p>
+</section>
+<section class="sec" id="milestones">
+<div class="sh"><div><h2>אבני הדרך</h2><p class="muted">עכשיו אתה בשלב 1 מתוך 1000: ההצעה נבחרה, ועוד אין לקוח או הכנסה מהחברה הזאת.</p></div><b class="num muted" id="mCount"></b></div>
+<div class="phases" id="mileList"></div>
 </section>
 <section class="sec" id="million"><div class="sh"><div><h2>החשבון למיליון ₪</h2><p class="muted">תרחישים במחירי יעד לבדיקה, לפני מס והוצאות. זו אריתמטיקה, לא תחזית ולא הבטחה.</p></div></div>
 <div class="g2">
@@ -435,8 +444,12 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
 <div class="card"><h3>תרחיש מעורב לדוגמה</h3><p class="sum"><span>4 עסקאות Rescue בחודש<small>4 כפול 4,900 ₪</small></span><b>19,600 ₪</b></p><p class="sum"><span>20 לקוחות ריטיינר<small>20 כפול 249 ₪</small></span><b>4,980 ₪</b></p><p class="sum"><span>יחד<small>294,960 ₪ בשנה</small></span><b>24,580 ₪ בחודש</b></p></div>
 </div>
 <p class="note"><b>המסקנה:</b> מיליון לא יבוא מעסקה אחת ולא מסוכנים. הוא יבוא מהצעה שחוזרת על עצמה, מריטיינרים שמצטברים, וממחיר שעולה ככל שיש הוכחות.</p></section>
+<section class="sec" id="pathBlock">
+<div class="sh"><h2 id="pathsTitle">המסלול ליעד</h2><div class="seg" role="group" aria-label="בחירת יעד" id="goals2"></div></div>
+<div class="paths" id="pathCards"></div>
+</section>
 <section class="sec" id="taskBlock">
-<div class="sh"><h2>90 הימים הראשונים</h2><b class="num muted" id="tCount"></b></div>
+<div class="sh"><div><h2>90 ימים, ממחקר דצמבר</h2><p class="muted">ממשיכים לכאן אחרי בדיקת 14 הימים. אם יש סתירה, 14 הימים קובעים.</p></div><b class="num muted" id="tCount"></b></div>
 <div class="track" role="progressbar" aria-label="משימות שהושלמו" aria-valuemin="0" aria-valuemax="100" id="tBarWrap" style="margin:0 0 16px"><i id="tBar"></i></div>
 <div class="phases" id="taskList"></div>
 <p class="stop"><b>נקודת עצירה:</b> אם אחרי 30 פניות אין 3 שיחות רציניות, משנים נישה או הצעה. לא מעצבים אתר יפה יותר.</p>
@@ -599,6 +612,17 @@ const TASKS=[
  ['שבוע 3–4',['מעקב אחרי כל הצעת מחיר','לסגור לקוח ראשון בתשלום','לתעד כמה שעות הלקוח לקח','לבקש משוב ואישור להציג את העבודה']],
  ['חודש 2',['3–5 לקוחות','להציע תחזוקה חודשית','לחשב רווח לכל לקוח','להגיע ל-5,000 ₪ בחודש']],
  ['חודש 3',['תבנית עבודה קבועה','להשיק את מוצר הצד','3 לקוחות ריטיינר','להגיע ל-8,000–10,000 ₪ בחודש']]];
+/* 14-day test and milestones share mp_tasks_v1 with the 90 days, under their own id prefixes (d, m) */
+const TEST=[
+ ['ימים 1–2',['לאשר את המחירים והתנאים, או לשנות אותם','לסגור איך מקבלים תשלום ומוציאים קבלה או חשבונית','לבנות רשימה של 10 אנשים מתאימים']],
+ ['ימים 3–5',['שיחות והודעות לחמישה הראשונים. כל שליחה רק באישור שלך']],
+ ['ימים 6–8',['מעקב אחד בלבד אחרי מי שלא ענה','שיחות עם חמישה נוספים']],
+ ['ימים 9–11',['לבצע ביקורת ראשונה, אם שולמה','למדוד את הזמן שלך ואת מכסת Claude שנשרפה']],
+ ['ימים 12–14',['להציע תיקון במחיר סגור, או להחליט שנכשל ולהחליף קהל, מחיר או הצעה']]];
+const MILES=[
+ ['מכירה ראשונה',['הצעה אחת נבחרה, עם מחיר סגור ותאריך מסירה. בתהליך: ההצעה נבחרה, המחיר והתאריך עוד לא','שיחה עם עשרה לקוחות מתאימים','פיילוט ראשון נמכר ושולם מראש','הפיילוט נמסר, ונמדדו השעות שלך ומכסת Claude']],
+ ['הצעה שחוזרת על עצמה',['אותה הצעה נמכרה שלוש פעמים','ההצעה הפכה לתבנית, ורק אז נכנס Paperclip מינימלי','10,000 ₪ ראשונים מצטברים מההצעה','חודש ראשון של 10,000 ₪','לקוח ריטיינר ראשון, ואחריו עשרה']],
+ ['בדרך למיליון',['חודש ראשון של 30,000 ₪','100,000 ₪ מצטברים','חודש ראשון של 50,000 ₪','מיליון ₪ מצטברים, לפני מס והוצאות, עם רישום נפרד של הנטו']]];
 const SRC={
  upwork:['Upwork: In-Demand Skills 2026','https://upwork.com/research/in-demand-skills-2026'],
  aiprice:['סקר מחירי אוטומציה 2026','https://dev.to/jahanzaibai/what-do-ai-automation-services-actually-cost-the-2026-pricing-reality-595k'],
@@ -796,8 +820,8 @@ function fcBlock(vals){const g=goal().v,gm=g/12,last=vals[11],yr=sum(vals),hit=v
  </div><div>${chart(vals,gm)}</div></div>`}
 function drawHome(){
  $('homeFc').innerHTML=projects.length?fcBlock(sumF()):`<div class="empty"><h3>עוד אין פרויקט</h3><p>פרויקט הוא כל דבר שמכניס כסף. בוחרים רעיון, מזינים מחיר ולקוחות, ורואים כאן צפי מול היעד.</p><div class="ctas" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn btn-p" type="button" data-newproj>פרויקט חדש</button><a class="btn btn-s" href="#ideas">לבחור רעיון</a></div></div>`;
- const next=[];TASKS.forEach(([ph,items],i)=>items.forEach((t,j)=>{const id='t'+i+'_'+j;if(!done[id]&&next.length<3)next.push([id,t,ph])}));
- $('nextList').innerHTML=next.length?next.map(([id,t,ph])=>`<label class="check"><input type="checkbox" data-t="${id}"><span>${esc(t)}<small>${esc(ph)}</small></span></label>`).join(''):'<p class="muted">סיימת את כל 90 הימים. הגיע הזמן לשלב הבא במסלול.</p>';
+ const next=[];[['d',TEST],['t',TASKS]].forEach(([pre,L])=>L.forEach(([ph,items],i)=>items.forEach((t,j)=>{const id=pre+i+'_'+j;if(!done[id]&&next.length<3)next.push([id,t,ph])})));
+ $('nextList').innerHTML=next.length?next.map(([id,t,ph])=>`<label class="check"><input type="checkbox" data-t="${id}"><span>${esc(t)}<small>${esc(ph)}</small></span></label>`).join(''):'<p class="muted">סיימת את 14 הימים ואת 90 הימים. הגיע הזמן לשלב הבא במסלול.</p>';
  $('topIdeas').innerHTML=OFFERS.map(x=>`<a class="mini" href="#ideas" data-open="${x.id}"><span><b>${esc(x.t)}</b><span>${esc(x.short)} · מחיר לבדיקה</span></span><span class="v">${esc(x.inc)}</span></a>`).join('')}
 
 /* ideas */
@@ -879,18 +903,20 @@ function drawProjects(){const gm=goal().v/12;
 
 /* plan */
 function drawPaths(){const ps=PATHS[st.goal],best=ps.find(p=>p.best)||ps[0];
- $('pathsTitle').innerHTML='המסלול ליעד <bdi>'+esc(goal().label)+'</bdi>';
+ $('pathsTitle').innerHTML='מסלולים מדצמבר ליעד <bdi>'+esc(goal().label)+'</bdi>';
  const inner=p=>`<div><p class="muted">${esc(p.w)}</p><div class="m">${esc(p.m)}</div><dl><dt>זמן</dt><dd>${esc(p.h)}</dd><dt>הון</dt><dd>${esc(p.c)}</dd><dt>סיכון</dt><dd>${esc(p.r)}</dd></dl></div>
  <div class="soft"><h3 style="font-size:15px;margin-bottom:8px">3 פעולות להיום</h3><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3 style="font-size:15px;margin:14px 0 8px">5 צעדים לשבוע</h3><ul>${p.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
- $('pathCards').innerHTML=`<article class="card path"><div style="grid-column:1/-1"><div class="tag">המסלול המומלץ</div><h3 style="font-size:21px">${esc(best.t)}</h3></div>${inner(best)}</article>`+
+ $('pathCards').innerHTML=`<article class="card path"><div style="grid-column:1/-1"><div class="tag">המומלץ במחקר דצמבר</div><h3 style="font-size:21px">${esc(best.t)}</h3></div>${inner(best)}</article>`+
  ps.filter(p=>p!==best).map(p=>`<details class="card path alt"><summary>${esc(p.t)}<span class="cap" style="font-weight:500">חלופה</span>${svg('i-down','chev')}</summary><div class="in">${inner(p)}</div></details>`).join('')}
-function drawTasks(){let n=0,d=0;const openSet=new Set([...document.querySelectorAll('#taskList details[open]')].map(x=>x.dataset.ph));const first=!document.querySelector('#taskList details');
+function drawPhases(box,LIST,pre){let n=0,d=0;const openSet=new Set([...$(box).querySelectorAll('details[open]')].map(x=>x.dataset.ph));const first=!$(box).querySelector('details');
  let firstOpen=-1;
- const html=TASKS.map(([ph,items],i)=>{let pd=0;const rows=items.map((t,j)=>{const id='t'+i+'_'+j,on=!!done[id];n++;if(on){d++;pd++}return `<label class="check${on?' done':''}"><input type="checkbox" data-t="${id}"${on?' checked':''}><span>${esc(t)}</span></label>`}).join('');
+ $(box).innerHTML=LIST.map(([ph,items],i)=>{let pd=0;const rows=items.map((t,j)=>{const id=pre+i+'_'+j,on=!!done[id];n++;if(on){d++;pd++}return `<label class="check${on?' done':''}"><input type="checkbox" data-t="${id}"${on?' checked':''}><span>${esc(t)}</span></label>`}).join('');
   if(firstOpen<0&&pd<items.length)firstOpen=i;
   const open=first?i===firstOpen:openSet.has(String(i));
   return `<details class="card phase" data-ph="${i}"${open?' open':''}><summary><span class="pdot${pd===items.length?' full':pd?' half':''}"></span><b>${esc(ph)}</b><span class="cap num">${pd} מתוך ${items.length}</span>${svg('i-down','chev')}</summary><div class="in">${rows}</div></details>`}).join('');
- $('taskList').innerHTML=html;
+ return [d,n]}
+function drawTasks(){const cnt=([d,n])=>`${d} מתוך ${n}`;$('dCount').textContent=cnt(drawPhases('testList',TEST,'d'));$('mCount').textContent=cnt(drawPhases('mileList',MILES,'m'));
+ const [d,n]=drawPhases('taskList',TASKS,'t');
  $('tCount').textContent=`${d} מתוך ${n}`;$('tBar').style.width=(d/n*100)+'%';$('tBarWrap').setAttribute('aria-valuenow',Math.round(d/n*100))}
 document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.t;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];store.set('mp_tasks_v1',done);drawTasks();drawHome();if(e.target.checked)toast('כל הכבוד, סומן')});
 $('resetBtn').onclick=()=>{$('confirmBox').hidden=false};
@@ -919,7 +945,7 @@ const TOUR=[
  {v:'ideas',sel:'#ideaFilters',h:'רעיונות להגדלת הכנסה',p:'כל הרעיונות עם סטטוס: לבדיקה, שלב שני, לדחות או מחקר מדצמבר. מסננים בלחיצה.'},
  {v:'ideas',sel:'#offerList .idea',open:1,h:'מהצעה לפרויקט בלחיצה',p:'פותחים הצעה ורואים מחירים, למי היא מתאימה ומה בודקים קודם. הכפתור "פתח פרויקט מהרעיון" ממלא מספרי התחלה, ואתה משנה אותם.'},
  {v:'projects',sel:'#newProj',h:'הפרויקטים שלך',p:'פרויקט חדש: שם, סוג הכנסה, מחיר ולקוחות. הצפי מתעדכן תוך כדי הקלדה, כולל כמה שווה שעה שלך.'},
- {v:'plan',sel:'#taskBlock',h:'תוכנית 90 יום',p:'מחולקת לשבועות. מסמנים, והתקדמות נשמרת. למטה יש יומן חודשי להכנסה בפועל.'},
+ {v:'plan',sel:'#testBlock',h:'בדיקה של 14 יום',p:'מסמנים, וההתקדמות נשמרת. מתחתיה אבני הדרך, החשבון למיליון, 90 הימים ויומן חודשי להכנסה בפועל.'},
  {v:'learn',sel:'#l-rules',h:'כללים וידע',p:'כללי הכסף והטוקנים: מה החלטת ומה רק המלצה. מתחתם הדפוסים של העשירים והחברות הגדולות.'},
  {v:'home',sel:'#helpBtn',h:'אפשר לחזור לכאן תמיד',p:'הכפתור "הסבר" למעלה מפעיל את הסיור הזה שוב, מכל מסך.',last:1}];
 let ti=0,lastFocus=null;
@@ -961,9 +987,11 @@ const SL=[
  {h:'5 דפוסים שמעתיקים',l:PAT.map(p=>p[0]+': '+p[1])},
  {h:'שקל או דולר?',m:'100K $ ≈ 338K ₪',p:'בשער 3.38. לכן 100 אלף ₪ הוא אבן הדרך הראשונה. תקרת עוסק פטור 2026: 122,833 ₪.'},
  {h:'שלוש ההצעות הראשונות',l:OFFERS.map(x=>`${x.t} (${x.short}): ${x.inc}, ${x.incN}. מחיר לבדיקה`)},
+ {h:'בדיקה של 14 יום',l:['10 שיחות, 5 הצעות, ביקורת אחת משולמת מראש',...TEST.map(t=>t[0]+': '+t[1].join(', '))]},
+ {h:'אבני הדרך',l:MILES.map(t=>t[0]+': '+t[1][t[1].length-1])},
  {h:'החשבון למיליון ₪',l:['תרחישים במחירי יעד, לפני מס והוצאות. לא תחזית.','מיליון בשנה: כ-83,333 ₪ בחודש','Rescue בממוצע 4,900 ₪: כ-204 עסקאות למיליון מצטבר','50 ריטיינרים ב-249 ₪: 12,450 ₪ בחודש','4 עסקאות Rescue ועוד 20 ריטיינרים: 24,580 ₪ בחודש']},
  ...GOALS.map(g=>({h:'יעד '+g.label,l:PATHS[g.id].map(p=>p.t+': '+p.m)})),
- {h:'90 הימים הראשונים',l:TASKS.map(t=>t[0]+': '+t[1].slice(0,2).join(', '))},
+ {h:'90 ימים, ממחקר דצמבר',l:TASKS.map(t=>t[0]+': '+t[1].slice(0,2).join(', '))},
  {h:'נקודת עצירה',p:'אם אחרי 30 פניות אין 3 שיחות רציניות, משנים נישה או הצעה. לא מעצבים אתר יפה יותר.'}];
 $('track').innerHTML=SL.map((s,i)=>`<section class="s" aria-label="שקופית ${i+1}"><span class="no">${i+1} / ${SL.length}</span><h2>${esc(s.h)}</h2>${s.m?`<div class="m">${esc(s.m)}</div>`:''}${s.p?`<p>${esc(s.p)}</p>`:''}${s.l?`<ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</section>`).join('');
 let cur=0;const slides=()=>[...$('track').children];
