@@ -164,7 +164,7 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .idea ol{padding-inline-start:20px;display:grid;gap:8px;font-size:15.5px}
 .idea ol li::marker{color:var(--gold-t);font-weight:800}
 .idea .body p,.idea .body li{font-size:15px}.idea .body p+h4,.idea .body ul+h4{margin-top:14px}.idea .pts{margin-top:0;gap:8px}.idea .body.solo{grid-template-columns:minmax(0,1fr)}
-.src{font-size:13px;color:var(--t3);margin-top:8px}.src a{color:var(--t2)}
+.src{font-size:13px;color:var(--t3);margin-top:8px}.src a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;max-width:100%;color:var(--t2);text-underline-offset:3px}
 .idea .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .fund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .fund .card{padding:20px}.fund h3{font-size:16.5px;margin-bottom:6px}.fund p{font-size:14.5px;color:var(--t2)}
@@ -393,7 +393,7 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
 <section><div class="sh"><h2>שלוש ההצעות הראשונות</h2></div>
 <div class="ideas" id="offerList"></div></section>
 <section class="sec"><div class="sh"><div><h2>כל הרעיונות</h2><p class="muted">הסטטוסים הם המלצת אייס, לא החלטה שלך. טווחי ההכנסה ברעיונות מדצמבר הם הערכות, לא תחזית.</p></div></div>
-<div class="card math"><p id="mathLine"></p><a class="link" href="#projects">לחשב את שלך<svg class="ico"><use href="#i-left"/></svg></a></div>
+<div class="card math"><div><p id="mathLine"></p><p class="src" id="mathSrc"></p></div><a class="link" href="#projects">לחשב את שלך<svg class="ico"><use href="#i-left"/></svg></a></div>
 <div class="chips" id="ideaFilters" role="group" aria-label="סינון רעיונות"></div>
 <p class="cap" id="ideaCount" aria-live="polite"></p>
 <div class="ideas" id="ideaList" style="margin-top:12px"></div></section>
@@ -513,7 +513,7 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--t3);text-align:center}
 <section class="sec" id="l-pat"><h2 style="margin-bottom:16px">5 דפוסים שמעתיקים, בקטן</h2><p class="muted" style="margin:-8px 0 16px">9 מתוך 10 העשירים בעולם בנו או מחזיקים חברה אחת לאורך עשרות שנים. אף אחד לא התעשר ממשכורת.</p><div class="pats" id="patterns"></div>
 <p class="note"><b>מה מעתיקים:</b> בעיה יומיומית, פתרון שנמכר שוב ושוב, ובעלות שנשארת אצלך. <b>מה לא:</b> תזמון, הון משפחתי ושוק של מיליארדים.</p></section>
 <section class="sec two">
-<div class="card" id="l-rich"><h2 style="margin-bottom:8px">10 העשירים</h2><div class="rows" id="richT"></div><p class="src">נכון ל-1 בדצמבר 2026. מקור: <a href="https://www.forbes.com.au/news/billionaires/the-top-10-richest-people-in-the-world-june-2026/" target="_blank" rel="noopener">Forbes</a>.</p></div>
+<div class="card" id="l-rich"><h2 style="margin-bottom:8px">10 העשירים</h2><div class="rows" id="richT"></div><p class="src">נכון ל-1 בדצמבר 2026. מקור: <a href="https://www.forbes.com.au/news/billionaires/the-top-10-richest-people-in-the-world-june-2026/" target="_blank" rel="noopener">Forbes</a></p></div>
 <div class="card" id="l-comp"><h2 style="margin-bottom:8px">10 החברות הגדולות</h2><div class="rows" id="compT"></div><p class="src">לפי שווי שוק, 2 בדצמבר 2026 (<a href="https://currentaffairs.adda247.com/top-10-biggest-companies-in-the-world-by-market-capitalisation-december-2026/" target="_blank" rel="noopener">CompaniesMarketCap</a>).</p></div>
 </section>
 <section class="sec" id="l-prob"><div class="sh"><div><h2>5 בעיות ששווה לפתור</h2><p class="muted">המחירים הם השערה לבדיקה בשיחות עם לקוחות.</p></div></div><div class="g2" id="probCards"></div></section>
@@ -831,7 +831,7 @@ const projBtn=x=>`<div class="acts"><button class="btn btn-s" type="button" data
 let filt='all';
 const ss=k=>{const s=SRC[k];return `<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`};
 function drawIdeas(){const g=goal(),gm=g.v/12;
- $('mathLine').innerHTML=`היעד שבחרת, <b>${esc(g.label)}</b> בשנה, הוא <b>${short(gm)} בחודש</b>: ${gm>=14263*1.05?'פי '+(gm/14263).toFixed(1)+' מ':'כ-'+Math.round(gm/14263*100)+'% מ'}השכר הממוצע במשק (14,263 ₪, ${ss('wage')}). לכן מחפשים הכנסה שלא תלויה רק בשעות.`;
+ $('mathLine').innerHTML=`היעד שבחרת, <b>${esc(g.label)}</b> בשנה, הוא <b>${short(gm)} בחודש</b>: ${gm>=14263*1.05?'פי '+(gm/14263).toFixed(1)+' מ':'כ-'+Math.round(gm/14263*100)+'% מ'}השכר הממוצע במשק (14,263 ₪). לכן מחפשים הכנסה שלא תלויה רק בשעות.`;$('mathSrc').innerHTML='מקור: '+ss('wage');
  $('ideaFilters').innerHTML=FILT.map(([k,l])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${k===filt}">${l}</button>`).join('');
  const list=IDEAS.filter(x=>filt==='all'||stOf(x)===filt).sort((a,b)=>ORD.indexOf(stOf(a))-ORD.indexOf(stOf(b)));
  $('ideaCount').textContent=`${list.length} רעיונות`+(filt==='all'?', בנוסף לשלוש ההצעות':'');
